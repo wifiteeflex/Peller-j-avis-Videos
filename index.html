@@ -1,132 +1,223 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
+  <meta name="monetag" content="a78fe65ffe9f64ef55f11bb2da4430c2">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TMA YouTube Live Stream</title>
-  
-  <!-- Telegram Web App JS SDK -->
-  <script src="https://telegram.org"></script>
-  
+  <meta name="robots" content="noindex, nofollow">
+
   <style>
     body {
-      background-color: #0f172a;
-      color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      margin: 0;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    
-    .app-card {
-      width: 100%;
-      max-width: 480px;
-      background: #1e293b;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 60px 20px;
     }
 
-    .header {
-      padding: 16px;
+    h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #ccc;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* 🔥 Play button */
+    button {
+      background: #00c853;
+      color: #fff;
+      border: none;
+      padding: 16px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 200, 83, 0.7); }
+      70% { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(0, 200, 83, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 200, 83, 0); }
+    }
+
+    .video-title {
+      margin-top: 18px;
+      font-size: 15px;
+      color: #ddd;
+      line-height: 1.5;
+    }
+
+    img {
+      width:100%;
+      max-width:360px;
+      border-radius:8px;
+      margin-top:15px;
+    }
+
+    /* 🔥 LIKE COMMENT SHARE */
+    .actions {
+      display:flex;
+      justify-content:space-around;
+      margin-top:12px;
+      max-width:360px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    .actions div {
+      cursor:pointer;
+      font-size:16px;
+      color:#00e676;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .actions div:hover {
+      transform:scale(1.1);
+      color:#00c853;
+    }
+
+    /* 🔥 CTA BOX */
+    .cta-box {
+      margin: 18px auto;
+      padding: 14px;
+      background: #111;
+      border-radius: 10px;
       text-align: center;
       font-weight: bold;
-      font-size: 1.1rem;
-      border-bottom: 1px solid #334155;
-      background: #111827;
+      font-size: 15px;
+      color: #facc15;
+      max-width: 90%;
+      animation: pulse2 1.5s infinite;
     }
 
-    /* Responsive video container for 16:9 ratio */
-    .video-container {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-      height: 0;
-      background: #000;
+    .cta-sub {
+      font-size: 13px;
+      color: #fff;
+      font-weight: normal;
     }
 
-    /* Targets the dynamic iframe injected by YouTube */
-    .video-container iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
+    @keyframes pulse2 {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
     }
 
-    .details {
-      padding: 16px;
+    /* 🔥 fake viewers */
+    .viewers {
+      font-size: 13px;
+      color: #aaa;
+      margin-top: 6px;
+      animation: blink 2s infinite;
     }
 
-    .match-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 6px;
+    @keyframes blink {
+      50% { opacity: 0.5; }
     }
 
-    .match-desc {
-      color: #94a3b8;
-      font-size: 0.9rem;
-      line-height: 1.4;
+    /* 🔥 COUNTDOWN POPUP */
+    #countdownBox {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.95);
+      border: 2px solid #00c853;
+      padding: 25px 30px;
+      border-radius: 10px;
+      font-size: 22px;
+      font-weight: bold;
+      z-index: 9999;
+    }
+
+    #count {
+      font-size: 36px;
+      color: #00c853;
+      display: block;
+      margin-top: 10px;
     }
   </style>
 </head>
+
 <body>
+  
+<h1>Click Play to watch Live NowNow</h1>
+<p>Play now to start watching.</p>
 
-  <div class="app-card">
-    <div class="header">⚽ Live Sports Broadcast</div>
-    
-    <!-- YouTube API will dynamically inject the video frame here -->
-    <div class="video-container">
-      <div id="youtube-player"></div>
-    </div>
+<button id="playBtn">PLAY ▶️</button>
 
-    <div class="details">
-      <div class="match-title">SportyTV / YouTube Live Match</div>
-      <div class="match-desc">Streaming live match broadcasts natively inside the Telegram Mini App container via the official embedded player API.</div>
-    </div>
-  </div>
+<div class="video-title">
+  Check predictions on the bot Now
+</div>
 
-  <script>
-    // 1. Initialize Telegram WebApp Settings
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
+<img src="https://i.imgur.com/aAMefBr.jpeg">
 
-    // 2. Load the official YouTube IFrame Player API asynchronously
-    const tag = document.createElement('script');
-    tag.src = "https://youtube.com";
-    const firstScriptTag = document.getElementsByTagName('script')[0];
-    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+<!-- 🔥 LIKE COMMENT SHARE -->
+<div class="actions">
+  <div onclick="goAd()">👍 Like</div>
+  <div onclick="goAd()">💬 Comment</div>
+  <div onclick="goAd()">🔁 Share</div>
+</div>
 
-    // 3. This function executes automatically once the API script finishes loading
-    let player;
-    function onYouTubeIframeAPIReady() {
-  player = new YT.Player('youtube-player', {
-    
-    // Paste your SportyTV live match ID here:
-    videoId: 'cjdO-vQx1Ak', 
-    
-    playerVars: {
-      'playsinline': 1,   // Keeps the stream locked inside Telegram
-      'autoplay': 1,      // Starts playback automatically
-      'mute': 1,          // Required by Telegram to bypass autoplay blocks
-      'controls': 1,      // Shows play/pause and fullscreen options
-      'rel': 0            // Hides competitor channels
-    },
-    events: {
-      'onReady': onPlayerReady
-    }
-  });
-}
+<!-- 🔥 CTA -->
+<div class="cta-box">
+  🤖Manchester City VS Chelsea 🤖<br>
+  <span class="cta-sub">Click PLAY to unlock full video</span>
+  <div class="viewers">👀 194,532 people are watching now</div>
+</div>
 
-    function onPlayerReady(event) {
-      // Play the stream as soon as the player initializes
-      event.target.playVideo();
-    }
-  </script>
+<div id="countdownBox">
+  Your video starts in
+  <span id="count">10</span>
+</div>
+
+<script>
+  const monetagLinks = [
+    "https://otieu.com/4/7533041",
+    "https://otieu.com/4/7461956",
+    "https://otieu.com/4/8859017",
+    "https://otieu.com/4/7461922",
+    "https://otieu.com/4/8676459",
+    "https://otieu.com/4/9295877",
+    "https://otieu.com/4/8729428",
+    "https://otieu.com/4/8642746",
+    "https://otieu.com/4/8659455",
+    "https://otieu.com/4/8770744"
+  ];
+
+  function goAd(){
+    const random = Math.floor(Math.random() * monetagLinks.length);
+    window.open(monetagLinks[random], "_blank");
+  }
+
+  const youtubeLink = "https://www.youtube.com/live/rSVRl6mixok?si=AFopHp--2qXLOkC0";
+  const playBtn = document.getElementById("playBtn");
+  const countdownBox = document.getElementById("countdownBox");
+  const countEl = document.getElementById("count");
+
+  playBtn.onclick = function () {
+    goAd();
+
+    playBtn.style.display = "none";
+    countdownBox.style.display = "block";
+
+    let timeLeft = 10;
+    const timer = setInterval(() => {
+      timeLeft--;
+      countEl.textContent = timeLeft;
+
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        window.location.href = youtubeLink;
+      }
+    }, 1000);
+  };
+</script>
+
 </body>
-</html>
+  </html>
