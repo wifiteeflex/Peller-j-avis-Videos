@@ -2126,7 +2126,7 @@ setInterval(updateMatchClocks, 1000);
 })();
 </script>
 
-<!-- FIREBASE CHAT -->
+<!-- FIREBASE CHAT + REPLY NOTIFICATION -->
 <script type="module">
   import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import {
@@ -2145,6 +2145,12 @@ setInterval(updateMatchClocks, 1000);
   const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
   const db = getFirestore(app);
   const messagesRef = collection(db, "tma_chat");
+
+  // ========== PUT YOUR BOT DETAILS HERE ==========
+  const BOT_TOKEN = "8534829164:AAF6bV7NkXkRgfy0fRXj8iWy-HRvGBGkq5E";           // ← Paste your bot token
+  const BOT_USERNAME = "PellerJavisMiniBot";            // ← Without @
+  const MINI_APP_NAME = "Peller & Javis";                       // ← Your mini app short name
+  // ==============================================
 
   const tg = window.Telegram?.WebApp;
   if (tg) {
@@ -2210,6 +2216,36 @@ setInterval(updateMatchClocks, 1000);
     else if (typeof clientTime === "number" && clientTime > 0) d = new Date(clientTime);
     else d = new Date();
     return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
+  // ========== SEND REPLY NOTIFICATION ==========
+  async function sendReplyNotification(originalUserId, replierName) {
+    // Don't notify yourself
+    if (String(originalUserId) === String(currentUser.id)) return;
+    if (!BOT_TOKEN || BOT_TOKEN === "YOUR_BOT_TOKEN_HERE") return;
+
+    const deepLink = `https://t.me/${BOT_USERNAME}/${MINI_APP_NAME}?startapp=chat`;
+
+    const text = `💬 <b>${escapeHTML(replierName)}</b> replied to your message in AI Football Predictions`;
+
+    try {
+      await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: originalUserId,
+          text: text,
+          parse_mode: "HTML",
+          reply_markup: {
+            inline_keyboard: [[
+              { text: "Open Chat Room", url: deepLink }
+            ]]
+          }
+        })
+      });
+    } catch (err) {
+      console.log("Notification failed:", err);
+    }
   }
 
   let replyingTo = null;
@@ -2319,6 +2355,12 @@ setInterval(updateMatchClocks, 1000);
         clientTime: Date.now(),
         createdAt: serverTimestamp()
       });
+
+      // Send notification if this is a reply
+      if (replyPayload && replyPayload.userId) {
+        sendReplyNotification(replyPayload.userId, currentUser.name);
+      }
+
     } catch (err) {
       alert("Message failed to send: " + err.message);
     }
