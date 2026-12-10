@@ -4,13 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>AI FOOTBALL ⚽ PREDICTIONS</title>
-
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://5gvci.com/act/files/tag.min.js?z=11078238" data-cfasync="false" async></script>
-
 <!-- Monetag SDK -->
 <script src="//libtl.com/sdk.js" data-zone="10317085" data-sdk="show_10317085"></script>
-
 <style>
 *{
 margin:0;
@@ -18,7 +15,6 @@ padding:0;
 box-sizing:border-box;
 -webkit-tap-highlight-color:transparent;
 }
-
 html, body{
 touch-action:manipulation;
 overscroll-behavior:none;
@@ -26,7 +22,6 @@ overscroll-behavior:none;
 user-select:none;
 -webkit-touch-callout:none;
 }
-
 body{
 margin:0;
 font-family:Arial,sans-serif;
@@ -40,7 +35,6 @@ background-position:center;
 background-attachment:fixed;
 overflow-x:hidden;
 }
-
 /* HEADER */
 header{
 position:sticky;
@@ -55,16 +49,13 @@ background-repeat:no-repeat;
 border-bottom:1px solid rgba(255,255,255,.08);
 backdrop-filter:blur(6px);
 }
-
 .header-top{
 padding:14px 12px 8px;
 text-align:center;
 }
-
 .logo-title{
 font-size:18px;
 }
-
 .powered{
 margin-top:3px;
 font-size:10px;
@@ -72,13 +63,11 @@ color:#2fff8f;
 font-weight:600;
 animation:glowblink 3s infinite;
 }
-
 @keyframes glowblink{
 0%{opacity:1;text-shadow:0 0 6px rgba(47,255,143,.6);}
 50%{opacity:0.6;text-shadow:0 0 2px rgba(47,255,143,.2);}
 100%{opacity:1;text-shadow:0 0 6px rgba(47,255,143,.6);}
 }
-
 .tabs{
 display:flex;
 overflow-x:auto;
@@ -87,9 +76,7 @@ padding:10px 10px 12px;
 background:transparent;
 border-bottom:1px solid rgba(255,255,255,.05);
 }
-
 .tabs::-webkit-scrollbar{display:none;}
-
 .tab{
 min-width:max-content;
 padding:8px 14px;
@@ -104,16 +91,13 @@ transition:.3s;
 white-space:nowrap;
 backdrop-filter:blur(8px);
 }
-
 .tab.active{
 background:rgba(0,0,0,.20);
 border:1px solid rgba(0,255,120,.4);
 font-weight:700;
 }
-
 /* CONTAINER & CARD */
 .container{padding:8px;}
-
 .card{
 background:
 linear-gradient(rgba(0,15,30,.45),rgba(0,15,30,.65)),
@@ -127,7 +111,6 @@ overflow:hidden;
 margin-bottom:12px;
 position:relative;
 }
-
 .card::before{
 content:"";
 position:absolute;
@@ -135,16 +118,13 @@ top:0;left:0;right:0;bottom:0;
 background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.45));
 pointer-events:none;
 }
-
 .card > *{position:relative;z-index:2;}
-
 .card-top{
 display:flex;
 justify-content:space-between;
 align-items:center;
 padding:9px 10px;
 }
-
 .left-info{
 display:flex;
 align-items:center;
@@ -152,7 +132,6 @@ gap:6px;
 font-size:10px;
 font-weight:500;
 }
-
 .live-badge,
 .upcoming-badge,
 .hot,
@@ -162,12 +141,10 @@ border-radius:7px;
 font-size:9px;
 font-weight:600;
 }
-
 .live-badge{background:#ff2f3b;}
 .upcoming-badge{background:#111d25;color:#fff;border:1px solid rgba(255,255,255,.05);}
 .hot{background:#111d25;}
 .vip{background:#7c3aed;}
-
 /* MATCH */
 .match-area{
 display:flex;
@@ -175,9 +152,7 @@ justify-content:space-between;
 align-items:center;
 padding:2px 10px 12px;
 }
-
 .team{width:34%;text-align:center;}
-
 .team-logo{
 width:50px;
 height:50px;
@@ -187,24 +162,55 @@ display:flex;
 align-items:center;
 justify-content:center;
 }
-
 .team-logo img{
 width:100%;
 height:100%;
 object-fit:contain;
 filter:drop-shadow(0 0 4px rgba(255,255,255,.12));
 }
-
 .team-name{
 font-size:11px;
 font-weight:500;
 line-height:1.2;
 color:#f3f3f3;
 }
-
+.center{width:30%;text-align:center;}
+.minute{
+font-size:13px;
+color:#22ff88;
+font-weight:800;
+margin-bottom:3px;
+transform:translateY(-17px);
+letter-spacing:0.5px;
+}
+.vs{
+font-size:12px;
+font-weight:600;
+margin-bottom:4px;
+transform:translateY(20px);
+}
+.odds-box{
+width:62px;
+margin:auto;
+padding:5px;
+border-radius:10px;
+background:transparent;
+border:1px solid rgba(255,255,255,.05);
+transform:translateY(25px);
+}
+.odds-box span{
+display:block;
+font-size:10px;
+color:#b5b5b5;
+margin-bottom:1px;
+}
+.odds-box strong{
+font-size:15px;
+font-weight:600;
+color:#19ff82;
+}
 /* CONFIDENCE */
 .confidence-wrap{padding:0 10px 10px;}
-
 .confidence-head{
 display:flex;
 justify-content:space-between;
@@ -213,9 +219,7 @@ font-size:12px;
 font-weight:500;
 margin-bottom:6px;
 }
-
 .percent{color:#ffffff;font-size:12px;}
-
 .progress{
 width:100%;
 height:1.5px;
@@ -223,16 +227,13 @@ background:rgba(255,255,255,.05);
 border-radius:10px;
 overflow:hidden;
 }
-
 .progress-bar{
 height:100%;
 border-radius:10px;
 }
-
 .progress-bar.low{background:linear-gradient(90deg,#D9534F,#C0392B);}
 .progress-bar.medium{background:linear-gradient(90deg,#F4C542,#D4A017);}
 .progress-bar.high{background:linear-gradient(90deg,#27AE60,#2ECC71);}
-
 /* PREDICTION BOX */
 .prediction{
 display:none;
@@ -248,41 +249,38 @@ font-weight:600;
 color:#071018;
 opacity:0;
 transform:translateY(20px) scale(.96);
-transition:opacity .4s ease, transform .4s cubic-bezier(.22,1,.36,1);
+transition:all .1s ease;
 }
-
-.prediction.is-revealed{
-display:flex;
-opacity:1;
-transform:translateY(0) scale(1);
-}
-
 /* AI LOADER */
 .ai-loader {
-  display: inline-block;
-  width: 13px;
-  height: 13px;
-  margin-right: 7px;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  border-top: 2px solid #00ff73;
-  border-radius: 50%;
-  animation: aiSpin 0.7s linear infinite;
-  vertical-align: middle;
+display: inline-block;
+width: 13px;
+height: 13px;
+margin-right: 7px;
+border: 2px solid rgba(0, 0, 0, 0.2);
+border-top: 2px solid #071018;
+border-radius: 50%;
+animation: aiSpin 0.7s linear infinite;
+vertical-align: middle;
 }
-
 @keyframes aiSpin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
 }
-
+/* Make the SEE PREDICTION button able to show long text */
+.watch {
+white-space: normal !important;
+line-height: 1.25 !important;
+padding: 6px 8px !important;
+font-size: 12px !important;
+min-height: 42px;
+}
 /* BUTTONS */
 .buttons{
 display:flex;
-align-items:stretch;
 gap:8px;
-padding:4px 10px 12px;
+padding:0 10px 10px;
 }
-
 .bet, .watch{
 flex:1;
 height:38px;
@@ -296,22 +294,14 @@ font-weight:600;
 border:none;
 cursor:pointer;
 }
-
 .bet{
 background:linear-gradient(90deg,#0d8f39,#19d95e);
 color:#fff;
 }
-
 .watch{
 background:#ffcb05;
 color:#000;
-white-space:normal !important;
-line-height:1.25 !important;
-padding:6px 8px !important;
-font-size:12px !important;
-min-height:42px;
 }
-
 /* MATCH TABS */
 .match-tabs{
 display:flex;
@@ -322,7 +312,6 @@ padding:4px 0;
 background:transparent;
 border-bottom:1px solid rgba(255,255,255,.08);
 }
-
 .match-tabs a{
 text-decoration:none;
 color:#d9d9d9;
@@ -332,12 +321,10 @@ padding:4px 0;
 position:relative;
 transition:.3s;
 }
-
 .match-tabs a.active{
 color:#22aaff;
 font-weight:700;
 }
-
 .match-tabs a.active::after{
 content:"";
 position:absolute;
@@ -348,7 +335,6 @@ height:2px;
 background:#22aaff;
 border-radius:10px;
 }
-
 /* BOTTOM NAV */
 .bottom-nav{
 position:fixed;
@@ -368,7 +354,6 @@ justify-content:space-around;
 z-index:9999;
 box-shadow:0 10px 35px rgba(0,0,0,.5);
 }
-
 .nav-item, .grok-button{
 flex:1;
 height:100%;
@@ -386,22 +371,18 @@ position:relative;
 z-index:9999;
 pointer-events:auto;
 }
-
 .nav-icon{
 font-size:28px;
 line-height:1;
 margin-bottom:6px;
 }
-
 .nav-item span, .grok-button span{
 font-size:14px;
 font-weight:500;
 }
-
 .nav-item.active{
 color:#22e27a;
 }
-
 .nav-item.active::after{
 content:"";
 position:absolute;
@@ -412,7 +393,6 @@ background:#22e27a;
 border-radius:5px;
 box-shadow:0 0 12px #22e27a;
 }
-
 .grok-button{
 width:95px;
 height:95px;
@@ -424,17 +404,14 @@ color:white;
 border:1px solid rgba(34,226,122,.5);
 box-shadow:0 0 25px rgba(34,226,122,.35), inset 0 0 20px rgba(34,226,122,.15);
 }
-
 .grok-button .nav-icon{font-size:34px;}
 .grok-button span{font-weight:700;color:white;}
-
 /* HOME PAGE */
 #homePage{
 background:#050505;
 color:white;
 padding:15px;
 }
-
 .simple-profile{
 display:flex;
 align-items:center;
@@ -442,101 +419,28 @@ gap:12px;
 background:#111;
 padding:15px;
 border-radius:18px;
-flex-wrap:wrap;
 }
-
-.avatar-edit-wrap{
-position:relative;
-width:58px;
-height:58px;
-flex-shrink:0;
-cursor:pointer;
-}
-
 .simple-profile img{
-width:58px;
-height:58px;
+width:55px;
+height:55px;
 border-radius:50%;
 object-fit:cover;
-border:2px solid rgba(34,226,122,.55);
-display:block;
 }
-
-.avatar-badge{
-position:absolute;
-right:-2px;
-bottom:-2px;
-width:22px;
-height:22px;
-border-radius:50%;
-background:#16a34a;
-color:#fff;
-font-size:11px;
-display:flex;
-align-items:center;
-justify-content:center;
-border:2px solid #111;
-}
-
-.profile-meta{
-min-width:0;
-flex:1;
-}
-
-.simple-profile h3{
-margin:0;
-font-size:16px;
-white-space:nowrap;
-overflow:hidden;
-text-overflow:ellipsis;
-}
-
-.simple-profile p{
-color:#aaa;
-font-size:13px;
-margin-top:2px;
-}
-
-.profile-photo-actions{
-display:flex;
-gap:6px;
-margin-top:7px;
-flex-wrap:wrap;
-}
-
-.photo-action-btn{
-padding:4px 9px;
-border-radius:8px;
-border:1px solid rgba(255,255,255,.14);
-background:#1d2229;
-color:#e2e8f0;
-font-size:11px;
-font-weight:600;
-cursor:pointer;
-}
-
-.photo-action-btn.primary{
-background:rgba(22,163,74,.25);
-border-color:rgba(74,222,128,.45);
-color:#86efac;
-}
-
+.simple-profile h3{margin:0;}
+.simple-profile p{color:#aaa;font-size:13px;}
 .coins{
 margin-left:auto;
 background:#1b1b1b;
 padding:10px 15px;
 border-radius:15px;
 color:#ffd700;
-font-weight:700;
 }
-
 .simple-banner{
 margin-top:20px;
 background:linear-gradient(135deg,#0b7d2b,#002b10);
 padding:25px;
 border-radius:20px;
 }
-
 .simple-banner h1{font-size:28px;}
 .simple-banner p{margin:8px 0 15px;}
 .simple-banner button{
@@ -548,16 +452,13 @@ color:#000;
 font-weight:bold;
 cursor:pointer;
 }
-
 .simple-card{
 margin-top:20px;
 background:#111;
 padding:20px;
 border-radius:20px;
 }
-
 .simple-card h2{color:#ffd700;}
-
 .reward{
 background:#222;
 padding:15px;
@@ -567,14 +468,11 @@ font-weight:bold;
 margin-top:10px;
 text-align:center;
 }
-
 .title{margin-top:25px;}
-
 .countries{
 display:flex;
 gap:12px;
 }
-
 .countries div{
 background:#111;
 padding:20px;
@@ -583,7 +481,6 @@ text-align:center;
 flex:1;
 font-size:16px;
 }
-
 /* VOTE / EARN PAGE */
 .vote-balance{
 width:92%;
@@ -599,28 +496,24 @@ box-shadow:0 10px 30px rgba(0,0,0,0.5);
 border:1px solid rgba(255,255,255,0.08);
 color:#fff;
 }
-
 .balance-info .usd{
 font-size:28px;
 font-weight:900;
 margin:6px 0;
 color:#00ff9d;
 }
-
 .profit{
 font-size:12px;
 margin-top:5px;
 color:#ffd166;
 opacity:0.9;
 }
-
 .coin-icon{
 font-size:34px;
 background:rgba(255,255,255,0.08);
 padding:12px;
 border-radius:50%;
 }
-
 .vote-widget{
 width:100%;
 max-width:420px;
@@ -632,16 +525,13 @@ backdrop-filter:blur(10px);
 color:#fff;
 box-sizing:border-box;
 }
-
 .vote-header{
 display:flex;
 justify-content:space-between;
 align-items:flex-start;
 }
-
 .vote-header h3{margin:0;font-size:16px;font-weight:700;}
 .vote-header p{margin:3px 0 0;font-size:12px;color:#aaa;}
-
 .vote-badge{
 background:linear-gradient(45deg,#ff4b2b,#ff8c00);
 padding:6px 12px;
@@ -649,7 +539,6 @@ border-radius:20px;
 font-size:12px;
 font-weight:700;
 }
-
 .vote-info{
 width:100%;
 display:flex;
@@ -657,7 +546,6 @@ justify-content:center;
 align-items:center;
 margin:10px 0;
 }
-
 .vote-date{
 font-size:14px;
 font-weight:600;
@@ -668,7 +556,6 @@ border-radius:20px;
 backdrop-filter:blur(8px);
 border:1px solid rgba(255,255,255,0.08);
 }
-
 .vote-match{
 display:flex;
 justify-content:space-around;
@@ -676,25 +563,20 @@ align-items:center;
 text-align:center;
 margin:20px 0;
 }
-
 .vote-team img{
 width:60px;
 height:60px;
 object-fit:contain;
 margin-bottom:8px;
 }
-
 .vote-team p{margin-top:6px;font-size:14px;}
-
 .vote-odds{
 text-align:center;
 margin:10px 0;
 font-size:13px;
 color:#aaa;
 }
-
 .vote-odds b{color:#00ff7f;font-size:18px;}
-
 .vote-question{
 text-align:center;
 margin:15px 0;
@@ -702,14 +584,12 @@ font-size:18px;
 font-weight:800;
 color:#fff;
 }
-
 .vote-options{
 display:flex;
 gap:10px;
 justify-content:space-between;
 margin-top:10px;
 }
-
 .vote-options button{
 flex:1;
 padding:12px 8px;
@@ -720,12 +600,10 @@ font-weight:600;
 color:#fff;
 cursor:pointer;
 }
-
 .vote-options button:nth-child(1){background:linear-gradient(45deg,#ff2d2d,#b30000);}
 .vote-options button:nth-child(2){background:#2c2c2c;}
 .vote-options button:nth-child(3){background:linear-gradient(45deg,#0066ff,#0033aa);}
 .vote-options button:disabled{opacity:.5;cursor:not-allowed;}
-
 /* CHAT ROOM */
 #tma-chat-sticky-wrap{
 position:sticky;
@@ -734,18 +612,13 @@ z-index:10;
 width:100%;
 background:#0b0d10;
 }
-
 #tma-chat-sticky-wrap .total-date-label{
 position:sticky;
 top:0;
 z-index:11;
 background:#0b0d10;
 padding:6px 10px;
-color:#16a34a;
-font-weight:700;
-text-align:center;
 }
-
 #tma-chat-box{
 display:flex;
 flex-direction:column;
@@ -759,17 +632,6 @@ background:#14171c;
 border:1px solid rgba(255,255,255,0.08);
 color:#ffffff;
 }
-
-#tma-reply-alert{
-display:none;
-padding:8px 12px;
-background:rgba(22,163,74,.2);
-border-bottom:1px solid rgba(74,222,128,.35);
-color:#bbf7d0;
-font-size:12px;
-font-weight:600;
-}
-
 #tma-messages{
 flex:1 1 auto;
 min-height:0;
@@ -781,7 +643,6 @@ flex-direction:column;
 gap:10px;
 background:#0d0f12;
 }
-
 .tma-status-note{
 text-align:center;
 font-size:12px;
@@ -789,7 +650,6 @@ color:#9ca3af;
 margin:auto 0;
 padding:12px;
 }
-
 .tma-msg{
 max-width:84%;
 padding:8px 12px;
@@ -798,13 +658,11 @@ background:#1f242d;
 align-self:flex-start;
 word-wrap:break-word;
 }
-
 .tma-msg.mine{
 background:#153622;
 border:1px solid rgba(22,163,74,0.45);
 align-self:flex-end;
 }
-
 .tma-msg-header{
 display:flex;
 justify-content:space-between;
@@ -812,14 +670,12 @@ align-items:center;
 gap:10px;
 margin-bottom:4px;
 }
-
 .tma-user-row{
 display:flex;
 align-items:center;
 gap:5px;
 min-width:0;
 }
-
 .tma-avatar-circle{
 width:13px;
 height:13px;
@@ -832,7 +688,6 @@ font-weight:800;
 color:#0d0f12;
 flex-shrink:0;
 }
-
 .tma-msg-author{
 font-size:12px;
 font-weight:700;
@@ -840,22 +695,18 @@ white-space:nowrap;
 overflow:hidden;
 text-overflow:ellipsis;
 }
-
 .tma-country-flag{font-size:12px;line-height:1;flex-shrink:0;}
-
 .tma-header-right{
 display:flex;
 align-items:center;
 gap:6px;
 flex-shrink:0;
 }
-
 .tma-msg-time{
 font-size:10px;
 color:#94a3b8;
 font-variant-numeric:tabular-nums;
 }
-
 .tma-reply-btn{
 font-size:11px;
 background:none;
@@ -865,7 +716,6 @@ opacity:0.85;
 cursor:pointer;
 padding:0;
 }
-
 .tma-quoted-reply{
 font-size:11px;
 padding:4px 8px;
@@ -874,13 +724,11 @@ border-left:3px solid #38bdf8;
 background:rgba(0,0,0,0.28);
 border-radius:4px;
 }
-
 .tma-msg-text{
 font-size:14px;
 line-height:1.35;
 color:#f8fafc;
 }
-
 #tma-reply-preview{
 display:none;
 flex-shrink:0;
@@ -892,7 +740,6 @@ justify-content:space-between;
 align-items:center;
 gap:8px;
 }
-
 #tma-cancel-reply{
 background:none;
 border:none;
@@ -900,7 +747,6 @@ color:#ffffff;
 font-size:15px;
 cursor:pointer;
 }
-
 #tma-chat-form{
 display:flex;
 flex-shrink:0;
@@ -909,7 +755,6 @@ padding:8px 10px;
 background:#14171c;
 border-top:1px solid rgba(255,255,255,0.08);
 }
-
 #tma-msg-input{
 flex:1;
 padding:10px 14px;
@@ -920,7 +765,6 @@ background:#0d0f12;
 color:#ffffff;
 font-size:14px;
 }
-
 #tma-send-btn{
 padding:0 18px;
 border-radius:20px;
@@ -931,7 +775,6 @@ font-weight:700;
 font-size:14px;
 cursor:pointer;
 }
-
 /* FOOTER */
 .site-footer{
 margin-top:20px;
@@ -940,14 +783,12 @@ background:transparent;
 border-top:1px solid rgba(255,255,255,.06);
 text-align:center;
 }
-
 .footer-logo{
 font-size:19px;
 font-weight:700;
 margin-bottom:18px;
 color:#16d96f;
 }
-
 .grok-text{
 display:block;
 font-size:11px;
@@ -956,7 +797,6 @@ color:#9ca3af;
 margin-top:4px;
 letter-spacing:.5px;
 }
-
 .footer-menu{
 display:flex;
 flex-wrap:wrap;
@@ -964,7 +804,6 @@ justify-content:center;
 gap:10px;
 margin-bottom:18px;
 }
-
 .footer-menu a{
 text-decoration:none;
 background:#0d2230;
@@ -975,7 +814,6 @@ font-weight:600;
 color:#d7d7d7;
 border:1px solid rgba(255,255,255,.05);
 }
-
 .footer-text{
 font-size:11px;
 line-height:1.7;
@@ -983,20 +821,17 @@ color:#f5f5f5;
 max-width:330px;
 margin:auto auto 18px;
 }
-
 .ad-slot{
 margin:18px auto;
 display:flex;
 justify-content:center;
 }
-
 .footer-icons{
 display:flex;
 justify-content:center;
 gap:16px;
 margin:20px 0;
 }
-
 .icon{
 width:42px;
 height:42px;
@@ -1007,26 +842,22 @@ justify-content:center;
 cursor:pointer;
 border:none;
 }
-
 .icon img{
 width:18px;
 height:20px;
 object-fit:contain;
 }
-
 .footer-note{
 font-size:10px;
 color:#f5f5f5;
 margin-bottom:10px;
 text-shadow:0 0 6px rgba(255,255,255,.4);
 }
-
 .copyright{
 font-size:10px;
 color:#ffffff;
 text-shadow:0 0 6px rgba(255,255,255,.4);
 }
-
 .lead-partner{
 display:flex;
 flex-direction:column;
@@ -1034,472 +865,576 @@ align-items:center;
 justify-content:center;
 padding:10px 0;
 }
-
 .partner-logos img{
 height:30px;
 width:auto;
 filter:drop-shadow(0 0 6px rgba(255,255,255,.15));
 }
-
 .partner-text{
 margin-top:6px;
 font-size:11px;
 font-weight:500;
 color:#ffffff;
 }
-
+/* AI LOADER */
+.ai-loader{
+display:inline-block;
+width:14px;
+height:14px;
+margin-right:8px;
+border:2px solid rgba(255,255,255,.25);
+border-top:2px solid #00ff73;
+border-radius:50%;
+animation:aiSpin .8s linear infinite;
+vertical-align:middle;
+}
+@keyframes aiSpin{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
 /* LIVE INDICATORS */
 .live-indicator{
 color:#ff2020;
 animation:liveDotBlink 1s infinite;
 }
-
 @keyframes liveDotBlink{
 0%,100%{opacity:1;}
 50%{opacity:0.2;}
 }
-
 .live-blink{
 background:#dc2626 !important;
 color:#ffffff !important;
 animation:liveButtonBlink 1s infinite;
 }
-
 @keyframes liveButtonBlink{
 0%,100%{opacity:1;}
 50%{opacity:0.5;}
 }
-
 /* MOBILE */
 @media(max-width:480px){
 .team-logo{width:50px !important;height:50px !important;}
 .team-logo img{width:50px !important;height:50px !important;object-fit:contain;}
 .team-name{font-size:13px;}
-.vs{font-size:20px;}
+.vs{font-size:18px;}
 .odds-box{width:75px;}
-.odds-box strong{font-size:20px;}
+.odds-box strong{font-size:18px;}
 .bet,.watch{height:44px;font-size:13px;}
 .bottom-nav{width:96%;height:75px;}
 .grok-button{width:80px;height:80px;margin-top:-25px;border-radius:30px;}
 .nav-icon{font-size:24px;}
 .grok-button .nav-icon{font-size:30px;}
 }
-
 .page{display:none;}
 .page.active{display:block;}
-
 @keyframes blinkRed {
-  0%, 100% {
-    background-color: #b91c1c;
-  }
-  50% {
-    background-color: #5c1919;
-  }
+0%, 100% {
+background-color: #b91c1c;
 }
-
+50% {
+background-color: #5c1919;
+}
+}
 .watch.blink-red {
-  animation: blinkRed 1.4s ease-in-out infinite;
+animation: blinkRed 1.4s ease-in-out infinite;
 }
-
 .watch.no-blink {
-  animation: none !important;
-  background-color: #3b3b3b !important;
+animation: none !important;
+background-color: #3b3b3b !important;
 }
-
 #tma-splash {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 36px 24px 28px;
-  background:
-    radial-gradient(circle at 50% 24%, rgba(22, 163, 74, 0.22), transparent 55%),
-    radial-gradient(circle at 80% 78%, rgba(56, 189, 248, 0.12), transparent 50%),
-    #090b0e;
-  color: #f8fafc;
-  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+position: fixed;
+inset: 0;
+z-index: 9999;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: space-between;
+padding: 36px 24px 28px;
+background:
+radial-gradient(circle at 50% 24%, rgba(22, 163, 74, 0.22), transparent 55%),
+radial-gradient(circle at 80% 78%, rgba(56, 189, 248, 0.12), transparent 50%),
+#090b0e;
+color: #f8fafc;
+transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
 }
-
 #tma-splash.is-hidden {
-  opacity: 0;
-  transform: scale(1.03);
-  visibility: hidden;
-  pointer-events: none;
+opacity: 0;
+transform: scale(1.03);
+visibility: hidden;
+pointer-events: none;
 }
-
 .splash-top-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #cbd5e1;
-  animation: fadeDown 0.6s ease both;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 6px 12px;
+border-radius: 999px;
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(255, 255, 255, 0.1);
+font-size: 11px;
+font-weight: 600;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+color: #cbd5e1;
+animation: fadeDown 0.6s ease both;
 }
-
 .live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 10px #22c55e;
-  animation: pulseDot 1.3s infinite ease-in-out;
+width: 7px;
+height: 7px;
+border-radius: 50%;
+background: #22c55e;
+box-shadow: 0 0 10px #22c55e;
+animation: pulseDot 1.3s infinite ease-in-out;
 }
-
 .splash-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  max-width: 360px;
-  width: 100%;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+max-width: 360px;
+width: 100%;
 }
-
 .emblem-ring {
-  position: relative;
-  width: 88px;
-  height: 88px;
-  border-radius: 26px;
-  background: linear-gradient(145deg, #16a34a, #0f5132);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 40px;
-  box-shadow: 0 18px 40px rgba(22, 163, 74, 0.35);
-  animation: emblemPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+position: relative;
+width: 88px;
+height: 88px;
+border-radius: 26px;
+background: linear-gradient(145deg, #16a34a, #0f5132);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 40px;
+box-shadow: 0 18px 40px rgba(22, 163, 74, 0.35);
+animation: emblemPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-
 .emblem-ring::after {
-  content: "";
-  position: absolute;
-  inset: -7px;
-  border-radius: 32px;
-  border: 1.5px solid rgba(74, 222, 128, 0.45);
-  animation: ringExpand 1.8s infinite ease-out;
+content: "";
+position: absolute;
+inset: -7px;
+border-radius: 32px;
+border: 1.5px solid rgba(74, 222, 128, 0.45);
+animation: ringExpand 1.8s infinite ease-out;
 }
-
 .splash-title {
-  margin-top: 22px;
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  animation: fadeUp 0.65s 0.12s ease both;
+margin-top: 22px;
+font-size: 26px;
+font-weight: 800;
+letter-spacing: -0.02em;
+animation: fadeUp 0.65s 0.12s ease both;
 }
-
 .splash-title span {
-  color: #4ade80;
+color: #4ade80;
 }
-
 .splash-subtitle {
-  margin-top: 8px;
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: #94a3b8;
-  animation: fadeUp 0.65s 0.22s ease both;
+margin-top: 8px;
+font-size: 13.5px;
+line-height: 1.45;
+color: #94a3b8;
+animation: fadeUp 0.65s 0.22s ease both;
 }
-
 .preview-card {
-  margin-top: 22px;
-  width: 100%;
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: rgba(20, 23, 28, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-  text-align: left;
-  animation: fadeUp 0.7s 0.3s ease both;
+margin-top: 22px;
+width: 100%;
+padding: 14px 16px;
+border-radius: 16px;
+background: rgba(20, 23, 28, 0.92);
+border: 1px solid rgba(255, 255, 255, 0.09);
+box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+text-align: left;
+animation: fadeUp 0.7s 0.3s ease both;
 }
-
 .preview-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 11px;
-  color: #94a3b8;
-  margin-bottom: 8px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 11px;
+color: #94a3b8;
+margin-bottom: 8px;
 }
-
 .preview-badge {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(239, 68, 68, 0.16);
-  border: 1px solid rgba(248, 113, 113, 0.4);
-  color: #fca5a5;
-  font-weight: 700;
-  font-size: 10px;
+padding: 2px 8px;
+border-radius: 999px;
+background: rgba(239, 68, 68, 0.16);
+border: 1px solid rgba(248, 113, 113, 0.4);
+color: #fca5a5;
+font-weight: 700;
+font-size: 10px;
 }
-
 .preview-teams {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 15px;
-  font-weight: 700;
-  color: #f8fafc;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 15px;
+font-weight: 700;
+color: #f8fafc;
 }
-
 .preview-vs {
-  font-size: 11px;
-  color: #64748b;
-  font-weight: 700;
+font-size: 11px;
+color: #64748b;
+font-weight: 700;
 }
-
 .preview-meta {
-  margin-top: 10px;
-  display: flex;
-  gap: 8px;
-  font-size: 11.5px;
-  color: #cbd5e1;
+margin-top: 10px;
+display: flex;
+gap: 8px;
+font-size: 11.5px;
+color: #cbd5e1;
 }
-
 .preview-chip {
-  padding: 4px 8px;
-  border-radius: 8px;
-  background: #0d0f12;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+padding: 4px 8px;
+border-radius: 8px;
+background: #0d0f12;
+border: 1px solid rgba(255, 255, 255, 0.06);
 }
-
 .splash-bottom {
-  width: 100%;
-  max-width: 360px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  animation: fadeUp 0.7s 0.38s ease both;
+width: 100%;
+max-width: 360px;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 12px;
+animation: fadeUp 0.7s 0.38s ease both;
 }
-
 .progress-track {
-  width: 100%;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
+width: 100%;
+height: 4px;
+border-radius: 999px;
+background: rgba(255, 255, 255, 0.08);
+overflow: hidden;
 }
-
 .progress-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #16a34a, #4ade80);
-  animation: loadBar 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+height: 100%;
+width: 0%;
+border-radius: 999px;
+background: linear-gradient(90deg, #16a34a, #4ade80);
+animation: loadBar 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-
 .splash-actions {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-  color: #94a3b8;
+width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 12px;
+color: #94a3b8;
 }
-
 .skip-btn {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #f8fafc;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
+background: rgba(255, 255, 255, 0.06);
+border: 1px solid rgba(255, 255, 255, 0.12);
+color: #f8fafc;
+padding: 6px 12px;
+border-radius: 999px;
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
 }
-
+.app-shell {
+text-align: center;
+padding: 24px;
+}
+.replay-btn {
+margin-top: 14px;
+padding: 10px 18px;
+border-radius: 12px;
+border: none;
+background: #16a34a;
+color: #ffffff;
+font-weight: 700;
+cursor: pointer;
+}
 @keyframes emblemPop {
-  0% { opacity: 0; transform: scale(0.75) translateY(10px); }
-  100% { opacity: 1; transform: scale(1) translateY(0); }
+0% { opacity: 0; transform: scale(0.75) translateY(10px); }
+100% { opacity: 1; transform: scale(1) translateY(0); }
 }
-
 @keyframes ringExpand {
-  0% { opacity: 0.75; transform: scale(0.96); }
-  100% { opacity: 0; transform: scale(1.18); }
+0% { opacity: 0.75; transform: scale(0.96); }
+100% { opacity: 0; transform: scale(1.18); }
 }
-
 @keyframes pulseDot {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.35); opacity: 0.65; }
+0%, 100% { transform: scale(1); opacity: 1; }
+50% { transform: scale(1.35); opacity: 0.65; }
 }
-
 @keyframes loadBar {
-  0% { width: 0%; }
-  65% { width: 78%; }
-  100% { width: 100%; }
+0% { width: 0%; }
+65% { width: 78%; }
+100% { width: 100%; }
 }
-
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+from { opacity: 0; transform: translateY(12px); }
+to { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes fadeDown {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
+from { opacity: 0; transform: translateY(-10px); }
+to { opacity: 1; transform: translateY(0); }
 }
-
+body.home-locked {
+overflow: hidden !important;
+height: 100vh;
+height: 100dvh;
+padding-bottom: 0 !important;
+overscroll-behavior: none;
+}
+.watch.bet-btn{
+transform:none !important;
+white-space:nowrap !important;
+line-height:1 !important;
+padding:0 8px !important;
+font-size:12px !important;
+}
+@media(max-width:480px){
+.watch.bet-btn{
+font-size:11.5px !important;
+padding:0 6px !important;
+}
+}
+.watch.lock-countdown.countdown-btn{
+transform:none !important;
+white-space:normal !important;
+word-break:break-word !important;
+line-height:1.15 !important;
+padding:4px 6px !important;
+font-size:10.5px !important;
+min-height:42px;
+}
+.watch.lock-countdown.countdown-btn .countdown{
+white-space:normal !important;
+font-size:10.5px !important;
+}
+@media(max-width:480px){
+.watch.lock-countdown.countdown-btn,
+.watch.lock-countdown.countdown-btn .countdown{
+font-size:10px !important;
+line-height:1.15 !important;
+padding:4px 5px !important;
+}
+}
 </style>
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 </head>
-
 <body>
-
 <div id="tma-splash" role="dialog" aria-label="App Loading">
-  <div class="splash-top-pill">
-    <span class="live-dot"></span>
-    <span>Matchday Intelligence</span>
-  </div>
-
-  <div class="splash-center">
-    <div class="emblem-ring">⚽</div>
-    <h1 class="splash-title">Pitch<span>Pulse</span> AI</h1>
-    <p class="splash-subtitle">
-      Live match cards, instant prediction unlocks, and real-time community banter in Chat Room.
-    </p>
-
-    <div class="preview-card">
-      <div class="preview-card-top">
-        <span>UEFA LEAGUE • TONIGHT</span>
-        <span class="preview-badge">PICKS READY</span>
-      </div>
-      <div class="preview-teams">
-        <span>Benfica</span>
-        <span class="preview-vs">VS</span>
-        <span>OFI Crete</span>
-      </div>
-      <div class="preview-meta">
-        <span class="preview-chip">🔒 1-Tap Pick</span>
-        <span class="preview-chip">💬 Chat Room</span>
-        <span class="preview-chip">📤 Card Share</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="splash-bottom">
-    <div class="progress-track">
-      <div class="progress-fill"></div>
-    </div>
-    <div class="splash-actions">
-      <span id="splash-status">Syncing matchday feed...</span>
-      <button type="button" class="skip-btn" id="skip-splash-btn">Enter →</button>
-    </div>
-  </div>
+<div class="splash-top-pill">
+<span class="live-dot"></span>
+<span>Matchday Intelligence</span>
 </div>
-
+<div class="splash-center">
+<div class="emblem-ring">⚽</div>
+<h1 class="splash-title">Pitch<span>Pulse</span> AI</h1>
+<p class="splash-subtitle">
+Live match cards, instant prediction unlocks, and real-time community banter in Chat Room.
+</p>
+<div class="preview-card">
+<div class="preview-card-top">
+<span>UEFA LEAGUE • TONIGHT</span>
+<span class="preview-badge">PICKS READY</span>
+</div>
+<div class="preview-teams">
+<span>Benfica</span>
+<span class="preview-vs">VS</span>
+<span>OFI Crete</span>
+</div>
+<div class="preview-meta">
+<span class="preview-chip">🔒 1-Tap Pick</span>
+<span class="preview-chip">💬 Chat Room</span>
+<span class="preview-chip">📤 Card Share</span>
+</div>
+</div>
+</div>
+<div class="splash-bottom">
+<div class="progress-track">
+<div class="progress-fill"></div>
+</div>
+<div class="splash-actions">
+<span id="splash-status">Syncing matchday feed...</span>
+<button type="button" class="skip-btn" id="skip-splash-btn">Enter →</button>
+</div>
+</div>
+</div>
+<!-- Rest of your Mini App content, bottom-nav, and <script> tags go here before </body> -->
 <div class="bottom-nav">
-
-<button type="button" onclick="showPage('homePage', this)" class="nav-item active">
-<div class="nav-icon">🏠</div>
+<button onclick="showPage('homePage', this)" class="nav-item active">
+<div class="nav-icon">
+🏠
+</div>
 <span>Home</span>
 </button>
-
-<button type="button" onclick="showPage('matchesPage', this)" class="nav-item">
-<div class="nav-icon">⚽</div>
+<button onclick="showPage('matchesPage', this)" class="nav-item">
+<div class="nav-icon">
+⚽
+</div>
 <span>Weekend</span>
 </button>
-
-<button type="button" onclick="showPage('aiTipsPage', this)" class="grok-button">
-<div class="nav-icon grok-icon">🏆</div>
+<button onclick="showPage('aiTipsPage', this)" class="grok-button">
+<div class="nav-icon grok-icon">
+🏆
+</div>
 <span>Today</span>
 </button>
-
-<button type="button" onclick="showPage('earnPage', this)" class="nav-item">
-<div class="nav-icon">$</div>
+<button onclick="showPage('earnPage', this)" class="nav-item">
+<div class="nav-icon">
+$
+</div>
 <span>Vote</span>
 </button>
-
 <button type="button" onclick="openChatRoom(this)" class="nav-item">
 <div class="nav-icon">💬</div>
 <span>Chat room</span>
 </button>
-
 </div>
-
 <header>
-
 <div class="header-top">
-
 <div class="logo-title">
 AI football 🤖 predictions
 </div>
-
 <div class="powered">
 POWERED BY GROK ENGINE
 </div>
-
 </div>
-
 <div class="tabs">
-
-<a class="tab active" href="https://omg10.com/4/7461956">⚽ All Matches</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇺🇸 Premier League</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇩🇪 Bundesliga</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇮🇹 Serie A</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇮🇹 Serie B</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇪🇸 LaLiga</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇫🇷 Ligue 1</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇵🇹 Liga Portugal</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇳🇱 Eredivisie</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇧🇪 Belgian Pro League</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇹🇷 Süper Lig</a>
-<a class="tab" href="https://omg10.com/4/7461956">🏴 Championship</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇦🇹 Austrian Bundesliga</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇨🇭 Swiss Super League</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇬🇷 Greek Super League</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇩🇰 Danish Superliga</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇸🇪 Swedish Allsvenskan</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇳🇴 Eliteserien</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇵🇱 Ekstraklasa</a>
-<a class="tab" href="https://omg10.com/4/7461956">🏆 UEFA Champions League</a>
-<a class="tab" href="https://omg10.com/4/7461956">🌍 UEFA Europa League</a>
-<a class="tab" href="https://omg10.com/4/7461956">🌐 UEFA Conference League</a>
-<a class="tab" href="https://omg10.com/4/7461956">🌎 FIFA Club World Cup</a>
-<a class="tab" href="https://omg10.com/4/7461956">🏴 League One</a>
-<a class="tab" href="https://omg10.com/4/7461956">🏴 League Two</a>
-<a class="tab" href="https://omg10.com/4/7461956">🏴 Scottish Premiership</a>
-
+<a class="tab active" href="https://omg10.com/4/7461956">
+⚽ All Matches
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇺🇸 Premier League
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇩🇪 Bundesliga
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇮🇹 Serie A
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇮🇹 Serie B
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇪🇸 LaLiga
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇫🇷 Ligue 1
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇵🇹 Liga Portugal
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇳🇱 Eredivisie
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇧🇪 Belgian Pro League
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇹🇷 Süper Lig
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🏴 Championship
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇦🇹 Austrian Bundesliga
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇨🇭 Swiss Super League
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇬🇷 Greek Super League
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇩🇰 Danish Superliga
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇸🇪 Swedish Allsvenskan
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇳🇴 Eliteserien
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇵🇱 Ekstraklasa
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🏆 UEFA Champions League
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🌍 UEFA Europa League
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🌐 UEFA Conference League
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🌎 FIFA Club World Cup
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🏴 League One
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🏴 League Two
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇧🇪 Belgian Pro League
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🏴 Scottish Premiership
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇨🇭 Swiss Super League
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇦🇹 Austrian Bundesliga
+</a>
+<a class="tab" href="https://omg10.com/4/7461956">
+🇬🇷 Greek Super League
+</a>
 </div>
-
+</div>
 </header>
-
 <div id="aiTipsPage" class="page">
-
 <div class="total-odds-box">
-
 <div class="total-date-label" style="color:#16a34a; font-weight:700; text-align:center; width:100%;">
-    TODAY MATCH PREDICTIONS
+TODAY MATCH PREDICTIONS
 </div>
-
+<!-- ========================= -->
 <!-- TODAY 1 -->
+<!-- ========================= -->
 <div class="card ai-tip-card">
 <div class="card-top">
-<div class="left-info"><div class="upcoming-badge">TODAY</div></div>
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
 <div class="hot">UEFA Champions</div>
 </div>
 <div class="match-area">
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/2deeeada311ee5a6a1ea62730aaf532c.png"></div>
-<div class="team-name">AC Omonia Nicosia</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/ng/main/res/2deeeada311ee5a6a1ea62730aaf532c.png">
+</div>
+<div class="team-name">
+AC Omonia Nicosia
+</div>
 </div>
 <div class="center">
-<div class="minute" data-kickoff="2026-12-10T18:47:00+01:00">Today 18:47</div>
+<div class="minute" data-kickoff="2026-12-10T18:47:00+01:00">
+Today 18:47
+</div>
 <div class="vs">VS</div>
-<div class="odds-box"><span>Odds</span><strong>1.18</strong></div>
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.18</strong>
+</div>
 </div>
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/8ad6230a6a60b49261b07e970280e62b.png"></div>
-<div class="team-name">Celtic 1</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/8ad6230a6a60b49261b07e970280e62b.png">
+</div>
+<div class="team-name">
+Celtic 1
+</div>
 </div>
 </div>
 <div class="confidence-wrap">
-<div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
-<div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+<div class="progress">
+<div class="progress-bar high" style="width:100%;"></div>
+</div>
 <div class="match-tabs">
 <a href="https://omg10.com/4/7461956">Overview</a>
 <a href="https://omg10.com/4/7461956">H2H</a>
@@ -1508,38 +1443,72 @@ POWERED BY GROK ENGINE
 <a href="https://omg10.com/4/7461956">Odds</a>
 </div>
 </div>
-<div class="prediction">Celtic Over 0.5 Goals</div>
+<div class="prediction">
+Celtic Over 0.5 Goals
+</div>
 <div class="buttons">
-<button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
-<button class="watch blink-red" type="button" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
-<button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBETS</button>
+<button class="watch no-blink" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
+💬 LIVE CHAT
+</button>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+<button class="watch bet-btn" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBETS
+</button>
 </div>
 </div>
-
+<!-- ========================= -->
 <!-- TODAY 2 -->
+<!-- ========================= -->
 <div class="card ai-tip-card">
 <div class="card-top">
-<div class="left-info"><div class="upcoming-badge">TODAY</div></div>
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
 <div class="hot">UEFA Champions</div>
 </div>
 <div class="match-area">
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/18eb14f4bc94d32796c6998549a5c914.png"></div>
-<div class="team-name">Alkmaar</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/18eb14f4bc94d32796c6998549a5c914.png">
+</div>
+<div class="team-name">
+Alkmaar
+</div>
 </div>
 <div class="center">
-<div class="minute" data-kickoff="2026-12-10T18:47:00+01:00">Today 18:47</div>
+<div class="minute" data-kickoff="2026-12-10T18:47:00+01:00">
+Today 18:47
+</div>
 <div class="vs">VS</div>
-<div class="odds-box"><span>Odds</span><strong>1.45</strong></div>
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.45</strong>
+</div>
 </div>
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/ce260c9dd52b6cdaf80a629e1b32e3c3.png"></div>
-<div class="team-name">Sturm Graz</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/ce260c9dd52b6cdaf80a629e1b32e3c3.png">
+</div>
+<div class="team-name">
+Sturm Graz
+</div>
 </div>
 </div>
 <div class="confidence-wrap">
-<div class="confidence-head"><span>🤖AI confidence</span><span class="percent">59</span></div>
-<div class="progress"><div class="progress-bar medium" style="width:59%;"></div></div>
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">59</span>
+</div>
+<div class="progress">
+<div class="progress-bar medium" style="width:59%;"></div>
+</div>
 <div class="match-tabs">
 <a href="https://omg10.com/4/7461956">Overview</a>
 <a href="https://omg10.com/4/7461956">H2H</a>
@@ -1548,38 +1517,72 @@ POWERED BY GROK ENGINE
 <a href="https://omg10.com/4/7461956">Odds</a>
 </div>
 </div>
-<div class="prediction">Home win (2up)</div>
+<div class="prediction">
+Home win (2up)
+</div>
 <div class="buttons">
-<button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
-<button class="watch blink-red" type="button" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
-<button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBETS</button>
+<button class="watch no-blink" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
+💬 LIVE CHAT
+</button>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+<button class="watch bet-btn" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBETS
+</button>
 </div>
 </div>
-
+<!-- ========================= -->
 <!-- TODAY 3 -->
+<!-- ========================= -->
 <div class="card ai-tip-card">
 <div class="card-top">
-<div class="left-info"><div class="upcoming-badge">TODAY</div></div>
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
 <div class="hot">UEFA Champions</div>
 </div>
 <div class="match-area">
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/ab464acd5959edf70c61cd5d9698a77c.png"></div>
-<div class="team-name">Hapoel Be`er</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/ab464acd5959edf70c61cd5d9698a77c.png">
+</div>
+<div class="team-name">
+Hapoel Be`er
+</div>
 </div>
 <div class="center">
-<div class="minute" data-kickoff="2026-12-10T18:47:00+01:00">Today 18:47</div>
+<div class="minute" data-kickoff="2026-12-10T18:47:00+01:00">
+Today 18:47
+</div>
 <div class="vs">VS</div>
-<div class="odds-box"><span>Odds</span><strong>1.87</strong></div>
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.87</strong>
+</div>
 </div>
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/9/99/Juventus_FC_2017_squared_icon_%28white%29.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"></div>
-<div class="team-name">Juventus</div>
+<div class="team-logo">
+<img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/9/99/Juventus_FC_2017_squared_icon_%28white%29.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original">
+</div>
+<div class="team-name">
+Juventus
+</div>
 </div>
 </div>
 <div class="confidence-wrap">
-<div class="confidence-head"><span>🤖AI confidence</span><span class="percent">49</span></div>
-<div class="progress"><div class="progress-bar low" style="width:49%;"></div></div>
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">49</span>
+</div>
+<div class="progress">
+<div class="progress-bar low" style="width:49%;"></div>
+</div>
 <div class="match-tabs">
 <a href="https://omg10.com/4/7461956">Overview</a>
 <a href="https://omg10.com/4/7461956">H2H</a>
@@ -1588,38 +1591,72 @@ POWERED BY GROK ENGINE
 <a href="https://omg10.com/4/7461956">Odds</a>
 </div>
 </div>
-<div class="prediction">BTTS (Yes)</div>
+<div class="prediction">
+BTTS (Yes)
+</div>
 <div class="buttons">
-<button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
-<button class="watch blink-red" type="button" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
-<button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBETS</button>
+<button class="watch no-blink" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
+💬 LIVE CHAT
+</button>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+<button class="watch bet-btn" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBETS
+</button>
 </div>
 </div>
-
+<!-- ========================= -->
 <!-- TODAY 4 -->
+<!-- ========================= -->
 <div class="card ai-tip-card">
 <div class="card-top">
-<div class="left-info"><div class="upcoming-badge">TODAY</div></div>
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
 <div class="hot">UEFA Champions</div>
 </div>
 <div class="match-area">
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/236c7f062037b4f96bb532bfff85a25c.png"></div>
-<div class="team-name">Jagiellonia</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/236c7f062037b4f96bb532bfff85a25c.png">
+</div>
+<div class="team-name">
+Jagiellonia
+</div>
 </div>
 <div class="center">
-<div class="minute" data-kickoff="2026-12-10T18:47:00+01:00">Today 18:47</div>
+<div class="minute" data-kickoff="2026-12-10T18:47:00+01:00">
+Today 18:47
+</div>
 <div class="vs">VS</div>
-<div class="odds-box"><span>Odds</span><strong>1.18</strong></div>
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.18</strong>
+</div>
 </div>
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/ac71b0a1a6b0a8fd8c6f6169d1f06fb9.png"></div>
-<div class="team-name">Crystal Palace</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/ac71b0a1a6b0a8fd8c6f6169d1f06fb9.png">
+</div>
+<div class="team-name">
+Crystal Palace
+</div>
 </div>
 </div>
 <div class="confidence-wrap">
-<div class="confidence-head"><span>🤖AI confidence</span><span class="percent">89</span></div>
-<div class="progress"><div class="progress-bar high" style="width:89%;"></div></div>
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">89</span>
+</div>
+<div class="progress">
+<div class="progress-bar high" style="width:89%;"></div>
+</div>
 <div class="match-tabs">
 <a href="https://omg10.com/4/7461956">Overview</a>
 <a href="https://omg10.com/4/7461956">H2H</a>
@@ -1628,38 +1665,72 @@ POWERED BY GROK ENGINE
 <a href="https://omg10.com/4/7461956">Odds</a>
 </div>
 </div>
-<div class="prediction">Over 1.5 Goals (early)</div>
+<div class="prediction">
+Over 1.5 Goals (early)
+</div>
 <div class="buttons">
-<button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
-<button class="watch blink-red" type="button" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
-<button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBETS</button>
+<button class="watch no-blink" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
+💬 LIVE CHAT
+</button>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+<button class="watch bet-btn" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBETS
+</button>
 </div>
 </div>
-
+<!-- ========================= -->
 <!-- TODAY 5 -->
+<!-- ========================= -->
 <div class="card ai-tip-card">
 <div class="card-top">
-<div class="left-info"><div class="upcoming-badge">TODAY</div></div>
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
 <div class="hot">UEFA Champions</div>
 </div>
 <div class="match-area">
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/e45632ce7cbac3ffd5b1701b0a0b903a.png"></div>
-<div class="team-name">Marseille</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/ng/main/res/e45632ce7cbac3ffd5b1701b0a0b903a.png">
+</div>
+<div class="team-name">
+Marseille
+</div>
 </div>
 <div class="center">
-<div class="minute" data-kickoff="2026-12-10T18:47:00+01:00">Today 18:47</div>
+<div class="minute" data-kickoff="2026-12-10T18:47:00+01:00">
+Today 18:47
+</div>
 <div class="vs">VS</div>
-<div class="odds-box"><span>Odds</span><strong>1.66</strong></div>
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.66</strong>
+</div>
 </div>
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/499db74fbb79a88f6eee8493a5e04ab4.png"></div>
-<div class="team-name">Celta</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/499db74fbb79a88f6eee8493a5e04ab4.png">
+</div>
+<div class="team-name">
+Celta
+</div>
 </div>
 </div>
 <div class="confidence-wrap">
-<div class="confidence-head"><span>🤖AI confidence</span><span class="percent">59</span></div>
-<div class="progress"><div class="progress-bar medium" style="width:59%;"></div></div>
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">59</span>
+</div>
+<div class="progress">
+<div class="progress-bar medium" style="width:59%;"></div>
+</div>
 <div class="match-tabs">
 <a href="https://omg10.com/4/7461956">Overview</a>
 <a href="https://omg10.com/4/7461956">H2H</a>
@@ -1668,38 +1739,72 @@ POWERED BY GROK ENGINE
 <a href="https://omg10.com/4/7461956">Odds</a>
 </div>
 </div>
-<div class="prediction">BTTS (Yes)</div>
+<div class="prediction">
+BTTS (Yes)
+</div>
 <div class="buttons">
-<button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
-<button class="watch blink-red" type="button" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
-<button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBETS</button>
+<button class="watch no-blink" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
+💬 LIVE CHAT
+</button>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+<button class="watch bet-btn" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBETS
+</button>
 </div>
 </div>
-
+<!-- ========================= -->
 <!-- TODAY 6 -->
+<!-- ========================= -->
 <div class="card ai-tip-card">
 <div class="card-top">
-<div class="left-info"><div class="upcoming-badge">TODAY</div></div>
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
 <div class="hot">UEFA Champions</div>
 </div>
 <div class="match-area">
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/516a1eed8a30a60a63feeb353964cea1.png"></div>
-<div class="team-name">Rennes</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/516a1eed8a30a60a63feeb353964cea1.png">
+</div>
+<div class="team-name">
+Rennes
+</div>
 </div>
 <div class="center">
-<div class="minute" data-kickoff="2026-12-10T18:47:00+01:00">Today 18:47</div>
+<div class="minute" data-kickoff="2026-12-10T18:47:00+01:00">
+Today 18:47
+</div>
 <div class="vs">VS</div>
-<div class="odds-box"><span>Odds</span><strong>1.37</strong></div>
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.37</strong>
+</div>
 </div>
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/4cdd16a5ff4dd96e16dee73a970519f1.png"></div>
-<div class="team-name">GNK Dinamo</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/4cdd16a5ff4dd96e16dee73a970519f1.png">
+</div>
+<div class="team-name">
+GNK Dinamo
+</div>
 </div>
 </div>
 <div class="confidence-wrap">
-<div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
-<div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+<div class="progress">
+<div class="progress-bar high" style="width:100%;"></div>
+</div>
 <div class="match-tabs">
 <a href="https://omg10.com/4/7461956">Overview</a>
 <a href="https://omg10.com/4/7461956">H2H</a>
@@ -1708,38 +1813,72 @@ POWERED BY GROK ENGINE
 <a href="https://omg10.com/4/7461956">Odds</a>
 </div>
 </div>
-<div class="prediction">Home (1up)</div>
+<div class="prediction">
+Home (1up)
+</div>
 <div class="buttons">
-<button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
-<button class="watch blink-red" type="button" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
-<button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBETS</button>
+<button class="watch no-blink" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
+💬 LIVE CHAT
+</button>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+<button class="watch bet-btn" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBETS
+</button>
 </div>
 </div>
-
+<!-- ========================= -->
 <!-- TODAY 7 -->
+<!-- ========================= -->
 <div class="card ai-tip-card">
 <div class="card-top">
-<div class="left-info"><div class="upcoming-badge">TODAY</div></div>
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
 <div class="hot">UEFA Champions</div>
 </div>
 <div class="match-area">
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/22b579b33ac6283d18e9c1af1bf2eb36.png"></div>
-<div class="team-name">AC Milan</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/22b579b33ac6283d18e9c1af1bf2eb36.png">
+</div>
+<div class="team-name">
+AC Milan
+</div>
 </div>
 <div class="center">
-<div class="minute" data-kickoff="2026-12-10T21:03:00+01:00">Today 21:03</div>
+<div class="minute" data-kickoff="2026-12-10T21:03:00+01:00">
+Today 21:03
+</div>
 <div class="vs">VS</div>
-<div class="odds-box"><span>Odds</span><strong>1.30</strong></div>
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.30</strong>
+</div>
 </div>
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/308eb4932afea734e5106db9fe168113.png"></div>
-<div class="team-name">Sunderland AFC</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/308eb4932afea734e5106db9fe168113.png">
+</div>
+<div class="team-name">
+Sunderland AFC
+</div>
 </div>
 </div>
 <div class="confidence-wrap">
-<div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
-<div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+<div class="progress">
+<div class="progress-bar medium" style="width:⚡️100;"></div>
+</div>
 <div class="match-tabs">
 <a href="https://omg10.com/4/7461956">Overview</a>
 <a href="https://omg10.com/4/7461956">H2H</a>
@@ -1748,38 +1887,72 @@ POWERED BY GROK ENGINE
 <a href="https://omg10.com/4/7461956">Odds</a>
 </div>
 </div>
-<div class="prediction">Over 1.5 Goals (early)</div>
+<div class="prediction">
+Over 1.5 Goals (early)
+</div>
 <div class="buttons">
-<button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
-<button class="watch blink-red" type="button" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
-<button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBETS</button>
+<button class="watch no-blink" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
+💬 LIVE CHAT
+</button>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+<button class="watch bet-btn" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBETS
+</button>
 </div>
 </div>
-
+<!-- ========================= -->
 <!-- TODAY 8 -->
+<!-- ========================= -->
 <div class="card ai-tip-card">
 <div class="card-top">
-<div class="left-info"><div class="upcoming-badge">TODAY</div></div>
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
 <div class="hot">UEFA Champions</div>
 </div>
 <div class="match-area">
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/ec6e985bf4559f858e4720670a935179.png"></div>
-<div class="team-name">Bayer Leverkusen</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/ec6e985bf4559f858e4720670a935179.png">
+</div>
+<div class="team-name">
+Bayer Leverkusen
+</div>
 </div>
 <div class="center">
-<div class="minute" data-kickoff="2026-12-10T21:03:00+01:00">Today 21:03</div>
+<div class="minute" data-kickoff="2026-12-10T21:03:00+01:00">
+Today 21:03
+</div>
 <div class="vs">VS</div>
-<div class="odds-box"><span>Odds</span><strong>1.30</strong></div>
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.30</strong>
+</div>
 </div>
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/606f4ae66375fc4cc09a55f393dfbd1d.png"></div>
-<div class="team-name">Besiktas Istanbul</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/606f4ae66375fc4cc09a55f393dfbd1d.png">
+</div>
+<div class="team-name">
+Besiktas Istanbul
+</div>
 </div>
 </div>
 <div class="confidence-wrap">
-<div class="confidence-head"><span>🤖AI confidence</span><span class="percent">29</span></div>
-<div class="progress"><div class="progress-bar low" style="width:29%;"></div></div>
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">29</span>
+</div>
+<div class="progress">
+<div class="progress-bar low" style="width:29%;"></div>
+</div>
 <div class="match-tabs">
 <a href="https://omg10.com/4/7461956">Overview</a>
 <a href="https://omg10.com/4/7461956">H2H</a>
@@ -1788,38 +1961,72 @@ POWERED BY GROK ENGINE
 <a href="https://omg10.com/4/7461956">Odds</a>
 </div>
 </div>
-<div class="prediction">Home (2up)</div>
+<div class="prediction">
+Home (2up)
+</div>
 <div class="buttons">
-<button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
-<button class="watch blink-red" type="button" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
-<button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBETS</button>
+<button class="watch no-blink" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
+💬 LIVE CHAT
+</button>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+<button class="watch bet-btn" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBETS
+</button>
 </div>
 </div>
-
+<!-- ========================= -->
 <!-- TODAY 9 -->
+<!-- ========================= -->
 <div class="card ai-tip-card">
 <div class="card-top">
-<div class="left-info"><div class="upcoming-badge">TODAY</div></div>
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
 <div class="hot">UEFA Champions</div>
 </div>
 <div class="match-area">
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/eab7d16cc2616a4cfa29ec4441c5f979.png"></div>
-<div class="team-name">Benfica</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/eab7d16cc2616a4cfa29ec4441c5f979.png">
+</div>
+<div class="team-name">
+Benfica
+</div>
 </div>
 <div class="center">
-<div class="minute" data-kickoff="2026-12-10T21:03:00+01:00">Today 21:03</div>
+<div class="minute" data-kickoff="2026-12-10T21:03:00+01:00">
+Today 21:03
+</div>
 <div class="vs">VS</div>
-<div class="odds-box"><span>Odds</span><strong>1.14</strong></div>
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.14</strong>
+</div>
 </div>
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/4fb9c3aee3349841ca9ac895ef6369a0.png"></div>
-<div class="team-name">OFI Crete</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/ng/main/res/4fb9c3aee3349841ca9ac895ef6369a0.png">
+</div>
+<div class="team-name">
+OFI Crete
+</div>
 </div>
 </div>
 <div class="confidence-wrap">
-<div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
-<div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+<div class="progress">
+<div class="progress-bar high" style="width:100%;"></div>
+</div>
 <div class="match-tabs">
 <a href="https://omg10.com/4/7461956">Overview</a>
 <a href="https://omg10.com/4/7461956">H2H</a>
@@ -1828,38 +2035,72 @@ POWERED BY GROK ENGINE
 <a href="https://omg10.com/4/7461956">Odds</a>
 </div>
 </div>
-<div class="prediction">Home win</div>
+<div class="prediction">
+Home win
+</div>
 <div class="buttons">
-<button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
-<button class="watch blink-red" type="button" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
-<button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBETS</button>
+<button class="watch no-blink" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
+💬 LIVE CHAT
+</button>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+<button class="watch bet-btn" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBETS
+</button>
 </div>
 </div>
-
+<!-- ========================= -->
 <!-- TODAY 10 -->
+<!-- ========================= -->
 <div class="card ai-tip-card">
 <div class="card-top">
-<div class="left-info"><div class="upcoming-badge">TODAY</div></div>
+<div class="left-info">
+<div class="upcoming-badge">TODAY</div>
+</div>
 <div class="hot">UEFA Champions</div>
 </div>
 <div class="match-area">
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/79111db9b222681556b23702a70ef825.png"></div>
-<div class="team-name">Bournemouth</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/79111db9b222681556b23702a70ef825.png">
+</div>
+<div class="team-name">
+Bournemouth
+</div>
 </div>
 <div class="center">
-<div class="minute" data-kickoff="2026-12-10T21:03:00+01:00">Today 21:03</div>
+<div class="minute" data-kickoff="2026-12-10T21:03:00+01:00">
+Today 21:03
+</div>
 <div class="vs">VS</div>
-<div class="odds-box"><span>Odds</span><strong>1.30</strong></div>
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.30</strong>
+</div>
 </div>
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/b6bca7e530418c4962cfe6f975fb30a7.png"></div>
-<div class="team-name">Viktoria Plzen</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/b6bca7e530418c4962cfe6f975fb30a7.png">
+</div>
+<div class="team-name">
+Viktoria Plzen
+</div>
 </div>
 </div>
 <div class="confidence-wrap">
-<div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
-<div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+<div class="progress">
+<div class="progress-bar high" style="width:100%;"></div>
+</div>
 <div class="match-tabs">
 <a href="https://omg10.com/4/7461956">Overview</a>
 <a href="https://omg10.com/4/7461956">H2H</a>
@@ -1868,169 +2109,221 @@ POWERED BY GROK ENGINE
 <a href="https://omg10.com/4/7461956">Odds</a>
 </div>
 </div>
-<div class="prediction">Home win (2up)</div>
+<div class="prediction">
+Home win (2up)
+</div>
 <div class="buttons">
-<button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
-<button class="watch blink-red" type="button" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
-<button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBETS</button>
+<button class="watch no-blink" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">
+💬 LIVE CHAT
+</button>
+<button class="watch blink-red" onclick="unlockPrediction(this)"
+style="color:#ffffff;cursor:pointer;">
+🔒 SEE PREDICTION
+</button>
+<button class="watch bet-btn" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBETS
+</button>
 </div>
 </div>
-
 </div>
-
 </div>
-
+</div>
 <div id="contestPage" class="page">
-
+<!-- Chat Room Container (Add id="chatRoomPage" or place inside your chat page wrapper) -->
 <div id="tma-chat-sticky-wrap">
-  <div class="total-date-label">
-    CHAT ROOM
-  </div>
-
-  <div id="tma-chat-box">
-    <div id="tma-reply-alert"></div>
-
-    <div id="tma-messages">
-      <div class="tma-status-note">Connecting to live chat...</div>
-    </div>
-
-    <div id="tma-reply-preview">
-      <span id="tma-reply-text"></span>
-      <button type="button" id="tma-cancel-reply" aria-label="Cancel reply">✕</button>
-    </div>
-
-    <form id="tma-chat-form">
-      <input type="text" id="tma-msg-input" placeholder="Message community..." autocomplete="off" maxlength="300" />
-      <button type="submit" id="tma-send-btn">Send</button>
-    </form>
-  </div>
+<div class="total-date-label">
+CHAT ROOM
 </div>
-
+<div id="tma-chat-box">
+<div id="tma-reply-alert"></div>
+<div id="tma-messages">
+<div class="tma-status-note">Connecting to live chat...</div>
 </div>
-
+<div id="tma-reply-preview">
+<span id="tma-reply-text"></span>
+<button type="button" id="tma-cancel-reply" aria-label="Cancel reply">✕</button>
+</div>
+<form id="tma-chat-form">
+<input type="text" id="tma-msg-input" placeholder="Message community..." autocomplete="off" maxlength="300" />
+<button type="submit" id="tma-send-btn">Send</button>
+</form>
+</div>
+</div>
+</div>
+</div>
 <div id="earnPage" class="page">
-
 <div class="vote-balance">
-  <div class="balance-info">
-    <span class="label">Your daily reward</span>
-    <h2 class="usd">$<span id="usdBalance">359</span></h2>
-    <p class="naira">≈ ₦<span id="nairaBalance">534,185</span></p>
-    <div class="profit">💰 COMING SOON: <span id="Coming soon">+0.00</span></div>
-  </div>
-  <div class="coin-icon">🪙</div>
+<div class="balance-info">
+<span class="label">Your daily reward</span>
+<h2 class="usd">
+$<span id="usdBalance">359</span>
+</h2>
+<p class="naira">
+≈ ₦<span id="nairaBalance">534,185</span>
+</p>
+<!-- PROFIT TODAY -->
+<div class="profit">
+💰 COMING SOON: <span id="Coming soon">+0.00</span>
 </div>
-
+</div>
+<div class="coin-icon">🪙</div>
+</div>
 <div class="vote-widget">
-  <div class="vote-header">
-    <div>
-      <h3>🔥$150 NEXT HOT VOTE</h3>
-      <p>Get correctly and withdraw rewards</p>
-    </div>
-    <span class="vote-badge">🔥 HOT</span>
-  </div>
-
-  <div class="vote-info">
-    <span class="vote-date">📅 13/12 15:00</span>
-  </div>
-
-  <div class="vote-match">
-    <div class="vote-team">
-      <img src="https://s.sporty.net/common/main/res/f26fb30eb018ee320992fb547ae5c96e.png">
-      <p>Arsenal</p>
-    </div>
-    <div class="vote-vs" style="font-weight: 900; font-size: 32px;">VS</div>
-    <div class="vote-team">
-      <img src="https://s.sporty.net/common/main/res/79111db9b222681556b23702a70ef825.png">
-      <p>Bournemouth</p>
-    </div>
-  </div>
-
-  <div class="vote-odds">Odds <b>5.61</b></div>
-  <div class="vote-question">Who will win?</div>
-
-  <div class="vote-options">
-    <button type="button" onclick="castVote('Arsenal')">Arsenal</button>
-    <button type="button" onclick="castVote('Draw')">Draw</button>
-    <button type="button" onclick="castVote('Bournemouth')">Bournemouth</button>
-  </div>
+<div class="vote-header">
+<div>
+<h3>🔥$150 NEXT HOT VOTE</h3>
+<p>Get correctly and withdraw rewards</p>
 </div>
-
+<span class="vote-badge">🔥 HOT</span>
 </div>
-
+<div class="vote-info">
+<span class="vote-date">📅 13/12 15:00</span>
+</div>
+<div class="vote-match">
+<div class="vote-team">
+<img src="https://s.sporty.net/common/main/res/f26fb30eb018ee320992fb547ae5c96e.png">
+<p>Arsenal</p>
+</div>
+<div class="vote-vs" style="font-weight: 900; font-size: 32px;">VS</div>
+<div class="vote-team">
+<img src="https://s.sporty.net/common/main/res/79111db9b222681556b23702a70ef825.png">
+<p>Bournemouth</p>
+</div>
+</div>
+<div class="vote-odds">
+Odds <b>5.61</b>
+</div>
+<div class="vote-question">
+Who will win?
+</div>
+<div class="vote-options">
+<button onclick="castVote('Arsenal')">
+Arsenal
+</button>
+<button onclick="castVote('Draw')">
+Draw
+</button>
+<button onclick="castVote('Bournemouth')">
+Bournemouth
+</button>
+</div>
+</div>
+</div>
 <div id="homePage" class="page active">
-
 <div class="simple-profile">
-  <div class="avatar-edit-wrap" onclick="triggerAvatarUpload()" title="Tap to change profile photo">
-    <img id="userPhoto" src="" alt="Profile Photo">
-    <span class="avatar-badge">📷</span>
-  </div>
-  <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event)">
-
-  <div class="profile-meta">
-    <h3>Welcome <span id="userName">User</span></h3>
-    <p>AI Football Predictions</p>
-    <div class="profile-photo-actions">
-      <button type="button" class="photo-action-btn primary" onclick="triggerAvatarUpload()">Upload Photo</button>
-      <button type="button" class="photo-action-btn" onclick="resetAvatarPhoto()">Reset</button>
-    </div>
-  </div>
-
-  <div class="coins">🪙 <span id="coinBalance"></span></div>
+<img id="userPhoto" src="" alt="Profile Photo" onclick="triggerAvatarUpload()" style="cursor:pointer;">
+<input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event)">
+<div>
+<h3>
+Welcome <span id="userName">User</span>
+</h3>
+<p>
+AI Football Predictions
+</p>
+<div style="margin-top:6px;display:flex;gap:6px;">
+<button type="button" onclick="triggerAvatarUpload()" style="padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);background:#1f2937;color:#fff;font-size:11px;cursor:pointer;">Upload Photo</button>
+<button type="button" onclick="resetAvatarPhoto()" style="padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);background:#1f2937;color:#fff;font-size:11px;cursor:pointer;">Reset</button>
 </div>
-
+</div>
+<div class="coins">
+🪙 <span id="coinBalance"></span>
+</div>
+</div>
 <div class="simple-banner">
-<h1>🤖 AI Match Predictions</h1>
-<p>Smart football analysis powered by Grok</p>
-<button type="button" onclick="showPage('matchesPage', this)">🔞 Open All Predictions</button>
+<h1>
+🤖 AI Match Predictions
+</h1>
+<p>
+Smart football analysis powered by Grok
+</p>
+<button onclick="showPage('matchesPage', this)">
+🔞 Open All Predictions
+</button>
 </div>
-
 <div class="simple-card">
 <h2>🏆 Daily 2 odds</h2>
 <p>Come back daily and get your 2 odds</p>
-<div class="reward" id="dailyRewardBox" onclick="handleDailyBooking()" style="cursor:pointer;">
+<div class="reward"
+id="dailyRewardBox"
+onclick="handleDailyBooking()"
+style="cursor:pointer;">
 🪙 <span id="dailyRewardText">GET CODE</span>
 </div>
 </div>
-
-<h2 class="title">Popular Countries🌍</h2>
+<h2 class="title">
+Popular Countries🌍
+</h2>
 <div class="countries">
-<div>🇬🇧<br>England</div>
-<div>🇺🇸<br>USA</div>
-<div>🇪🇸<br>Spain</div>
-</div>
+<div>
+🇬🇧
 
-</div>
 
+England
+</div>
+<div>
+🇺🇸
+
+
+USA
+</div>
+<div>
+🇪🇸
+
+
+Spain
+</div>
+</div>
+</div>
 <div id="matchesPage" class="page">
-
-<div class="container"></div>
-
+<div class="container">
+</div>
 <div id="premierLeague" class="league-page">
-
 <!-- UPCOMING CARD 1 -->
 <div class="card special-card">
 <div class="card-top">
-<div class="left-info"><div class="upcoming-badge rotating-upcoming">UPCOMING</div></div>
+<div class="left-info">
+<div class="upcoming-badge rotating-upcoming">UPCOMING</div>
+</div>
 <div class="hot rotating-bundesliga">Bundesliga</div>
 </div>
 <div class="match-area">
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/62fdb6f4ddbda82f334670205830d44a.png"></div>
-<div class="team-name">Borussia Dortmund</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/62fdb6f4ddbda82f334670205830d44a.png">
+</div>
+<div class="team-name">
+Borussia Dortmund
+</div>
 </div>
 <div class="center">
 <div class="minute">12/12 15:30</div>
 <div class="vs">VS</div>
-<div class="odds-box"><span>Odds</span><strong>1.40</strong></div>
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.40</strong>
+</div>
 </div>
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/3ac2d766b5632f7c48bc19b283228d01.png"></div>
-<div class="team-name">Augsburg</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/3ac2d766b5632f7c48bc19b283228d01.png">
+</div>
+<div class="team-name">
+Augsburg
+</div>
 </div>
 </div>
 <div class="confidence-wrap">
-<div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
-<div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+<div class="progress">
+<div class="progress-bar medium" style="width:⚡️100;"></div>
+</div>
 <div class="match-tabs">
 <a href="https://omg10.com/4/7461956">Overview</a>
 <a href="https://omg10.com/4/7461956">H2H</a>
@@ -2039,38 +2332,68 @@ POWERED BY GROK ENGINE
 <a href="https://omg10.com/4/7461956">Odds</a>
 </div>
 </div>
-<div class="prediction">HOME (2up)</div>
+<div class="prediction">
+HOME (2up)
+</div>
 <div class="buttons">
-<button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">💬 LIVE CHAT</button>
-<button class="watch lock-countdown countdown-btn" type="button" disabled style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span></button>
-<button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBET</button>
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+<button class="watch lock-countdown countdown-btn" disabled
+style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
+🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+</button>
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
 </div>
 </div>
-
 <!-- UPCOMING CARD 2 -->
 <div class="card special-card">
 <div class="card-top">
-<div class="left-info"><div class="upcoming-badge rotating-upcoming">UPCOMING</div></div>
+<div class="left-info">
+<div class="upcoming-badge rotating-upcoming">UPCOMING</div>
+</div>
 <div class="hot rotating-laliga">Spain LaLiga</div>
 </div>
 <div class="match-area">
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/c824a3e5ef3ccc07478f13125413cc8d.png"></div>
-<div class="team-name">Malaga CF</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/c824a3e5ef3ccc07478f13125413cc8d.png">
+</div>
+<div class="team-name">
+Malaga CF
+</div>
 </div>
 <div class="center">
 <div class="minute">12/12 18:30</div>
 <div class="vs">VS</div>
-<div class="odds-box"><span>Odds</span><strong>1.55</strong></div>
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.55</strong>
+</div>
 </div>
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/25e40441d42cce317a28037f85af13c1.png"></div>
-<div class="team-name">Barcelona</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/25e40441d42cce317a28037f85af13c1.png">
+</div>
+<div class="team-name">
+Barcelona
+</div>
 </div>
 </div>
 <div class="confidence-wrap">
-<div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
-<div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+<div class="progress">
+<div class="progress-bar medium" style="width:⚡️100;"></div>
+</div>
 <div class="match-tabs">
 <a href="https://omg10.com/4/7461956">Overview</a>
 <a href="https://omg10.com/4/7461956">H2H</a>
@@ -2079,38 +2402,68 @@ POWERED BY GROK ENGINE
 <a href="https://omg10.com/4/7461956">Odds</a>
 </div>
 </div>
-<div class="prediction">OVER 3.5 GOALS (early goals)</div>
+<div class="prediction">
+OVER 3.5 GOALS (early goals)
+</div>
 <div class="buttons">
-<button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">💬 LIVE CHAT</button>
-<button class="watch lock-countdown countdown-btn" type="button" disabled style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span></button>
-<button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBET</button>
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+<button class="watch lock-countdown countdown-btn" disabled
+style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
+🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+</button>
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
 </div>
 </div>
-
-<!-- UPCOMING CARD 3 -->
+<!-- UPCOMING CARD 3-->
 <div class="card special-card">
 <div class="card-top">
-<div class="left-info"><div class="upcoming-badge rotating-upcoming">UPCOMING</div></div>
+<div class="left-info">
+<div class="upcoming-badge rotating-upcoming">UPCOMING</div>
+</div>
 <div class="hot rotating-bundesliga">Bundesliga</div>
 </div>
 <div class="match-area">
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/8782aa644746aa1506cf699039c6f193.png"></div>
-<div class="team-name">Cologne</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/8782aa644746aa1506cf699039c6f193.png">
+</div>
+<div class="team-name">
+Cologne
+</div>
 </div>
 <div class="center">
 <div class="minute">12/12 15:30</div>
 <div class="vs">VS</div>
-<div class="odds-box"><span>Odds</span><strong>1.24</strong></div>
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.24</strong>
+</div>
 </div>
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/cefcc8051d4bcc0b2a15cf58bc887bc.png"></div>
-<div class="team-name">RB Leipzig</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/cefcc8051d4bcc0b2a15cf58bc887bc.png">
+</div>
+<div class="team-name">
+RB Leipzig
+</div>
 </div>
 </div>
 <div class="confidence-wrap">
-<div class="confidence-head"><span>🤖AI confidence</span><span class="percent">100</span></div>
-<div class="progress"><div class="progress-bar high" style="width:100%;"></div></div>
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">100</span>
+</div>
+<div class="progress">
+<div class="progress-bar medium" style="width:⚡️100;"></div>
+</div>
 <div class="match-tabs">
 <a href="https://omg10.com/4/7461956">Overview</a>
 <a href="https://omg10.com/4/7461956">H2H</a>
@@ -2119,38 +2472,68 @@ POWERED BY GROK ENGINE
 <a href="https://omg10.com/4/7461956">Odds</a>
 </div>
 </div>
-<div class="prediction">HOME or AWAY (12)</div>
+<div class="prediction">
+HOME or AWAY (12)
+</div>
 <div class="buttons">
-<button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">💬 LIVE CHAT</button>
-<button class="watch lock-countdown countdown-btn" type="button" disabled style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span></button>
-<button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBET</button>
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+<button class="watch lock-countdown countdown-btn" disabled
+style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
+🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+</button>
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
 </div>
 </div>
-
-<!-- UPCOMING CARD 4 -->
+<!-- UPCOMING CARD 4-->
 <div class="card special-card">
 <div class="card-top">
-<div class="left-info"><div class="upcoming-badge rotating-upcoming">UPCOMING</div></div>
+<div class="left-info">
+<div class="upcoming-badge rotating-upcoming">UPCOMING</div>
+</div>
 <div class="hot rotating-bundesliga">Bundesliga</div>
 </div>
 <div class="match-area">
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/c09dea833e599ae1024e0ec741d6c5d3.png"></div>
-<div class="team-name">Stuttgart</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/c09dea833e599ae1024e0ec741d6c5d3.png">
+</div>
+<div class="team-name">
+Stuttgart
+</div>
 </div>
 <div class="center">
 <div class="minute">12/12 15:30</div>
 <div class="vs">VS</div>
-<div class="odds-box"><span>Odds</span><strong>1.35</strong></div>
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.35</strong>
+</div>
 </div>
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/419af5fa7e4009da65ee6642f55a8188.png"></div>
-<div class="team-name">Union Berlin</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/419af5fa7e4009da65ee6642f55a8188.png">
+</div>
+<div class="team-name">
+Union Berlin
+</div>
 </div>
 </div>
 <div class="confidence-wrap">
-<div class="confidence-head"><span>🤖AI confidence</span><span class="percent">89</span></div>
-<div class="progress"><div class="progress-bar high" style="width:89%;"></div></div>
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">89</span>
+</div>
+<div class="progress">
+<div class="progress-bar medium" style="width:⚡️89;"></div>
+</div>
 <div class="match-tabs">
 <a href="https://omg10.com/4/7461956">Overview</a>
 <a href="https://omg10.com/4/7461956">H2H</a>
@@ -2159,38 +2542,68 @@ POWERED BY GROK ENGINE
 <a href="https://omg10.com/4/7461956">Odds</a>
 </div>
 </div>
-<div class="prediction">HOME WIN</div>
+<div class="prediction">
+HOME WIN
+</div>
 <div class="buttons">
-<button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">💬 LIVE CHAT</button>
-<button class="watch lock-countdown countdown-btn" type="button" disabled style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span></button>
-<button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBET</button>
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+<button class="watch lock-countdown" disabled
+style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
+🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+</button>
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
 </div>
 </div>
-
-<!-- UPCOMING CARD 5 -->
+<!-- UPCOMING CARD 5-->
 <div class="card special-card">
 <div class="card-top">
-<div class="left-info"><div class="upcoming-badge rotating-upcoming">UPCOMING</div></div>
+<div class="left-info">
+<div class="upcoming-badge rotating-upcoming">UPCOMING</div>
+</div>
 <div class="hot rotating-bundesliga">Bundesliga</div>
 </div>
 <div class="match-area">
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/6d599233da165a0cf0c89ed97a5cc58a.png"></div>
-<div class="team-name">Paderborn</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/6d599233da165a0cf0c89ed97a5cc58a.png">
+</div>
+<div class="team-name">
+Paderborn
+</div>
 </div>
 <div class="center">
 <div class="minute">12/12 15:30</div>
 <div class="vs">VS</div>
-<div class="odds-box"><span>Odds</span><strong>1.14</strong></div>
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.14</strong>
+</div>
 </div>
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/2128f6eca3897488d4ff53dbe97a6799.png"></div>
-<div class="team-name">SV 07 Elversberg</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/2128f6eca3897488d4ff53dbe97a6799.png">
+</div>
+<div class="team-name">
+SV 07 Elversberg
+</div>
 </div>
 </div>
 <div class="confidence-wrap">
-<div class="confidence-head"><span>🤖AI confidence</span><span class="percent">59</span></div>
-<div class="progress"><div class="progress-bar medium" style="width:59%;"></div></div>
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">59</span>
+</div>
+<div class="progress">
+<div class="progress-bar medium" style="width:⚡️59;"></div>
+</div>
 <div class="match-tabs">
 <a href="https://omg10.com/4/7461956">Overview</a>
 <a href="https://omg10.com/4/7461956">H2H</a>
@@ -2199,38 +2612,68 @@ POWERED BY GROK ENGINE
 <a href="https://omg10.com/4/7461956">Odds</a>
 </div>
 </div>
-<div class="prediction">OVER 1.5 GOALS (early goals)</div>
+<div class="prediction">
+OVER 1.5 GOALS (early goals)
+</div>
 <div class="buttons">
-<button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">💬 LIVE CHAT</button>
-<button class="watch lock-countdown countdown-btn" type="button" disabled style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span></button>
-<button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBET</button>
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+<button class="watch lock-countdown" disabled
+style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
+🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+</button>
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
 </div>
 </div>
-
-<!-- UPCOMING CARD 6 -->
+<!-- UPCOMING CARD 6-->
 <div class="card special-card">
 <div class="card-top">
-<div class="left-info"><div class="upcoming-badge rotating-upcoming">UPCOMING</div></div>
+<div class="left-info">
+<div class="upcoming-badge rotating-upcoming">UPCOMING</div>
+</div>
 <div class="hot rotating-bundesliga">Bundesliga</div>
 </div>
 <div class="match-area">
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/419af5fa7e4009da65ee6642f55a8188.png"></div>
-<div class="team-name">Borussia M</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/419af5fa7e4009da65ee6642f55a8188.png">
+</div>
+<div class="team-name">
+Borussia M
+</div>
 </div>
 <div class="center">
 <div class="minute">12/12 18:30</div>
 <div class="vs">VS</div>
-<div class="odds-box"><span>Odds</span><strong>1.31</strong></div>
+<div class="odds-box">
+<span>Odds</span>
+<strong>1.31</strong>
+</div>
 </div>
 <div class="team">
-<div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/f833e48e5339450f8ed4d5ef5a87fa4c.png"></div>
-<div class="team-name">Eintracht Frankfurt</div>
+<div class="team-logo">
+<img loading="lazy" src="https://s.sporty.net/common/main/res/f833e48e5339450f8ed4d5ef5a87fa4c.png">
+</div>
+<div class="team-name">
+Eintracht Frankfurt
+</div>
 </div>
 </div>
 <div class="confidence-wrap">
-<div class="confidence-head"><span>🤖AI confidence</span><span class="percent">49</span></div>
-<div class="progress"><div class="progress-bar low" style="width:49%;"></div></div>
+<div class="confidence-head">
+<span>🤖AI confidence</span>
+<span class="percent">49</span>
+</div>
+<div class="progress">
+<div class="progress-bar medium" style="width:⚡️49;"></div>
+</div>
 <div class="match-tabs">
 <a href="https://omg10.com/4/7461956">Overview</a>
 <a href="https://omg10.com/4/7461956">H2H</a>
@@ -2239,1062 +2682,1031 @@ POWERED BY GROK ENGINE
 <a href="https://omg10.com/4/7461956">Odds</a>
 </div>
 </div>
-<div class="prediction">HOME or AWAY (12)</div>
+<div class="prediction">
+HOME or AWAY (12)
+</div>
 <div class="buttons">
-<button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">💬 LIVE CHAT</button>
-<button class="watch lock-countdown countdown-btn" type="button" disabled style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span></button>
-<button class="watch bet-btn" type="button" onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">🔞 BET ON 1XBET</button>
+<button class="watch" type="button"
+onclick="showPage('contestPage', this)"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+💬 LIVE CHAT
+</button>
+<button class="watch lock-countdown" disabled
+style="background:#1E293B;color:#FFFFFF;cursor:not-allowed;">
+🔒 OPEN IN <span class="countdown" style="color:#FFFFFF;">5d 00h 00m 00s</span>
+</button>
+<button class="watch" type="button"
+onclick="window.open('https://refpa-65760.com/L?tag=d_4362235m_1599c_&site=4362235&ad=1599', '_blank')"
+style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
+🔞 BET ON 1XBET
+</button>
 </div>
 </div>
-
-<!-- FOOTER -->
+<!-- ===================== FOOTER ===================== -->
 <div class="site-footer">
-  <div class="footer-logo">
-    www.Aifootballpredictions.com
-    <br>
-    <span class="grok-text">Powered by Grok Imagination</span>
-  </div>
+<div class="footer-logo">
+www.Aifootballpredictions.com
 
-  <div class="footer-menu">
-    <a href="https://www.skysports.com/football/news" target="_blank">📰 Football News</a>
-    <a href="https://www.flashscore.com.ng/" target="_blank">📊 Live Scores</a>
-  </div>
 
-  <div class="footer-text">
-    Daily AI-powered football predictions, live scores, betting predictions & winning tips.
-  </div>
-
-  <div class="ad-slot">
-    <iframe scrolling="no" frameborder="0"
-      style="padding:0;margin:0;border:0;width:100%;max-width:560px;height:100px;border-radius:14px;overflow:hidden;"
-      src="https://refbanners.com/I?tag=d_4362235m_37443c_&site=4362235&ad=37443">
-    </iframe>
-  </div>
-
-  <div class="footer-icons">
-    <div class="icon" onclick="window.open('https://www.facebook.com/share/1Dry1ZtU7M/?mibextid=wwXIfr','_blank')">
-      <img loading="lazy" src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
-    </div>
-    <div class="icon" onclick="window.open('https://t.me/Aipredictio','_blank')">
-      <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg">
-    </div>
-    <div class="icon" onclick="window.open('https://whatsapp.com/channel/0029VbD8yDd96H4NaKBLpL2e','_blank')">
-      <img loading="lazy" src="https://cdn-icons-png.flaticon.com/512/733/733585.png">
-    </div>
-  </div>
-
-  <div class="footer-note">18+ Gamble Responsibly • Predictions are AI generated.</div>
-  <div class="copyright">© 2026 AI Football Predictions</div>
+<span class="grok-text">Powered by Grok Imagination</span>
 </div>
-
+<div class="footer-menu">
+<a href="https://www.skysports.com/football/news" target="_blank">📰 Football News</a>
+<a href="https://www.flashscore.com.ng/" target="_blank">📊 Live Scores</a>
+</div>
+<div class="footer-text">
+Daily AI-powered football predictions, live scores, betting predictions & winning tips.
+</div>
+<div class="ad-slot">
+<iframe scrolling="no" frameborder="0"
+style="padding:0;margin:0;border:0;width:100%;max-width:560px;height:100px;border-radius:14px;overflow:hidden;"
+src="https://refbanners.com/I?tag=d_4362235m_37443c_&site=4362235&ad=37443">
+</iframe>
+</div>
+<div class="footer-icons">
+<div class="icon" onclick="window.open('https://www.facebook.com/share/1Dry1ZtU7M/?mibextid=wwXIfr','_blank')">
+<img loading="lazy" src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+</div>
+<div class="icon" onclick="window.open('https://t.me/Aipredictio','_blank')">
+<img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg">
+</div>
+<div class="icon" onclick="window.open('https://whatsapp.com/channel/0029VbD8yDd96H4NaKBLpL2e','_blank')">
+<img loading="lazy" src="https://cdn-icons-png.flaticon.com/512/733/733585.png">
+</div>
+</div>
+<div class="footer-note">18+ Gamble Responsibly • Predictions are AI generated.</div>
+<div class="copyright">© 2026 AI Football Predictions</div>
+</div>
 <div class="lead-partner">
-  <div class="partner-logos">
-    <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/7/78/Fc-25-logo-white.png" alt="EA Sports">
-  </div>
-  <div class="partner-text">Official Lead Partner</div>
+<div class="partner-logos">
+<img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/7/78/Fc-25-logo-white.png" alt="EA Sports">
 </div>
-
+<div class="partner-text">Official Lead Partner</div>
 </div>
-
 </div>
-
+</div>
 <!-- ===================== SCRIPTS ===================== -->
-
 <script>
-/* ========== PAGE SWITCHING ========== */
+/* ========== PAGE SWITCHING (ONE CLEAN VERSION) ========== */
 function showPage(pageId, btnEl) {
-  document.querySelectorAll('.page').forEach(function(p) {
-    p.classList.remove('active');
-    p.style.display = 'none';
-  });
-
-  var target = document.getElementById(pageId);
-  if (target) {
-    target.classList.add('active');
-    target.style.display = 'block';
-  }
-
-  document.querySelectorAll('.bottom-nav button').forEach(function(b) {
-    b.classList.remove('active');
-  });
-  if (btnEl) {
-    btnEl.classList.add('active');
-  }
-
-  window.scrollTo(0, 0);
+document.querySelectorAll('.page').forEach(function(p) {
+p.classList.remove('active');
+p.style.display = 'none';
+});
+var target = document.getElementById(pageId);
+if (target) {
+target.classList.add('active');
+target.style.display = 'block';
 }
-
+document.querySelectorAll('.bottom-nav button').forEach(function(b) {
+b.classList.remove('active');
+});
+if (btnEl) {
+btnEl.classList.add('active');
+}
+window.scrollTo(0, 0);
+}
 function openChatRoom(btnEl) {
-  showPage('contestPage', btnEl);
-  var msgs = document.getElementById('tma-messages');
-  if (msgs) msgs.scrollTop = msgs.scrollHeight;
+showPage('contestPage', btnEl);
+var msgs = document.getElementById('tma-messages');
+if (msgs) msgs.scrollTop = msgs.scrollHeight;
 }
-
 document.addEventListener('DOMContentLoaded', function() {
-  showPage('homePage', document.querySelector('.bottom-nav .nav-item'));
+showPage('homePage', document.querySelector('.bottom-nav .nav-item'));
 });
 </script>
-
 <script>
-/* ========== PREDICTION UNLOCK SOUND ONLY ========== */
-(function () {
-  let audioCtx = null;
-
-  function getAudioCtx() {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return null;
-    if (!audioCtx) {
-      audioCtx = new AudioContextClass();
-    }
-    if (audioCtx.state === "suspended") {
-      audioCtx.resume().catch(function () {});
-    }
-    return audioCtx;
-  }
-
-  window.playPredictionOpeningSound = function () {
-    const ctx = getAudioCtx();
-    if (!ctx) return;
-
-    try {
-      const start = ctx.currentTime + 0.02;
-      const notes = [523.25, 659.25, 783.99, 1046.50];
-      notes.forEach(function (freq, idx) {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, start + idx * 0.075);
-
-        gain.gain.setValueAtTime(0.0001, start + idx * 0.075);
-        gain.gain.linearRampToValueAtTime(0.11, start + idx * 0.075 + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0008, start + idx * 0.075 + 0.45);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(start + idx * 0.075);
-        osc.stop(start + idx * 0.075 + 0.48);
-      });
-    } catch (_) {}
-  };
-})();
-</script>
-
-<script>
-/* ========== UNLOCK PREDICTION (GLITCH-FREE) ========== */
-function revealPredictionElement(pred, btn) {
-  if (!pred) return;
-
-  if (typeof window.playPredictionOpeningSound === "function") {
-    window.playPredictionOpeningSound();
-  }
-
-  pred.style.display = "flex";
-  pred.style.opacity = "0";
-  pred.style.transform = "translateY(16px) scale(0.96)";
-
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () {
-      pred.style.opacity = "1";
-      pred.style.transform = "translateY(0) scale(1)";
-      pred.classList.add("is-revealed");
-    });
-  });
-
-  if (btn) {
-    setTimeout(function () {
-      btn.style.display = "none";
-    }, 260);
-  }
-}
-
+/* ========== UNLOCK PREDICTION (Monetag) ========== */
 function unlockPrediction(btn) {
-  if (!btn || btn.dataset.unlocking === "true") return;
-
-  var card = btn.closest(".card");
-  var pred = card ? card.querySelector(".prediction") : null;
-  if (!pred) return;
-
-  btn.dataset.unlocking = "true";
-  btn.disabled = true;
-
-  var steps = [
-    "🔐 Securing AI Connection...",
-    "📡 Syncing Match Data...",
-    "📊 Checking Team H2H...",
-    "🧠 Running Grok AI Analysis...",
-    "🏆 Preparing Final Prediction..."
-  ];
-
-  var stepIndex = 0;
-  var stepTimer = null;
-  var finished = false;
-
-  function cleanupTimers() {
-    if (stepTimer) {
-      clearInterval(stepTimer);
-      stepTimer = null;
-    }
-  }
-
-  function finishUnlock() {
-    if (finished) return;
-    finished = true;
-    cleanupTimers();
-    btn.dataset.unlocking = "false";
-    revealPredictionElement(pred, btn);
-  }
-
-  function resetButtonOnError() {
-    if (finished) return;
-    cleanupTimers();
-    btn.dataset.unlocking = "false";
-    btn.disabled = false;
-    btn.innerHTML = "🔒 SEE PREDICTION";
-  }
-
-  btn.innerHTML = '<span class="ai-loader"></span> ' + steps[0];
-
-  stepTimer = setInterval(function () {
-    stepIndex++;
-    if (stepIndex < steps.length) {
-      btn.innerHTML = '<span class="ai-loader"></span> ' + steps[stepIndex];
-    } else {
-      clearInterval(stepTimer);
-      stepTimer = null;
-    }
-  }, 550);
-
-  if (typeof window.show_10317085 !== "function") {
-    setTimeout(finishUnlock, 1400);
-    return;
-  }
-
-  var safetyFallback = setTimeout(function () {
-    if (!finished && btn.dataset.unlocking === "true") {
-      finishUnlock();
-    }
-  }, 15000);
-
-  Promise.resolve()
-    .then(function () {
-      return window.show_10317085();
-    })
-    .then(function () {
-      clearTimeout(safetyFallback);
-      var remainingWait = Math.max(0, (steps.length - 1 - stepIndex) * 550 + 350);
-      setTimeout(finishUnlock, remainingWait);
-    })
-    .catch(function () {
-      clearTimeout(safetyFallback);
-      resetButtonOnError();
-      alert("Ad did not complete. Tap See Prediction again.");
-    });
+var card = btn.closest('.card');
+if (!card) return;
+var pred = card.querySelector('.prediction');
+if (!pred) return;
+btn.disabled = true;
+var steps = [
+"🔐 Securing AI Connection.",
+"📡 Syncing Match Data...",
+"📊 Checking Team H2H.",
+"⚽ Getting Match Factors.",
+"🧠 Running Grok AI Analysis.",
+"⚽ Analyzing Injuries & Odds.",
+"🏆 Preparing Final Prediction."
+];
+var i = 0;
+btn.innerHTML = '<span class="ai-loader"></span> ' + steps[0];
+if (typeof show_10317085 !== 'function') {
+alert('Ad is loading. Please try again in a few seconds.');
+btn.disabled = false;
+btn.innerHTML = '🔒 SEE PREDICTION';
+return;
+}
+show_10317085().then(function() {
+var interval = setInterval(function() {
+i++;
+if (i < steps.length) {
+btn.innerHTML = '<span class="ai-loader"></span> ' + steps[i];
+} else {
+clearInterval(interval);
+setTimeout(function() {
+pred.style.display = 'flex';
+pred.style.opacity = '0';
+pred.style.transform = 'translateY(30px) scale(.90)';
+requestAnimationFrame(function() {
+pred.style.transition = 'all .7s cubic-bezier(.22,1,.36,1)';
+pred.style.opacity = '1';
+pred.style.transform = 'translateY(0) scale(1)';
+});
+setTimeout(function() {
+btn.style.display = 'none';
+}, 400);
+}, 800);
+}
+}, 1800);
+}).catch(function() {
+alert('Ad failed. Please try again.');
+btn.disabled = false;
+btn.innerHTML = '🔒 SEE PREDICTION';
+});
 }
 </script>
-
 <script>
 /* ========== DAILY BOOKING CODE ========== */
 const MY_BOOKING_CODE = "RMXMKH";
 const CLAIM_INTERVAL = 24 * 60 * 60 * 1000;
 const CODE_DURATION = 10 * 60 * 1000;
 const STORAGE_KEY = "footballDailyBooking";
-
 let dailyRewardData = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-
 function saveDailyData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(dailyRewardData));
+localStorage.setItem(STORAGE_KEY, JSON.stringify(dailyRewardData));
 }
-
 function handleDailyBooking() {
-  var now = Date.now();
-  var text = document.getElementById("dailyRewardText");
-  if (!text) return;
-
-  if (dailyRewardData) {
-    if (now < dailyRewardData.codeExpires) {
-      copyBookingCode();
-      return;
-    }
-    if (now < dailyRewardData.nextClaim) return;
-  }
-
-  if (typeof window.show_10317085 !== "function") {
-    alert("Advertisement is loading. Please try again.");
-    return;
-  }
-
-  text.textContent = "LOADING AD...";
-
-  Promise.resolve(window.show_10317085())
-    .then(function () {
-      var claimTime = Date.now();
-      dailyRewardData = {
-        code: MY_BOOKING_CODE,
-        codeExpires: claimTime + CODE_DURATION,
-        nextClaim: claimTime + CLAIM_INTERVAL
-      };
-      saveDailyData();
-      updateDailyReward();
-    })
-    .catch(function () {
-      text.textContent = "GET CODE";
-      alert("Please complete the advertisement to unlock your code.");
-    });
+var now = Date.now();
+var text = document.getElementById('dailyRewardText');
+if (!text) return;
+if (dailyRewardData) {
+if (now < dailyRewardData.codeExpires) {
+copyBookingCode();
+return;
 }
-
+if (now < dailyRewardData.nextClaim) return;
+}
+if (typeof window.show_10317085 !== 'function') {
+alert('Advertisement is loading. Please try again.');
+return;
+}
+text.textContent = 'LOADING AD...';
+Promise.resolve(window.show_10317085())
+.then(function() {
+var claimTime = Date.now();
+dailyRewardData = {
+code: MY_BOOKING_CODE,
+codeExpires: claimTime + CODE_DURATION,
+nextClaim: claimTime + CLAIM_INTERVAL
+};
+saveDailyData();
+updateDailyReward();
+})
+.catch(function() {
+text.textContent = 'GET CODE';
+alert('Please complete the advertisement to unlock your code.');
+});
+}
 function copyBookingCode() {
-  if (!dailyRewardData || Date.now() >= dailyRewardData.codeExpires) {
-    updateDailyReward();
-    return;
-  }
-  var code = dailyRewardData.code;
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(code)
-      .then(function () { alert("Booking code copied!"); })
-      .catch(function () { alert("Your booking code: " + code); });
-  } else {
-    alert("Your booking code: " + code);
-  }
+if (!dailyRewardData || Date.now() >= dailyRewardData.codeExpires) {
+updateDailyReward();
+return;
 }
-
+var code = dailyRewardData.code;
+if (navigator.clipboard && window.isSecureContext) {
+navigator.clipboard.writeText(code)
+.then(function() { alert('Booking code copied!'); })
+.catch(function() { alert('Your booking code: ' + code); });
+} else {
+alert('Your booking code: ' + code);
+}
+}
 function updateDailyReward() {
-  var text = document.getElementById("dailyRewardText");
-  if (!text) return;
-
-  var now = Date.now();
-
-  if (!dailyRewardData) {
-    text.textContent = "GET CODE";
-    return;
-  }
-
-  if (now < dailyRewardData.codeExpires) {
-    var remaining = Math.ceil((dailyRewardData.codeExpires - now) / 1000);
-    var minutes = Math.floor(remaining / 60);
-    var seconds = remaining % 60;
-    text.innerHTML = "🎟️ " + dailyRewardData.code +
-      " &nbsp; 📋 COPY &nbsp; " +
-      String(minutes).padStart(2, "0") + ":" +
-      String(seconds).padStart(2, "0");
-    return;
-  }
-
-  if (now < dailyRewardData.nextClaim) {
-    var remaining = Math.ceil((dailyRewardData.nextClaim - now) / 1000);
-    var hours = Math.floor(remaining / 3600);
-    var minutes = Math.floor((remaining % 3600) / 60);
-    var seconds = remaining % 60;
-    text.textContent = "NEXT CODE IN " +
-      String(hours).padStart(2, "0") + ":" +
-      String(minutes).padStart(2, "0") + ":" +
-      String(seconds).padStart(2, "0");
-    return;
-  }
-
-  dailyRewardData = null;
-  localStorage.removeItem(STORAGE_KEY);
-  text.textContent = "GET CODE";
+var text = document.getElementById('dailyRewardText');
+if (!text) return;
+var now = Date.now();
+if (!dailyRewardData) {
+text.textContent = 'GET CODE';
+return;
 }
-
-document.addEventListener("DOMContentLoaded", updateDailyReward);
+if (now < dailyRewardData.codeExpires) {
+var remaining = Math.ceil((dailyRewardData.codeExpires - now) / 1000);
+var minutes = Math.floor(remaining / 60);
+var seconds = remaining % 60;
+text.innerHTML = '🎟️ ' + dailyRewardData.code +
+'   📋 COPY   ' +
+String(minutes).padStart(2, '0') + ':' +
+String(seconds).padStart(2, '0');
+return;
+}
+if (now < dailyRewardData.nextClaim) {
+var remaining = Math.ceil((dailyRewardData.nextClaim - now) / 1000);
+var hours = Math.floor(remaining / 3600);
+var minutes = Math.floor((remaining % 3600) / 60);
+var seconds = remaining % 60;
+text.textContent = 'NEXT CODE IN ' +
+String(hours).padStart(2, '0') + ':' +
+String(minutes).padStart(2, '0') + ':' +
+String(seconds).padStart(2, '0');
+return;
+}
+dailyRewardData = null;
+localStorage.removeItem(STORAGE_KEY);
+text.textContent = 'GET CODE';
+}
+document.addEventListener('DOMContentLoaded', updateDailyReward);
 setInterval(updateDailyReward, 1000);
 </script>
-
 <script>
 /* ========== SIMPLE VOTE ========== */
 function castVote(team) {
-  var confirmVote = confirm("⚽ Confirm Vote\n\nYou selected: " + team + "\n\nAre you sure?");
-  if (!confirmVote) return;
-
-  localStorage.setItem("hasVoted", "true");
-  document.querySelectorAll(".vote-options button").forEach(function (btn) {
-    btn.disabled = true;
-  });
-  alert("✅ Vote Submitted\n\nYour prediction has been recorded.\n\nCome back later to check your reward 🎁");
+var confirmVote = confirm('⚽ Confirm Vote\n\nYou selected: ' + team + '\n\nAre you sure?');
+if (!confirmVote) return;
+localStorage.setItem('hasVoted', 'true');
+document.querySelectorAll('.vote-options button').forEach(function(btn) {
+btn.disabled = true;
+});
+alert('✅ Vote Submitted\n\nYour prediction has been recorded.\n\nCome back later to check your reward 🎁');
 }
 </script>
-
 <script>
 /* ========== MATCH CLOCKS ========== */
 function updateMatchClocks() {
-  document.querySelectorAll(".minute[data-kickoff]").forEach(function (match) {
-    var kickoff = new Date(match.dataset.kickoff).getTime();
-    var now = Date.now();
-
-    if (isNaN(kickoff)) {
-      match.textContent = "INVALID TIME";
-      return;
-    }
-
-    var elapsed = Math.floor((now - kickoff) / 1000);
-
-    if (elapsed < 0) {
-      var remaining = Math.abs(elapsed);
-      var hours = Math.floor(remaining / 3600);
-      var minutes = Math.floor((remaining % 3600) / 60);
-      var seconds = remaining % 60;
-      match.innerHTML =
-        '<span style="color:inherit;">KICKOFF IN </span>' +
-        '<span style="color:#ffffff;">' +
-        String(hours).padStart(2, "0") + ":" +
-        String(minutes).padStart(2, "0") + ":" +
-        String(seconds).padStart(2, "0") +
-        "</span>";
-      return;
-    }
-
-    var matchMinutes = Math.floor(elapsed / 60);
-    var matchSeconds = elapsed % 60;
-    var clock = String(matchMinutes).padStart(2, "0") + ":" + String(matchSeconds).padStart(2, "0");
-    var card = match.closest(".card");
-    var liveButton = card ? card.querySelector(".watch") : null;
-
-    if (matchMinutes < 45) {
-      match.innerHTML = '<span class="live-indicator">●</span> ' + clock + " H1";
-      if (liveButton) liveButton.classList.add("live-blink");
-    } else if (matchMinutes < 60) {
-      match.textContent = "45:00 HT";
-      if (liveButton) liveButton.classList.remove("live-blink");
-    } else if (matchMinutes < 105) {
-      match.innerHTML = '<span class="live-indicator">●</span> ' + clock + " H2";
-      if (liveButton) liveButton.classList.add("live-blink");
-    } else {
-      match.textContent = "FT";
-      if (liveButton) liveButton.classList.remove("live-blink");
-    }
-  });
+document.querySelectorAll('.minute[data-kickoff]').forEach(function(match) {
+var kickoff = new Date(match.dataset.kickoff).getTime();
+var now = Date.now();
+if (isNaN(kickoff)) {
+match.textContent = 'INVALID TIME';
+return;
 }
-
+var elapsed = Math.floor((now - kickoff) / 1000);
+if (elapsed < 0) {
+var remaining = Math.abs(elapsed);
+var hours = Math.floor(remaining / 3600);
+var minutes = Math.floor((remaining % 3600) / 60);
+var seconds = remaining % 60;
+match.innerHTML =
+'<span style="color:inherit;">KICKOFF IN </span>' +
+'<span style="color:#ffffff;">' +
+String(hours).padStart(2, '0') + ':' +
+String(minutes).padStart(2, '0') + ':' +
+String(seconds).padStart(2, '0') +
+'</span>';
+return;
+}
+var matchMinutes = Math.floor(elapsed / 60);
+var matchSeconds = elapsed % 60;
+var clock = String(matchMinutes).padStart(2, '0') + ':' + String(matchSeconds).padStart(2, '0');
+var card = match.closest('.card');
+var liveButton = card ? card.querySelector('.watch') : null;
+if (matchMinutes < 45) {
+match.innerHTML = '<span class="live-indicator">●</span> ' + clock + ' H1';
+if (liveButton) liveButton.classList.add('live-blink');
+} else if (matchMinutes < 60) {
+match.textContent = '45:00 HT';
+if (liveButton) liveButton.classList.remove('live-blink');
+} else if (matchMinutes < 105) {
+match.innerHTML = '<span class="live-indicator">●</span> ' + clock + ' H2';
+if (liveButton) liveButton.classList.add('live-blink');
+} else {
+match.textContent = 'FT';
+if (liveButton) liveButton.classList.remove('live-blink');
+}
+});
+}
 updateMatchClocks();
 setInterval(updateMatchClocks, 1000);
 </script>
-
 <script>
 /* ========== DISABLE ZOOM ========== */
-(function () {
-  var lastTouchEnd = 0;
-  document.addEventListener("touchend", function (event) {
-    var now = Date.now();
-    if (now - lastTouchEnd <= 300) {
-      event.preventDefault();
-    }
-    lastTouchEnd = now;
-  }, { passive: false });
-
-  document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
-  document.addEventListener("gesturechange", function (e) { e.preventDefault(); });
-  document.addEventListener("gestureend", function (e) { e.preventDefault(); });
+(function() {
+var lastTouchEnd = 0;
+document.addEventListener('touchend', function(event) {
+var now = Date.now();
+if (now - lastTouchEnd <= 300) {
+event.preventDefault();
+}
+lastTouchEnd = now;
+}, { passive: false });
+document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
+document.addEventListener('gesturechange', function(e) { e.preventDefault(); });
+document.addEventListener('gestureend', function(e) { e.preventDefault(); });
 })();
 </script>
-
 <script type="module">
-  import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import {
-    getFirestore,
-    collection,
-    addDoc,
-    query,
-    orderBy,
-    limit,
-    startAfter,
-    getDocs,
-    onSnapshot,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBUSy3wlY2sY6O6TWlnk5zId_hBDCESJzg",
-    authDomain: "my-tma-chat.firebaseapp.com",
-    projectId: "my-tma-chat",
-    storageBucket: "my-tma-chat.firebasestorage.app",
-    messagingSenderId: "938233912418",
-    appId: "1:938233912418:web:57d84d517d5f96eccc053b"
-  };
-
-  const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const messagesRef = collection(db, "tma_chat");
-
-  const INITIAL_LIMIT = 100;
-  const OLDER_BATCH_SIZE = 100;
-
-  window.openChatRoom = function (btnEl) {
-    showPage("contestPage", btnEl);
-    var msgs = document.getElementById("tma-messages");
-    if (msgs) msgs.scrollTop = msgs.scrollHeight;
-  };
-
-  const tg = window.Telegram?.WebApp;
-  if (tg) {
-    tg.ready();
-    tg.expand();
-  }
-
-  const tgUser = tg?.initDataUnsafe?.user || {
-    id: "guest_" + Math.floor(Math.random() * 10000),
-    first_name: "Guest User"
-  };
-
-  const currentUser = {
-    id: String(tgUser.id),
-    name: tgUser.username ? `@${tgUser.username}` : tgUser.first_name,
-    countryCode: sessionStorage.getItem("tma_country_code") || "",
-    countryName: sessionStorage.getItem("tma_country_name") || ""
-  };
-
-  function countryCodeToFlag(code) {
-    const clean = String(code || "").trim().toUpperCase();
-    if (!/^[A-Z]{2}$/.test(clean)) return "";
-    return String.fromCodePoint(
-      ...[...clean].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65)
-    );
-  }
-
-  async function detectUserCountry() {
-    if (currentUser.countryCode) return;
-    try {
-      const res = await fetch("https://ipwho.is/");
-      const data = await res.json();
-      if (data && data.success && typeof data.country_code === "string") {
-        currentUser.countryCode = data.country_code.toUpperCase();
-        currentUser.countryName = String(data.country || "");
-        sessionStorage.setItem("tma_country_code", currentUser.countryCode);
-        sessionStorage.setItem("tma_country_name", currentUser.countryName);
-      }
-    } catch (_) {}
-  }
-
-  detectUserCountry();
-
-  const USER_COLORS = [
-    "#f87171", "#fb923c", "#facc15", "#4ade80",
-    "#2dd4bf", "#38bdf8", "#818cf8", "#c084fc",
-    "#f472b6", "#a3e635", "#22d3ee", "#e879f9"
-  ];
-
-  function getColorForUser(userId) {
-    const str = String(userId || "user");
-    let hash = 0;
-    for (let i = 0; i < str.length; i++) {
-      hash = ((hash << 5) - hash) + str.charCodeAt(i);
-      hash |= 0;
-    }
-    return USER_COLORS[Math.abs(hash) % USER_COLORS.length];
-  }
-
-  function renderSmallCircle(name, color) {
-    const initial = (String(name || "U").replace(/^@/, "").trim()[0] || "U").toUpperCase();
-    return `<span class="tma-avatar-circle" style="background:${color};">${escapeHTML(initial)}</span>`;
-  }
-
-  function formatSentTime(createdAt, clientTime) {
-    let d = null;
-    if (createdAt && typeof createdAt.toDate === "function") {
-      d = createdAt.toDate();
-    } else if (typeof clientTime === "number" && clientTime > 0) {
-      d = new Date(clientTime);
-    } else {
-      d = new Date();
-    }
-    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  }
-
-  function escapeHTML(str) {
-    return String(str ?? "").replace(/[&<>"']/g, (m) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[m]));
-  }
-
-  let replyingTo = null;
-  let serverMessages = [];
-  let olderMessages = [];
-  let hasMoreOlder = true;
-  let loadingOlder = false;
-  let replyAlertTimer = null;
-  const seenMessageIds = new Set();
-
-  const messagesEl = document.getElementById("tma-messages");
-  const formEl = document.getElementById("tma-chat-form");
-  const inputEl = document.getElementById("tma-msg-input");
-  const replyBarEl = document.getElementById("tma-reply-preview");
-  const replyTextEl = document.getElementById("tma-reply-text");
-  const cancelReplyBtn = document.getElementById("tma-cancel-reply");
-  const replyAlertEl = document.getElementById("tma-reply-alert");
-
-  function showInAppReplyAlert(replierName, replyText) {
-    if (!replyAlertEl) return;
-    const safeName = String(replierName || "Someone").trim() || "Someone";
-    const safeText = String(replyText || "").slice(0, 90);
-    replyAlertEl.textContent = `💬 ${safeName} replied to you: "${safeText}"`;
-    replyAlertEl.style.display = "block";
-
-    clearTimeout(replyAlertTimer);
-    replyAlertTimer = setTimeout(() => {
-      replyAlertEl.style.display = "none";
-    }, 5000);
-  }
-
-  function buildMessageBubble(docItem) {
-    const data = docItem.data;
-    const senderId = String(data.userId || "");
-    const isMine = senderId === currentUser.id;
-    const userColor = getColorForUser(senderId || data.userName);
-    const flagEmoji = countryCodeToFlag(data.countryCode);
-    const flagTitle = escapeHTML(data.countryName || data.countryCode || "");
-    const sentTime = formatSentTime(data.createdAt, data.clientTime);
-
-    const bubble = document.createElement("div");
-    bubble.className = `tma-msg ${isMine ? "mine" : ""}`;
-
-    const safeText = escapeHTML(data.text || "");
-    const safeName = escapeHTML(data.userName || "User");
-
-    const flagHTML = flagEmoji
-      ? `<span class="tma-country-flag" title="${flagTitle}">${flagEmoji}</span>`
-      : "";
-
-    let replyHTML = "";
-    if (data.replyTo) {
-      const quotedColor = getColorForUser(data.replyTo.userId || data.replyTo.name);
-      replyHTML = `
-        <div class="tma-quoted-reply" style="border-left-color:${quotedColor};">
-          <strong style="color:${quotedColor};">${escapeHTML(data.replyTo.name || "")}:</strong>
-          <span>${escapeHTML(data.replyTo.text || "")}</span>
-        </div>
-      `;
-    }
-
-    bubble.innerHTML = `
-      <div class="tma-msg-header">
-        <div class="tma-user-row">
-          ${renderSmallCircle(data.userName || "User", userColor)}
-          <span class="tma-msg-author" style="color:${userColor};">${safeName}</span>
-          ${flagHTML}
-        </div>
-        <div class="tma-header-right">
-          <span class="tma-msg-time">${escapeHTML(sentTime)}</span>
-          <button type="button" class="tma-reply-btn">Reply</button>
-        </div>
-      </div>
-      ${replyHTML}
-      <div class="tma-msg-text">${safeText}</div>
-    `;
-
-    bubble.querySelector(".tma-reply-btn").addEventListener("click", () => {
-      replyingTo = {
-        userId: senderId,
-        name: data.userName || "User",
-        text: String(data.text || "").slice(0, 60)
-      };
-      replyTextEl.textContent = `Replying to ${replyingTo.name}: "${replyingTo.text}"`;
-      replyBarEl.style.display = "flex";
-      inputEl.focus();
-    });
-
-    return bubble;
-  }
-
-  async function loadOlderMessages() {
-    if (loadingOlder || !hasMoreOlder || !messagesEl) return;
-    const allLoaded = [...olderMessages, ...serverMessages];
-    if (!allLoaded.length) return;
-
-    const earliestTime = Math.min(...allLoaded.map((m) => Number(m.data.clientTime || 0)).filter(Boolean));
-    if (!earliestTime) return;
-
-    loadingOlder = true;
-    renderMessages({ scrollToBottom: false });
-
-    try {
-      const olderQuery = query(
-        messagesRef,
-        orderBy("clientTime", "desc"),
-        startAfter(earliestTime),
-        limit(OLDER_BATCH_SIZE)
-      );
-      const snap = await getDocs(olderQuery);
-      if (snap.empty) {
-        hasMoreOlder = false;
-      } else {
-        const fetched = snap.docs.map((d) => {
-          seenMessageIds.add(d.id);
-          return { id: d.id, data: d.data() };
-        });
-        const existingIds = new Set([...olderMessages, ...serverMessages].map((m) => m.id));
-        const uniqueNew = fetched.filter((item) => !existingIds.has(item.id));
-        olderMessages = [...uniqueNew, ...olderMessages];
-        if (snap.docs.length < OLDER_BATCH_SIZE) {
-          hasMoreOlder = false;
-        }
-      }
-    } catch (err) {
-      console.error("Load older error:", err);
-    } finally {
-      loadingOlder = false;
-      renderMessages({ preserveScroll: true });
-    }
-  }
-
-  function renderMessages({ scrollToBottom = true, preserveScroll = false } = {}) {
-    if (!messagesEl) return;
-
-    const prevScrollHeight = messagesEl.scrollHeight;
-    const prevScrollTop = messagesEl.scrollTop;
-
-    const byId = new Map();
-    [...olderMessages, ...serverMessages].forEach((m) => {
-      if (m.id) byId.set(m.id, m);
-    });
-
-    const combined = Array.from(byId.values()).sort(
-      (a, b) => Number(a.data.clientTime || 0) - Number(b.data.clientTime || 0)
-    );
-
-    messagesEl.innerHTML = "";
-    if (!combined.length) {
-      messagesEl.innerHTML = `<div class="tma-status-note">No messages yet. Say hello!</div>`;
-      return;
-    }
-
-    if (hasMoreOlder) {
-      const loadBtn = document.createElement("button");
-      loadBtn.type = "button";
-      loadBtn.textContent = loadingOlder ? "Loading older messages..." : "Load older messages";
-      loadBtn.disabled = loadingOlder;
-      loadBtn.style.cssText =
-        "align-self:center;padding:6px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.14);background:#1f242d;color:#e2e8f0;font-size:12px;cursor:pointer;";
-      loadBtn.addEventListener("click", loadOlderMessages);
-      messagesEl.appendChild(loadBtn);
-    }
-
-    combined.forEach((item) => {
-      messagesEl.appendChild(buildMessageBubble(item));
-    });
-
-    if (preserveScroll) {
-      messagesEl.scrollTop = Math.max(0, messagesEl.scrollHeight - prevScrollHeight + prevScrollTop);
-    } else if (scrollToBottom) {
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-    }
-  }
-
-  const q = query(messagesRef, orderBy("clientTime", "asc"), limit(INITIAL_LIMIT));
-  onSnapshot(q, (snapshot) => {
-    snapshot.docs.forEach((d) => {
-      const isNewId = !seenMessageIds.has(d.id);
-      seenMessageIds.add(d.id);
-
-      if (isNewId) {
-        const msgData = d.data();
-        const senderId = String(msgData.userId || "");
-        if (senderId && senderId !== currentUser.id) {
-          const repliedToUserId = String(msgData.replyTo?.userId || "");
-          if (repliedToUserId && repliedToUserId === currentUser.id) {
-            showInAppReplyAlert(msgData.userName, msgData.text);
-          }
-        }
-      }
-    });
-
-    serverMessages = snapshot.docs.map((d) => ({
-      id: d.id,
-      data: d.data()
-    }));
-
-    renderMessages({ scrollToBottom: true });
-  }, (err) => {
-    messagesEl.innerHTML = `<div class="tma-status-note" style="color:#f87171;">Error loading chat: ${escapeHTML(err.message)}</div>`;
-  });
-
-  cancelReplyBtn.addEventListener("click", () => {
-    replyingTo = null;
-    replyBarEl.style.display = "none";
-  });
-
-  formEl.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const text = inputEl.value.trim();
-    if (!text) return;
-
-    if (!currentUser.countryCode) {
-      await detectUserCountry();
-    }
-
-    inputEl.value = "";
-    const replyPayload = replyingTo;
-    replyingTo = null;
-    replyBarEl.style.display = "none";
-
-    try {
-      await addDoc(messagesRef, {
-        userId: currentUser.id,
-        userName: currentUser.name,
-        countryCode: currentUser.countryCode,
-        countryName: currentUser.countryName,
-        text: text,
-        replyTo: replyPayload,
-        clientTime: Date.now(),
-        createdAt: serverTimestamp()
-      });
-    } catch (err) {
-      alert("Message failed to send: " + err.message);
-    }
-  });
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {
+getFirestore,
+collection,
+addDoc,
+query,
+orderBy,
+limit,
+startAfter,
+getDocs,
+onSnapshot,
+serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const firebaseConfig = {
+apiKey: "AIzaSyBUSy3wlY2sY6O6TWlnk5zId_hBDCESJzg",
+authDomain: "my-tma-chat.firebaseapp.com",
+projectId: "my-tma-chat",
+storageBucket: "my-tma-chat.firebasestorage.app",
+messagingSenderId: "938233912418",
+appId: "1:938233912418:web:57d84d517d5f96eccc053b"
+};
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const messagesRef = collection(db, "tma_chat");
+const INITIAL_LIMIT = 100;
+const OLDER_BATCH_SIZE = 100;
+window.openChatRoom = function (btnEl) {
+document.querySelectorAll(".nav-item").forEach((item) => item.classList.remove("active"));
+if (btnEl) btnEl.classList.add("active");
+const chatWrap = document.getElementById("tma-chat-sticky-wrap");
+const parentPage = chatWrap ? chatWrap.closest(".page") : null;
+if (parentPage) {
+document.querySelectorAll(".page").forEach((p) => {
+p.classList.remove("active-page");
+p.style.display = "none";
+});
+parentPage.classList.add("active-page");
+parentPage.style.display = "block";
+}
+if (chatWrap) {
+chatWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+const msgs = document.getElementById("tma-messages");
+if (msgs) msgs.scrollTop = msgs.scrollHeight;
+};
+let audioCtx = null;
+function getAudioContext() {
+const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+if (!AudioContextClass) return null;
+if (!audioCtx) {
+audioCtx = new AudioContextClass();
+}
+if (audioCtx.state === "suspended") {
+audioCtx.resume();
+}
+return audioCtx;
+}
+function playSentSound() {
+try {
+const ctx = getAudioContext();
+if (!ctx) return;
+const now = ctx.currentTime;
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = "sine";
+osc.frequency.setValueAtTime(520, now);
+osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+gain.gain.setValueAtTime(0.001, now);
+gain.gain.linearRampToValueAtTime(0.14, now + 0.015);
+gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.11);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(now);
+osc.stop(now + 0.12);
+} catch (_) {}
+}
+function playIncomingSound() {
+try {
+const ctx = getAudioContext();
+if (!ctx) return;
+const now = ctx.currentTime;
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = "sine";
+osc.frequency.setValueAtTime(640, now);
+osc.frequency.exponentialRampToValueAtTime(480, now + 0.12);
+gain.gain.setValueAtTime(0.0008, now);
+gain.gain.linearRampToValueAtTime(0.06, now + 0.02);
+gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.14);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(now);
+osc.stop(now + 0.15);
+} catch (_) {}
+}
+const tg = window.Telegram?.WebApp;
+if (tg) {
+tg.ready();
+tg.expand();
+}
+const tgUser = tg?.initDataUnsafe?.user || {
+id: "guest_" + Math.floor(Math.random() * 10000),
+first_name: "Guest User"
+};
+const currentUser = {
+id: String(tgUser.id),
+name: tgUser.username ? ⁠@${tgUser.username}⁠ : tgUser.first_name,
+countryCode: sessionStorage.getItem("tma_country_code") || "",
+countryName: sessionStorage.getItem("tma_country_name") || ""
+};
+function countryCodeToFlag(code) {
+const clean = String(code || "").trim().toUpperCase();
+if (!/^[A-Z]{2}$/.test(clean)) return "";
+return String.fromCodePoint(
+...[...clean].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65)
+);
+}
+async function detectUserCountry() {
+if (currentUser.countryCode) return;
+try {
+const res = await fetch("https://ipwho.is/");
+const data = await res.json();
+if (data && data.success && typeof data.country_code === "string") {
+currentUser.countryCode = data.country_code.toUpperCase();
+currentUser.countryName = String(data.country || "");
+sessionStorage.setItem("tma_country_code", currentUser.countryCode);
+sessionStorage.setItem("tma_country_name", currentUser.countryName);
+}
+} catch (_) {}
+}
+detectUserCountry();
+const USER_COLORS = [
+"#f87171", "#fb923c", "#facc15", "#4ade80",
+"#2dd4bf", "#38bdf8", "#818cf8", "#c084fc",
+"#f472b6", "#a3e635", "#22d3ee", "#e879f9"
+];
+function getColorForUser(userId) {
+const str = String(userId || "user");
+let hash = 0;
+for (let i = 0; i < str.length; i++) {
+hash = ((hash << 5) - hash) + str.charCodeAt(i);
+hash |= 0;
+}
+return USER_COLORS[Math.abs(hash) % USER_COLORS.length];
+}
+function renderSmallCircle(name, color) {
+const initial = (String(name || "U").replace(/^@/, "").trim()[0] || "U").toUpperCase();
+return ⁠<span class="tma-avatar-circle" style="background:${color};">${escapeHTML(initial)}</span>⁠;
+}
+function formatSentTime(createdAt, clientTime) {
+let d = null;
+if (createdAt && typeof createdAt.toDate === "function") {
+d = createdAt.toDate();
+} else if (typeof clientTime === "number" && clientTime > 0) {
+d = new Date(clientTime);
+} else {
+d = new Date();
+}
+return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+function escapeHTML(str) {
+return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+"&": "&",
+"<": "<",
+">": ">",
+'"': """,
+"'": "'"
+}[m]));
+}
+let replyingTo = null;
+let serverMessages = [];
+let olderMessages = [];
+let hasMoreOlder = true;
+let loadingOlder = false;
+let hasLoadedInitialSnapshot = false;
+let replyAlertTimer = null;
+const seenMessageIds = new Set();
+const messagesEl = document.getElementById("tma-messages");
+const formEl = document.getElementById("tma-chat-form");
+const inputEl = document.getElementById("tma-msg-input");
+const replyBarEl = document.getElementById("tma-reply-preview");
+const replyTextEl = document.getElementById("tma-reply-text");
+const cancelReplyBtn = document.getElementById("tma-cancel-reply");
+const replyAlertEl = document.getElementById("tma-reply-alert");
+function showInAppReplyAlert(replierName, replyText) {
+if (!replyAlertEl) return;
+const safeName = String(replierName || "Someone").trim() || "Someone";
+const safeText = String(replyText || "").slice(0, 90);
+replyAlertEl.textContent = ⁠💬 ${safeName} replied to you: "${safeText}"⁠;
+replyAlertEl.style.display = "block";
+clearTimeout(replyAlertTimer);
+replyAlertTimer = setTimeout(() => {
+replyAlertEl.style.display = "none";
+}, 5000);
+}
+function buildMessageBubble(docItem) {
+const data = docItem.data;
+const senderId = String(data.userId || "");
+const isMine = senderId === currentUser.id;
+const userColor = getColorForUser(senderId || data.userName);
+const flagEmoji = countryCodeToFlag(data.countryCode);
+const flagTitle = escapeHTML(data.countryName || data.countryCode || "");
+const sentTime = formatSentTime(data.createdAt, data.clientTime);
+const bubble = document.createElement("div");
+bubble.className = ⁠tma-msg ${isMine ? "mine" : ""}⁠;
+const safeText = escapeHTML(data.text || "");
+const safeName = escapeHTML(data.userName || "User");
+const flagHTML = flagEmoji
+? ⁠<span class="tma-country-flag" title="${flagTitle}">${flagEmoji}</span>⁠
+: "";
+let replyHTML = "";
+if (data.replyTo) {
+const quotedColor = getColorForUser(data.replyTo.userId || data.replyTo.name);
+replyHTML = ⁠<div class="tma-quoted-reply" style="border-left-color:${quotedColor};"> <strong style="color:${quotedColor};">${escapeHTML(data.replyTo.name || "")}:</strong> <span>${escapeHTML(data.replyTo.text || "")}</span> </div>⁠;
+}
+bubble.innerHTML = ⁠<div class="tma-msg-header"> <div class="tma-user-row"> ${renderSmallCircle(data.userName || "User", userColor)} <span class="tma-msg-author" style="color:${userColor};">${safeName}</span> ${flagHTML} </div> <div class="tma-header-right"> <span class="tma-msg-time">${escapeHTML(sentTime)}</span> <button type="button" class="tma-reply-btn">Reply</button> </div> </div> ${replyHTML} <div class="tma-msg-text">${safeText}</div>⁠;
+bubble.querySelector(".tma-reply-btn").addEventListener("click", () => {
+replyingTo = {
+userId: senderId,
+name: data.userName || "User",
+text: String(data.text || "").slice(0, 60)
+};
+replyTextEl.textContent = ⁠Replying to ${replyingTo.name}: "${replyingTo.text}"⁠;
+replyBarEl.style.display = "flex";
+inputEl.focus();
+});
+return bubble;
+}
+async function loadOlderMessages() {
+if (loadingOlder || !hasMoreOlder || !messagesEl) return;
+const allLoaded = [...olderMessages, ...serverMessages];
+if (!allLoaded.length) return;
+const earliestTime = Math.min(...allLoaded.map((m) => Number(m.data.clientTime || 0)).filter(Boolean));
+if (!earliestTime) return;
+loadingOlder = true;
+renderMessages({ scrollToBottom: false });
+try {
+const olderQuery = query(
+messagesRef,
+orderBy("clientTime", "desc"),
+startAfter(earliestTime),
+limit(OLDER_BATCH_SIZE)
+);
+const snap = await getDocs(olderQuery);
+if (snap.empty) {
+hasMoreOlder = false;
+} else {
+const fetched = snap.docs.map((d) => {
+seenMessageIds.add(d.id);
+return { id: d.id, data: d.data() };
+});
+const existingIds = new Set([...olderMessages, ...serverMessages].map((m) => m.id));
+const uniqueNew = fetched.filter((item) => !existingIds.has(item.id));
+olderMessages = [...uniqueNew, ...olderMessages];
+if (snap.docs.length < OLDER_BATCH_SIZE) {
+hasMoreOlder = false;
+}
+}
+} catch (err) {
+console.error("Load older error:", err);
+} finally {
+loadingOlder = false;
+renderMessages({ preserveScroll: true });
+}
+}
+function renderMessages({ scrollToBottom = true, preserveScroll = false } = {}) {
+if (!messagesEl) return;
+const prevScrollHeight = messagesEl.scrollHeight;
+const prevScrollTop = messagesEl.scrollTop;
+const byId = new Map();
+[...olderMessages, ...serverMessages].forEach((m) => {
+if (m.id) byId.set(m.id, m);
+});
+const combined = Array.from(byId.values()).sort(
+(a, b) => Number(a.data.clientTime || 0) - Number(b.data.clientTime || 0)
+);
+messagesEl.innerHTML = "";
+if (!combined.length) {
+messagesEl.innerHTML = ⁠<div class="tma-status-note">No messages yet. Say hello!</div>⁠;
+return;
+}
+if (hasMoreOlder) {
+const loadBtn = document.createElement("button");
+loadBtn.type = "button";
+loadBtn.textContent = loadingOlder ? "Loading older messages..." : "Load older messages";
+loadBtn.disabled = loadingOlder;
+loadBtn.style.cssText =
+"align-self:center;padding:6px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.14);background:#1f242d;color:#e2e8f0;font-size:12px;cursor:pointer;";
+loadBtn.addEventListener("click", loadOlderMessages);
+messagesEl.appendChild(loadBtn);
+}
+combined.forEach((item) => {
+messagesEl.appendChild(buildMessageBubble(item));
+});
+if (preserveScroll) {
+messagesEl.scrollTop = Math.max(0, messagesEl.scrollHeight - prevScrollHeight + prevScrollTop);
+} else if (scrollToBottom) {
+messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+}
+const q = query(messagesRef, orderBy("clientTime", "asc"), limit(INITIAL_LIMIT));
+onSnapshot(q, (snapshot) => {
+let shouldPlayIncoming = false;
+snapshot.docs.forEach((d) => {
+const isNewId = !seenMessageIds.has(d.id);
+seenMessageIds.add(d.id);
+if (hasLoadedInitialSnapshot && isNewId) {
+const msgData = d.data();
+const senderId = String(msgData.userId || "");
+if (senderId && senderId !== currentUser.id) {
+shouldPlayIncoming = true;
+const repliedToUserId = String(msgData.replyTo?.userId || "");
+if (repliedToUserId && repliedToUserId === currentUser.id) {
+showInAppReplyAlert(msgData.userName, msgData.text);
+}
+}
+}
+});
+hasLoadedInitialSnapshot = true;
+serverMessages = snapshot.docs.map((d) => ({
+id: d.id,
+data: d.data()
+}));
+renderMessages({ scrollToBottom: true });
+if (shouldPlayIncoming) {
+playIncomingSound();
+}
+}, (err) => {
+messagesEl.innerHTML = ⁠<div class="tma-status-note" style="color:#f87171;">Error loading chat: ${escapeHTML(err.message)}</div>⁠;
+});
+cancelReplyBtn.addEventListener("click", () => {
+replyingTo = null;
+replyBarEl.style.display = "none";
+});
+formEl.addEventListener("submit", async (e) => {
+e.preventDefault();
+const text = inputEl.value.trim();
+if (!text) return;
+if (!currentUser.countryCode) {
+await detectUserCountry();
+}
+inputEl.value = "";
+const replyPayload = replyingTo;
+replyingTo = null;
+replyBarEl.style.display = "none";
+try {
+await addDoc(messagesRef, {
+userId: currentUser.id,
+userName: currentUser.name,
+countryCode: currentUser.countryCode,
+countryName: currentUser.countryName,
+text: text,
+replyTo: replyPayload,
+clientTime: Date.now(),
+createdAt: serverTimestamp()
+});
+playSentSound();
+} catch (err) {
+alert("Message failed to send: " + err.message);
+}
+});
 </script>
-
 <script>
+function updateMatchClocks() {
+const matches = document.querySelectorAll('.minute[data-kickoff]');
+matches.forEach(match => {
+const kickoff = new Date(match.dataset.kickoff).getTime();
+const now = Date.now();
+if (isNaN(kickoff)) {
+match.textContent = 'INVALID TIME';
+return;
+}
+const elapsed = Math.floor((now - kickoff) / 1000);
+// BEFORE KICKOFF
+if (elapsed < 0) {
+const remaining = Math.abs(elapsed);
+const hours = Math.floor(remaining / 3600);
+const minutes = Math.floor((remaining % 3600) / 60);
+const seconds = remaining % 60;
+match.innerHTML =
+'<span style="color:inherit;">KICKOFF IN </span>' +
+'<span style="color:#ffffff;">' +
+String(hours).padStart(2, '0') + ':' +
+String(minutes).padStart(2, '0') + ':' +
+String(seconds).padStart(2, '0') +
+'</span>';
+return;
+}
+// ORIGINAL REAL-TIME ELAPSED CLOCK
+const matchMinutes = Math.floor(elapsed / 60);
+const matchSeconds = elapsed % 60;
+const clock =
+String(matchMinutes).padStart(2, '0') + ':' +
+String(matchSeconds).padStart(2, '0');
+const card = match.closest('.card');
+const liveButton = card ? card.querySelector('.watch') : null;
+// FIRST HALF
+if (matchMinutes < 45) {
+match.innerHTML =
+'<span class="live-indicator">●</span> ' +
+clock + ' H1';
+if (liveButton) {
+liveButton.classList.add('live-blink');
+}
+}
+// HALF TIME
+else if (matchMinutes < 60) {
+match.textContent = '45:00 HT';
+if (liveButton) {
+liveButton.classList.remove('live-blink');
+}
+}
+// SECOND HALF
+else if (matchMinutes < 105) {
+match.innerHTML =
+'<span class="live-indicator">●</span> ' +
+clock + ' H2';
+if (liveButton) {
+liveButton.classList.add('live-blink');
+}
+}
+// FULL TIME
+else {
+match.textContent = 'FT';
+if (liveButton) {
+liveButton.classList.remove('live-blink');
+}
+}
+});
+}
+updateMatchClocks();
+setInterval(updateMatchClocks, 1000);
+</script>
+<script>
+// ✏️ SET YOUR UNLOCK DATE HERE
+// Format: DD Month YYYY at HH:MM
+// Time is always Nigeria time (WAT)
 const unlockDateText = "11 December 2026 at 12:00";
-
 function parseUnlockDate(dateText) {
-    const months = {
-        January: 0, February: 1, March: 2,
-        April: 3, May: 4, June: 5,
-        July: 6, August: 7, September: 8,
-        October: 9, November: 10, December: 11
-    };
-
-    const match = dateText.match(
-        /^(\d{1,2}) (\w+) (\d{4}) at (\d{1,2}):(\d{2})$/
-    );
-
-    if (!match || months[match[2]] === undefined) {
-        throw new Error("Invalid countdown date format");
-    }
-
-    const [, day, month, year, hour, minute] = match;
-
-    return Date.UTC(
-        Number(year),
-        months[month],
-        Number(day),
-        Number(hour) - 1,
-        Number(minute)
-    );
+const months = {
+January: 0, February: 1, March: 2,
+April: 3, May: 4, June: 5,
+July: 6, August: 7, September: 8,
+October: 9, November: 10, December: 11
+};
+const match = dateText.match(
+/^(\d{1,2}) (\w+) (\d{4}) at (\d{1,2}):(\d{2})$/
+);
+if (!match || months[match[2]] === undefined) {
+throw new Error("Invalid countdown date format");
 }
-
+const [, day, month, year, hour, minute] = match;
+// Nigeria time is UTC+1
+return Date.UTC(
+Number(year),
+months[month],
+Number(day),
+Number(hour) - 1,
+Number(minute)
+);
+}
 const unlockDate = parseUnlockDate(unlockDateText);
-
 function updateAllCountdowns() {
-    const distance = unlockDate - Date.now();
-
-    document.querySelectorAll(".lock-countdown").forEach(button => {
-        const countdown = button.querySelector(".countdown");
-
-        if (distance <= 0) {
-            button.innerHTML = "🔓 AVAILABLE NOW";
-            button.disabled = false;
-            button.style.cursor = "pointer";
-            return;
-        }
-
-        const days = Math.floor(distance / 86400000);
-        const hours = Math.floor((distance / 3600000) % 24);
-        const minutes = Math.floor((distance / 60000) % 60);
-        const seconds = Math.floor((distance / 1000) % 60);
-
-        if (countdown) {
-            countdown.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
-        }
-    });
+const distance = unlockDate - Date.now();
+document.querySelectorAll(".lock-countdown").forEach(button => {
+const countdown = button.querySelector(".countdown");
+if (distance <= 0) {
+button.innerHTML = "🔓 AVAILABLE NOW";
+button.disabled = false;
+button.style.cursor = "pointer";
+return;
 }
-
+const days = Math.floor(distance / 86400000);
+const hours = Math.floor((distance / 3600000) % 24);
+const minutes = Math.floor((distance / 60000) % 60);
+const seconds = Math.floor((distance / 1000) % 60);
+countdown.textContent =
+⁠${days}d ${hours}h ${minutes}m ${seconds}s⁠;
+});
+}
 updateAllCountdowns();
 setInterval(updateAllCountdowns, 1000);
 </script>
-
 <script>
-const upcomingTexts = ["UPCOMING", "SATURDAY"];
+const hotTexts = [
+"Premier league",
+"powered by Grok",
+"See Prediction",
+"Best Odds",
+"AI Football"
+];
+let hotIndex = 0;
+setInterval(() => {
+hotIndex = (hotIndex + 1) % hotTexts.length;
+document.querySelectorAll(".rotating-hot").forEach(item => {
+item.textContent = hotTexts[hotIndex];
+});
+}, 2500);
+</script>
+<script>
+const upcomingTexts = [
+"UPCOMING",
+"SATURDAY"
+];
 let upcomingIndex = 0;
 setInterval(() => {
-    upcomingIndex = (upcomingIndex + 1) % upcomingTexts.length;
-    document.querySelectorAll(".rotating-upcoming").forEach(item => {
-        item.textContent = upcomingTexts[upcomingIndex];
-    });
+upcomingIndex = (upcomingIndex + 1) % upcomingTexts.length;
+document.querySelectorAll(".rotating-upcoming").forEach(item => {
+item.textContent = upcomingTexts[upcomingIndex];
+});
 }, 2500);
-
-const laligaTexts = ["Spain LaLiga", "powered by Grok", "See Prediction", "Best Odds", "AI Football"];
+</script>
+<script>
+const laligaTexts = [
+"Spain LaLiga",
+"powered by Grok",
+"See Prediction",
+"Best Odds",
+"AI Football"
+];
 let laligaIndex = 0;
 setInterval(() => {
-    laligaIndex = (laligaIndex + 1) % laligaTexts.length;
-    document.querySelectorAll(".rotating-laliga").forEach(item => {
-        item.textContent = laligaTexts[laligaIndex];
-    });
+laligaIndex = (laligaIndex + 1) % laligaTexts.length;
+document.querySelectorAll(".rotating-laliga").forEach(item => {
+item.textContent = laligaTexts[laligaIndex];
+});
 }, 2500);
-
-const bundesligaTexts = ["Bundesliga", "powered by Grok", "See Prediction", "Best Odds", "AI Football"];
+</script>
+<script>
+const bundesligaTexts = [
+"Bundesliga",
+"powered by Grok",
+"See Prediction",
+"Best Odds",
+"AI Football"
+];
 let bundesligaIndex = 0;
 setInterval(() => {
-    bundesligaIndex = (bundesligaIndex + 1) % bundesligaTexts.length;
-    document.querySelectorAll(".rotating-bundesliga").forEach(item => {
-        item.textContent = bundesligaTexts[bundesligaIndex];
-    });
+bundesligaIndex = (bundesligaIndex + 1) % bundesligaTexts.length;
+document.querySelectorAll(".rotating-bundesliga").forEach(item => {
+item.textContent = bundesligaTexts[bundesligaIndex];
+});
 }, 2500);
 </script>
-
+<script>
+const serieATexts = [
+"Serie A",
+"powered by Grok",
+"See Prediction",
+"Best Odds",
+"AI Football"
+];
+let serieAIndex = 0;
+setInterval(() => {
+serieAIndex = (serieAIndex + 1) % serieATexts.length;
+document.querySelectorAll(".rotating-seriea").forEach(item => {
+item.textContent = serieATexts[serieAIndex];
+});
+}, 2500);
+</script>
+<script>
+const ligue1Texts = [
+"Ligue 1",
+"powered by Grok",
+"See Prediction",
+"Best Odds",
+"AI Football"
+];
+let ligue1Index = 0;
+setInterval(() => {
+ligue1Index = (ligue1Index + 1) % ligue1Texts.length;
+document.querySelectorAll(".rotating-ligue1").forEach(item => {
+item.textContent = ligue1Texts[ligue1Index];
+});
+}, 2500);
+</script>
 <script>
 (() => {
-  const splashEl = document.getElementById("tma-splash");
-  const skipBtn = document.getElementById("skip-splash-btn");
-  const statusEl = document.getElementById("splash-status");
-  if (!splashEl) return;
-
-  let autoHideTimer = null;
-  const steps = [
-    { delay: 0, text: "Syncing matchday feed..." },
-    { delay: 800, text: "Loading prediction cards..." },
-    { delay: 1550, text: "Connecting Chat Room 2..." }
-  ];
-
-  function startSplash() {
-    clearTimeout(autoHideTimer);
-    steps.forEach((s) => {
-      setTimeout(() => {
-        if (statusEl && !splashEl.classList.contains("is-hidden")) {
-          statusEl.textContent = s.text;
-        }
-      }, s.delay);
-    });
-
-    splashEl.classList.remove("is-hidden");
-    autoHideTimer = setTimeout(hideSplash, 2300);
-  }
-
-  function hideSplash() {
-    clearTimeout(autoHideTimer);
-    splashEl.classList.add("is-hidden");
-  }
-
-  skipBtn?.addEventListener("click", hideSplash);
-
-  if (document.readyState === "loading") {
-    window.addEventListener("DOMContentLoaded", startSplash);
-  } else {
-    startSplash();
-  }
+const splashEl = document.getElementById("tma-splash");
+const skipBtn = document.getElementById("skip-splash-btn");
+const replayBtn = document.getElementById("replay-splash-btn");
+const statusEl = document.getElementById("splash-status");
+if (!splashEl) return;
+let autoHideTimer = null;
+const steps = [
+{ delay: 0, text: "Syncing matchday feed..." },
+{ delay: 800, text: "Loading prediction cards..." },
+{ delay: 1550, text: "Connecting Chat Room 2..." }
+];
+function startSplash() {
+clearTimeout(autoHideTimer);
+steps.forEach((s) => {
+setTimeout(() => {
+if (statusEl && !splashEl.classList.contains("is-hidden")) {
+statusEl.textContent = s.text;
+}
+}, s.delay);
+});
+splashEl.classList.remove("is-hidden");
+autoHideTimer = setTimeout(hideSplash, 2300);
+}
+function hideSplash() {
+clearTimeout(autoHideTimer);
+splashEl.classList.add("is-hidden");
+}
+skipBtn?.addEventListener("click", hideSplash);
+replayBtn?.addEventListener("click", startSplash);
+if (document.readyState === "loading") {
+window.addEventListener("DOMContentLoaded", startSplash);
+} else {
+startSplash();
+}
 })();
 </script>
-
 <script>
-/* ========== EDITABLE USER PROFILE (#userPhoto & #userName) ========== */
-(function hydrateTelegramProfile() {
-  const CUSTOM_AVATAR_KEY = "pitchpulse_custom_avatar_dataurl";
-  const MAX_IMAGE_BYTES = 1.5 * 1024 * 1024;
-
-  const FALLBACK_AVATAR =
-    "data:image/svg+xml;utf8," +
-    encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
-        <rect width="80" height="80" rx="40" fill="#1e293b"/>
-        <circle cx="40" cy="31" r="14" fill="#4ade80"/>
-        <path d="M16 68c3-13 13-20 24-20s21 7 24 20" fill="#4ade80"/>
-      </svg>`
-    );
-
-  function getDefaultAvatarSrc() {
-    const tg = window.Telegram && window.Telegram.WebApp;
-    const user = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
-    return user && user.photo_url ? user.photo_url : FALLBACK_AVATAR;
-  }
-
-  window.triggerAvatarUpload = function () {
-    const fileInput = document.getElementById("avatarFileInput");
-    if (fileInput) {
-      fileInput.value = "";
-      fileInput.click();
-    }
-  };
-
-  window.handleAvatarFileChange = function (event) {
-    const file = event && event.target && event.target.files ? event.target.files[0] : null;
-    if (!file) return;
-
-    if (!file.type || !file.type.startsWith("image/")) {
-      alert("Please choose a valid image file (PNG, JPG, WEBP).");
-      return;
-    }
-
-    if (file.size > MAX_IMAGE_BYTES) {
-      alert("Image is too large. Please choose an image under 1.5 MB.");
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = function () {
-      const result = typeof reader.result === "string" ? reader.result : "";
-      if (!result) return;
-
-      try {
-        localStorage.setItem(CUSTOM_AVATAR_KEY, result);
-      } catch (_) {
-        alert("Could not save image locally, but preview is updated.");
-      }
-
-      const photoEl = document.getElementById("userPhoto");
-      if (photoEl) {
-        photoEl.src = result;
-      }
-    };
-    reader.onerror = function () {
-      alert("Could not read that image. Please try another file.");
-    };
-    reader.readAsDataURL(file);
-  };
-
-  window.resetAvatarPhoto = function () {
-    localStorage.removeItem(CUSTOM_AVATAR_KEY);
-    const photoEl = document.getElementById("userPhoto");
-    if (photoEl) {
-      photoEl.src = getDefaultAvatarSrc();
-    }
-  };
-
-  function applyUserProfile() {
-    const nameEl = document.getElementById("userName");
-    const photoEl = document.getElementById("userPhoto");
-    const coinEl = document.getElementById("coinBalance");
-
-    const tg = window.Telegram && window.Telegram.WebApp;
-    const user = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
-
-    if (nameEl) {
-      if (user) {
-        const fullName = [user.first_name, user.last_name]
-          .filter(Boolean)
-          .join(" ")
-          .trim();
-        nameEl.textContent = fullName || user.username || "Guest";
-      } else {
-        nameEl.textContent = "Guest";
-      }
-    }
-
-    if (photoEl) {
-      const savedCustomPhoto = localStorage.getItem(CUSTOM_AVATAR_KEY);
-      photoEl.onerror = function () {
-        this.onerror = null;
-        this.src = FALLBACK_AVATAR;
-      };
-      photoEl.src = savedCustomPhoto || getDefaultAvatarSrc();
-    }
-
-    if (coinEl && coinEl.textContent.trim() === "") {
-      coinEl.textContent = "0";
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", applyUserProfile);
-  } else {
-    applyUserProfile();
-  }
-
-  window.addEventListener("load", applyUserProfile);
+/* ========== PROFILE PHOTO UPLOAD & RESET ONLY ========== */
+(function () {
+const CUSTOM_AVATAR_KEY = "pitchpulse_custom_avatar_dataurl";
+const MAX_IMAGE_BYTES = 1.5 * 1024 * 1024;
+const FALLBACK_AVATAR =
+"data:image/svg+xml;utf8," +
+encodeURIComponent(
+⁠<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"> <rect width="80" height="80" rx="40" fill="#1e293b"/> <circle cx="40" cy="31" r="14" fill="#4ade80"/> <path d="M16 68c3-13 13-20 24-20s21 7 24 20" fill="#4ade80"/> </svg>⁠
+);
+function getDefaultAvatarSrc() {
+const tg = window.Telegram && window.Telegram.WebApp;
+const user = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+return user && user.photo_url ? user.photo_url : FALLBACK_AVATAR;
+}
+window.triggerAvatarUpload = function () {
+const fileInput = document.getElementById("avatarFileInput");
+if (fileInput) {
+fileInput.value = "";
+fileInput.click();
+}
+};
+window.handleAvatarFileChange = function (event) {
+const file = event && event.target && event.target.files ? event.target.files[0] : null;
+if (!file) return;
+if (!file.type || !file.type.startsWith("image/")) {
+alert("Please choose a valid image file (PNG, JPG, WEBP).");
+return;
+}
+if (file.size > MAX_IMAGE_BYTES) {
+alert("Image is too large. Please choose an image under 1.5 MB.");
+return;
+}
+const reader = new FileReader();
+reader.onload = function () {
+const result = typeof reader.result === "string" ? reader.result : "";
+if (!result) return;
+try {
+localStorage.setItem(CUSTOM_AVATAR_KEY, result);
+} catch (_) {
+alert("Could not save image locally, but preview is updated.");
+}
+const photoEl = document.getElementById("userPhoto");
+if (photoEl) {
+photoEl.src = result;
+}
+};
+reader.onerror = function () {
+alert("Could not read that image. Please try another file.");
+};
+reader.readAsDataURL(file);
+};
+window.resetAvatarPhoto = function () {
+localStorage.removeItem(CUSTOM_AVATAR_KEY);
+const photoEl = document.getElementById("userPhoto");
+if (photoEl) {
+photoEl.src = getDefaultAvatarSrc();
+}
+};
+function applyUserProfile() {
+const nameEl = document.getElementById("userName");
+const photoEl = document.getElementById("userPhoto");
+const coinEl = document.getElementById("coinBalance");
+const tg = window.Telegram && window.Telegram.WebApp;
+const user = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+if (nameEl) {
+if (user) {
+const fullName = [user.first_name, user.last_name]
+.filter(Boolean)
+.join(" ")
+.trim();
+nameEl.textContent = fullName || user.username || "Player";
+} else {
+nameEl.textContent = "Guest";
+}
+}
+if (photoEl) {
+const savedCustomPhoto = localStorage.getItem(CUSTOM_AVATAR_KEY);
+photoEl.onerror = function () {
+this.onerror = null;
+this.src = FALLBACK_AVATAR;
+};
+photoEl.src = savedCustomPhoto || getDefaultAvatarSrc();
+}
+if (coinEl && coinEl.textContent.trim() === "") {
+coinEl.textContent = "0";
+}
+}
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", applyUserProfile);
+} else {
+applyUserProfile();
+}
+window.addEventListener("load", applyUserProfile);
 })();
 </script>
-
 </body>
 </html>
