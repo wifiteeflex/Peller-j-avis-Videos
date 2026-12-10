@@ -73,18 +73,6 @@ font-weight:600;
 animation:glowblink 3s infinite;
 }
 
-.sound-toggle-btn{
-margin-top:7px;
-padding:5px 12px;
-border-radius:999px;
-border:1px solid rgba(255,255,255,.18);
-background:rgba(0,0,0,.55);
-color:#2fff8f;
-font-size:11px;
-font-weight:700;
-cursor:pointer;
-}
-
 @keyframes glowblink{
 0%{opacity:1;text-shadow:0 0 6px rgba(47,255,143,.6);}
 50%{opacity:0.6;text-shadow:0 0 2px rgba(47,255,143,.2);}
@@ -1516,22 +1504,22 @@ padding:4px 5px !important;
 
 <div class="bottom-nav">
 
-<button onclick="showPage('homePage', this)" class="nav-item active">
+<button type="button" onclick="showPage('homePage', this)" class="nav-item active">
 <div class="nav-icon">🏠</div>
 <span>Home</span>
 </button>
 
-<button onclick="showPage('matchesPage', this)" class="nav-item">
+<button type="button" onclick="showPage('matchesPage', this)" class="nav-item">
 <div class="nav-icon">⚽</div>
 <span>Weekend</span>
 </button>
 
-<button onclick="showPage('aiTipsPage', this)" class="grok-button">
+<button type="button" onclick="showPage('aiTipsPage', this)" class="grok-button">
 <div class="nav-icon grok-icon">🏆</div>
 <span>Today</span>
 </button>
 
-<button onclick="showPage('earnPage', this)" class="nav-item">
+<button type="button" onclick="showPage('earnPage', this)" class="nav-item">
 <div class="nav-icon">$</div>
 <span>Vote</span>
 </button>
@@ -1554,10 +1542,6 @@ AI football 🤖 predictions
 <div class="powered">
 POWERED BY GROK ENGINE
 </div>
-
-<button type="button" id="soundToggleBtn" class="sound-toggle-btn" onclick="toggleAppSound()">
-🔊 Sound: ON
-</button>
 
 </div>
 
@@ -1588,11 +1572,7 @@ POWERED BY GROK ENGINE
 <a class="tab" href="https://omg10.com/4/7461956">🌎 FIFA Club World Cup</a>
 <a class="tab" href="https://omg10.com/4/7461956">🏴 League One</a>
 <a class="tab" href="https://omg10.com/4/7461956">🏴 League Two</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇧🇪 Belgian Pro League</a>
 <a class="tab" href="https://omg10.com/4/7461956">🏴 Scottish Premiership</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇨🇭 Swiss Super League</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇦🇹 Austrian Bundesliga</a>
-<a class="tab" href="https://omg10.com/4/7461956">🇬🇷 Greek Super League</a>
 
 </div>
 
@@ -2451,10 +2431,6 @@ function showPage(pageId, btnEl) {
     btnEl.classList.add('active');
   }
 
-  if (typeof window.syncAllPagesSound === 'function') {
-    window.syncAllPagesSound();
-  }
-
   window.scrollTo(0, 0);
 }
 
@@ -2470,30 +2446,9 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <script>
-/* ========== SOUND ACROSS ALL PAGES (NO AI WELCOME VOICE) ========== */
+/* ========== PREDICTION UNLOCK SOUND ONLY ========== */
 (function () {
-  const SOUND_PREF_KEY = "pitchpulse_sound_enabled";
-
-  // Note: Audiomack song page URLs are webpages, not direct audio files (.mp3/.ogg/.wav).
-  // Paste a direct audio file URL here if you host one, or leave "" to use the built-in continuous loop.
-  const CUSTOM_SOUND_URL = "";
-
-  let isSoundEnabled = localStorage.getItem(SOUND_PREF_KEY) !== "false";
   let audioCtx = null;
-  let loopTimer = null;
-  let customAudioEl = null;
-  let customAudioFailed = false;
-
-  if (CUSTOM_SOUND_URL) {
-    customAudioEl = new Audio(CUSTOM_SOUND_URL);
-    customAudioEl.loop = true;
-    customAudioEl.preload = "auto";
-    customAudioEl.volume = 0.45;
-    customAudioEl.addEventListener("error", function () {
-      customAudioFailed = true;
-      startSynthLoop();
-    });
-  }
 
   function getAudioCtx() {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -2507,94 +2462,7 @@ document.addEventListener('DOMContentLoaded', function() {
     return audioCtx;
   }
 
-  function updateSoundUI() {
-    const btn = document.getElementById("soundToggleBtn");
-    if (!btn) return;
-    btn.textContent = isSoundEnabled ? "🔊 Sound: ON" : "🔇 Sound: OFF";
-    btn.style.color = isSoundEnabled ? "#2fff8f" : "#9ca3af";
-  }
-
-  function playSynthPhrase() {
-    if (!isSoundEnabled) return;
-    const ctx = getAudioCtx();
-    if (!ctx) return;
-
-    try {
-      const start = ctx.currentTime + 0.02;
-      const motif = [
-        { f: 293.66, t: 0.00, d: 0.34, type: "sawtooth", gain: 0.045 },
-        { f: 440.00, t: 0.00, d: 0.34, type: "triangle", gain: 0.055 },
-        { f: 349.23, t: 0.36, d: 0.34, type: "sawtooth", gain: 0.045 },
-        { f: 523.25, t: 0.36, d: 0.34, type: "triangle", gain: 0.055 },
-        { f: 392.00, t: 0.72, d: 0.42, type: "sawtooth", gain: 0.050 },
-        { f: 587.33, t: 0.72, d: 0.42, type: "triangle", gain: 0.060 },
-        { f: 440.00, t: 1.18, d: 0.48, type: "sawtooth", gain: 0.050 },
-        { f: 659.25, t: 1.18, d: 0.48, type: "triangle", gain: 0.060 },
-        { f: 523.25, t: 1.70, d: 0.35, type: "triangle", gain: 0.050 },
-        { f: 440.00, t: 2.08, d: 0.72, type: "sawtooth", gain: 0.050 }
-      ];
-
-      const lowpass = ctx.createBiquadFilter();
-      lowpass.type = "lowpass";
-      lowpass.frequency.setValueAtTime(1550, start);
-      lowpass.connect(ctx.destination);
-
-      motif.forEach(function (n) {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = n.type;
-        osc.frequency.setValueAtTime(n.f, start + n.t);
-
-        gain.gain.setValueAtTime(0.0001, start + n.t);
-        gain.gain.linearRampToValueAtTime(n.gain, start + n.t + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.0007, start + n.t + n.d);
-
-        osc.connect(gain);
-        gain.connect(lowpass);
-        osc.start(start + n.t);
-        osc.stop(start + n.t + n.d + 0.03);
-      });
-    } catch (_) {}
-  }
-
-  function startSynthLoop() {
-    if (!isSoundEnabled || loopTimer) return;
-    playSynthPhrase();
-    loopTimer = setInterval(function () {
-      if (isSoundEnabled) {
-        playSynthPhrase();
-      }
-    }, 3000);
-  }
-
-  window.syncAllPagesSound = function () {
-    if (!isSoundEnabled) {
-      window.stopAllSound();
-      return;
-    }
-
-    if (customAudioEl && !customAudioFailed) {
-      customAudioEl.play().catch(function () {
-        startSynthLoop();
-      });
-      return;
-    }
-
-    startSynthLoop();
-  };
-
-  window.stopAllSound = function () {
-    if (loopTimer) {
-      clearInterval(loopTimer);
-      loopTimer = null;
-    }
-    if (customAudioEl) {
-      try { customAudioEl.pause(); } catch (_) {}
-    }
-  };
-
   window.playPredictionOpeningSound = function () {
-    if (!isSoundEnabled) return;
     const ctx = getAudioCtx();
     if (!ctx) return;
 
@@ -2618,47 +2486,6 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     } catch (_) {}
   };
-
-  window.toggleAppSound = function () {
-    isSoundEnabled = !isSoundEnabled;
-    localStorage.setItem(SOUND_PREF_KEY, String(isSoundEnabled));
-    updateSoundUI();
-
-    if (isSoundEnabled) {
-      window.syncAllPagesSound();
-    } else {
-      window.stopAllSound();
-    }
-  };
-
-  function initSoundLifecycle() {
-    updateSoundUI();
-    window.syncAllPagesSound();
-
-    const unlockOnTap = function () {
-      if (isSoundEnabled) {
-        const ctx = getAudioCtx();
-        if (ctx && ctx.state === "suspended") {
-          ctx.resume().then(function () {
-            window.syncAllPagesSound();
-          }).catch(function () {});
-        } else {
-          window.syncAllPagesSound();
-        }
-      }
-      document.removeEventListener("pointerdown", unlockOnTap);
-      document.removeEventListener("touchstart", unlockOnTap);
-    };
-
-    document.addEventListener("pointerdown", unlockOnTap, { passive: true });
-    document.addEventListener("touchstart", unlockOnTap, { passive: true });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initSoundLifecycle);
-  } else {
-    initSoundLifecycle();
-  }
 })();
 </script>
 
@@ -2818,9 +2645,6 @@ function handleDailyBooking() {
       };
       saveDailyData();
       updateDailyReward();
-      if (typeof window.playPredictionOpeningSound === "function") {
-        window.playPredictionOpeningSound();
-      }
     })
     .catch(function () {
       text.textContent = "GET CODE";
@@ -3010,69 +2834,6 @@ setInterval(updateMatchClocks, 1000);
     if (msgs) msgs.scrollTop = msgs.scrollHeight;
   };
 
-  let audioCtx = null;
-  function getAudioContext() {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return null;
-    if (!audioCtx) {
-      audioCtx = new AudioContextClass();
-    }
-    if (audioCtx.state === "suspended") {
-      audioCtx.resume();
-    }
-    return audioCtx;
-  }
-
-  function playSentSound() {
-    try {
-      const ctx = getAudioContext();
-      if (!ctx) return;
-
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(520, now);
-      osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
-
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.14, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.11);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start(now);
-      osc.stop(now + 0.12);
-    } catch (_) {}
-  }
-
-  function playIncomingSound() {
-    try {
-      const ctx = getAudioContext();
-      if (!ctx) return;
-
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(640, now);
-      osc.frequency.exponentialRampToValueAtTime(480, now + 0.12);
-
-      gain.gain.setValueAtTime(0.0008, now);
-      gain.gain.linearRampToValueAtTime(0.06, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.14);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start(now);
-      osc.stop(now + 0.15);
-    } catch (_) {}
-  }
-
   const tg = window.Telegram?.WebApp;
   if (tg) {
     tg.ready();
@@ -3163,7 +2924,6 @@ setInterval(updateMatchClocks, 1000);
   let olderMessages = [];
   let hasMoreOlder = true;
   let loadingOlder = false;
-  let hasLoadedInitialSnapshot = false;
   let replyAlertTimer = null;
   const seenMessageIds = new Set();
 
@@ -3334,18 +3094,14 @@ setInterval(updateMatchClocks, 1000);
 
   const q = query(messagesRef, orderBy("clientTime", "asc"), limit(INITIAL_LIMIT));
   onSnapshot(q, (snapshot) => {
-    let shouldPlayIncoming = false;
-
     snapshot.docs.forEach((d) => {
       const isNewId = !seenMessageIds.has(d.id);
       seenMessageIds.add(d.id);
 
-      if (hasLoadedInitialSnapshot && isNewId) {
+      if (isNewId) {
         const msgData = d.data();
         const senderId = String(msgData.userId || "");
         if (senderId && senderId !== currentUser.id) {
-          shouldPlayIncoming = true;
-
           const repliedToUserId = String(msgData.replyTo?.userId || "");
           if (repliedToUserId && repliedToUserId === currentUser.id) {
             showInAppReplyAlert(msgData.userName, msgData.text);
@@ -3354,18 +3110,12 @@ setInterval(updateMatchClocks, 1000);
       }
     });
 
-    hasLoadedInitialSnapshot = true;
-
     serverMessages = snapshot.docs.map((d) => ({
       id: d.id,
       data: d.data()
     }));
 
     renderMessages({ scrollToBottom: true });
-
-    if (shouldPlayIncoming) {
-      playIncomingSound();
-    }
   }, (err) => {
     messagesEl.innerHTML = `<div class="tma-status-note" style="color:#f87171;">Error loading chat: ${escapeHTML(err.message)}</div>`;
   });
@@ -3400,7 +3150,6 @@ setInterval(updateMatchClocks, 1000);
         clientTime: Date.now(),
         createdAt: serverTimestamp()
       });
-      playSentSound();
     } catch (err) {
       alert("Message failed to send: " + err.message);
     }
@@ -3543,7 +3292,7 @@ setInterval(() => {
 /* ========== EDITABLE USER PROFILE (#userPhoto & #userName) ========== */
 (function hydrateTelegramProfile() {
   const CUSTOM_AVATAR_KEY = "pitchpulse_custom_avatar_dataurl";
-  const MAX_IMAGE_BYTES = 1.5 * 1024 * 1024; // 1.5 MB limit for clean localStorage saving
+  const MAX_IMAGE_BYTES = 1.5 * 1024 * 1024;
 
   const FALLBACK_AVATAR =
     "data:image/svg+xml;utf8," +
