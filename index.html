@@ -699,31 +699,21 @@ cursor:pointer;
 /* CHAT ROOM */
 #tma-chat-sticky-wrap{
   position:sticky;
-  top:6px;
+  top:0;
   z-index:10;
   width:100%;
   background:#0b0d10;
   overflow:hidden;
-}
-
-#tma-chat-sticky-wrap .total-date-label{
-  position:sticky;
-  top:0;
-  z-index:11;
-  background:#0b0d10;
-  padding:6px 10px;
-  color:#16a34a;
-  font-weight:700;
-  text-align:center;
+  padding-top:6px;
 }
 
 #tma-chat-box{
   display:flex;
   flex-direction:column;
-  height:calc(100dvh - 125px);
-  min-height:380px;
-  max-height:840px;
-  margin:8px 6px 0 6px;
+  height:calc(100dvh - 225px);
+  min-height:360px;
+  max-height:760px;
+  margin:0 6px 12px 6px;
   border-radius:14px;
   overflow:hidden;
   overscroll-behavior:none;
@@ -933,6 +923,7 @@ cursor:pointer;
 
 #tma-msg-input{
   flex:1;
+  min-width:0;
   padding:10px 14px;
   border-radius:20px;
   border:1px solid rgba(255,255,255,0.12);
@@ -943,6 +934,7 @@ cursor:pointer;
 }
 
 #tma-send-btn{
+  flex-shrink:0;
   padding:0 18px;
   border-radius:20px;
   border:none;
@@ -2277,7 +2269,6 @@ style="background:#3b3b3b;color:#d1d5db;cursor:pointer;">
 
 <div id="contestPage" class="page">
   <div id="tma-chat-sticky-wrap">
-    <div class="total-date-label">CHAT ROOM</div>
     <div id="tma-chat-box">
       <div id="tma-reply-alert" role="button" tabindex="0"></div>
       <div id="tma-messages"><div class="tma-status-note">Connecting to live chat...</div></div>
@@ -3911,10 +3902,13 @@ setInterval(updateMatchClocks, 1000);
   initUserFlag();
 
   window.openChatRoom = function (btnEl) {
-    if (typeof showPage === "function") showPage("contestPage", btnEl);
+  if (typeof showPage === "function") showPage("contestPage", btnEl);
+  requestAnimationFrame(() => {
     const msgs = document.getElementById("tma-messages");
     if (msgs) msgs.scrollTop = msgs.scrollHeight;
-  };
+    document.getElementById("tma-chat-form")?.scrollIntoView({ block: "nearest" });
+  });
+};
 
   function escapeHTML(str) {
     return String(str ?? "").replace(/[&<>"']/g, (m) => ({
