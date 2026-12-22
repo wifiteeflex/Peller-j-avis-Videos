@@ -760,16 +760,16 @@ cursor:pointer;
   max-width:85%;
   padding:9px 12px;
   border-radius:14px;
-  background:var(--msg-bg, #1f242d);
-  border:1px solid var(--msg-border, rgba(255,255,255,0.12));
+  background:#1f242d;
+  border:none;
   align-self:flex-start;
   word-wrap:break-word;
-  color:#f8fafc;
 }
 
 .tma-msg.mine{
+  background:#153622;
+  border:none;
   align-self:flex-end;
-  box-shadow:0 0 0 1px rgba(255,255,255,0.06) inset;
 }
 
 .tma-msg-header{
@@ -843,7 +843,7 @@ cursor:pointer;
 .tma-msg-text{
   font-size:14px;
   line-height:1.38;
-  color:#f8fafc;
+  color:var(--msg-text, #f8fafc);
 }
 
 .tma-msg-footer{
@@ -3872,17 +3872,19 @@ setInterval(updateMatchClocks, 1000);
   const BOOKING_CODE_REGEX = /\b[A-Z0-9]{5,8}\b/g;
 
   const USER_COLOR_PALETTE = [
-    { bg: "#143628", border: "rgba(52, 211, 153, 0.45)", accent: "#6ee7b7" }, // emerald
-    { bg: "#162d4a", border: "rgba(56, 189, 248, 0.45)", accent: "#7dd3fc" }, // sky
-    { bg: "#3b1d4a", border: "rgba(192, 132, 252, 0.45)", accent: "#d8b4fe" }, // purple
-    { bg: "#4a2518", border: "rgba(251, 146, 60, 0.45)", accent: "#fdba74" }, // amber/orange
-    { bg: "#47192d", border: "rgba(244, 114, 182, 0.45)", accent: "#f9a8d4" }, // rose
-    { bg: "#173c3d", border: "rgba(45, 212, 191, 0.45)", accent: "#5eead4" }, // teal
-    { bg: "#3d3514", border: "rgba(250, 204, 21, 0.45)", accent: "#fde047" }, // gold
-    { bg: "#26234d", border: "rgba(129, 140, 248, 0.45)", accent: "#a5b4fc" }  // indigo
+    "#6ee7b7", // mint
+    "#7dd3fc", // sky blue
+    "#d8b4fe", // lavender
+    "#fdba74", // peach/amber
+    "#f9a8d4", // soft pink
+    "#5eead4", // teal
+    "#fde047", // warm yellow
+    "#a5b4fc", // periwinkle
+    "#fca5a5", // coral
+    "#bef264"  // lime
   ];
 
-  function getUserTheme(userId) {
+  function getUserTextColor(userId) {
     const str = String(userId || "anon");
     let hash = 0;
     for (let i = 0; i < str.length; i++) {
@@ -3935,13 +3937,13 @@ setInterval(updateMatchClocks, 1000);
   initUserFlag();
 
   window.openChatRoom = function (btnEl) {
-  if (typeof showPage === "function") showPage("contestPage", btnEl);
-  requestAnimationFrame(() => {
-    const msgs = document.getElementById("tma-messages");
-    if (msgs) msgs.scrollTop = msgs.scrollHeight;
-    document.getElementById("tma-chat-form")?.scrollIntoView({ block: "nearest" });
-  });
-};
+    if (typeof showPage === "function") showPage("contestPage", btnEl);
+    requestAnimationFrame(() => {
+      const msgs = document.getElementById("tma-messages");
+      if (msgs) msgs.scrollTop = msgs.scrollHeight;
+      document.getElementById("tma-chat-form")?.scrollIntoView({ block: "nearest" });
+    });
+  };
 
   function escapeHTML(str) {
     return String(str ?? "").replace(/[&<>"']/g, (m) => ({
@@ -4121,10 +4123,9 @@ setInterval(updateMatchClocks, 1000);
     const bubble = document.createElement("div");
     bubble.className = `tma-msg ${isMine ? "mine" : ""}`;
 
-    const theme = getUserTheme(senderId);
-    bubble.style.setProperty("--msg-bg", theme.bg);
-    bubble.style.setProperty("--msg-border", theme.border);
-    bubble.style.setProperty("--msg-accent", theme.accent);
+    const textColor = getUserTextColor(senderId);
+    bubble.style.setProperty("--msg-text", textColor);
+    bubble.style.setProperty("--msg-accent", textColor);
 
     const timeStr = data.clientTime
       ? new Date(Number(data.clientTime)).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
