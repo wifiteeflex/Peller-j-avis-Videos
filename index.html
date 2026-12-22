@@ -703,6 +703,7 @@ cursor:pointer;
   z-index:10;
   width:100%;
   background:#0b0d10;
+  overflow:hidden;
 }
 
 #tma-chat-sticky-wrap .total-date-label{
@@ -719,15 +720,16 @@ cursor:pointer;
 #tma-chat-box{
   display:flex;
   flex-direction:column;
-  height:calc(100dvh - 165px);
-  min-height:320px;
-  max-height:760px;
-  margin:8px 10px 0 10px;
+  height:calc(100dvh - 125px);
+  min-height:380px;
+  max-height:840px;
+  margin:8px 6px 0 6px;
   border-radius:14px;
   overflow:hidden;
+  overscroll-behavior:none;
   background:#14171c;
   border:1px solid rgba(255,255,255,0.08);
-  color:#ffffff;
+  color:#f8fafc;
 }
 
 #tma-reply-alert{
@@ -746,6 +748,8 @@ cursor:pointer;
   flex:1 1 auto;
   min-height:0;
   overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;
   padding:12px;
   display:flex;
@@ -763,18 +767,19 @@ cursor:pointer;
 }
 
 .tma-msg{
-  max-width:84%;
-  padding:8px 12px;
+  max-width:85%;
+  padding:9px 12px;
   border-radius:14px;
-  background:#1f242d;
+  background:var(--msg-bg, #1f242d);
+  border:1px solid var(--msg-border, rgba(255,255,255,0.12));
   align-self:flex-start;
   word-wrap:break-word;
+  color:#f8fafc;
 }
 
 .tma-msg.mine{
-  background:#153622;
-  border:1px solid rgba(22,163,74,0.45);
   align-self:flex-end;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.06) inset;
 }
 
 .tma-msg-header{
@@ -795,6 +800,7 @@ cursor:pointer;
 .tma-msg-author{
   font-size:12px;
   font-weight:700;
+  color:var(--msg-accent, #7dd3fc);
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
@@ -815,7 +821,8 @@ cursor:pointer;
 
 .tma-msg-time{
   font-size:10px;
-  color:#94a3b8;
+  color:#cbd5e1;
+  opacity:0.8;
   font-variant-numeric:tabular-nums;
 }
 
@@ -823,8 +830,8 @@ cursor:pointer;
   font-size:11px;
   background:none;
   border:none;
-  color:#cbd5e1;
-  opacity:0.85;
+  color:#e2e8f0;
+  opacity:0.9;
   cursor:pointer;
   padding:0;
 }
@@ -837,14 +844,15 @@ cursor:pointer;
   font-size:11px;
   padding:4px 8px;
   margin-bottom:6px;
-  border-left:3px solid #38bdf8;
-  background:rgba(0,0,0,0.28);
+  border-left:3px solid var(--msg-accent, #38bdf8);
+  background:rgba(0,0,0,0.32);
   border-radius:4px;
+  color:#e2e8f0;
 }
 
 .tma-msg-text{
   font-size:14px;
-  line-height:1.35;
+  line-height:1.38;
   color:#f8fafc;
 }
 
@@ -856,7 +864,7 @@ cursor:pointer;
 
 .tma-read-status{
   font-size:10px;
-  color:#94a3b8;
+  color:#cbd5e1;
   font-weight:600;
 }
 
@@ -3839,6 +3847,26 @@ setInterval(updateMatchClocks, 1000);
   const MONETAG_DIRECT_LINK = "https://uplcm.com/4/7461956";
   const BOOKING_CODE_REGEX = /\b[A-Z0-9]{5,8}\b/g;
 
+  const USER_COLOR_PALETTE = [
+    { bg: "#143628", border: "rgba(52, 211, 153, 0.45)", accent: "#6ee7b7" }, // emerald
+    { bg: "#162d4a", border: "rgba(56, 189, 248, 0.45)", accent: "#7dd3fc" }, // sky
+    { bg: "#3b1d4a", border: "rgba(192, 132, 252, 0.45)", accent: "#d8b4fe" }, // purple
+    { bg: "#4a2518", border: "rgba(251, 146, 60, 0.45)", accent: "#fdba74" }, // amber/orange
+    { bg: "#47192d", border: "rgba(244, 114, 182, 0.45)", accent: "#f9a8d4" }, // rose
+    { bg: "#173c3d", border: "rgba(45, 212, 191, 0.45)", accent: "#5eead4" }, // teal
+    { bg: "#3d3514", border: "rgba(250, 204, 21, 0.45)", accent: "#fde047" }, // gold
+    { bg: "#26234d", border: "rgba(129, 140, 248, 0.45)", accent: "#a5b4fc" }  // indigo
+  ];
+
+  function getUserTheme(userId) {
+    const str = String(userId || "anon");
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+    }
+    return USER_COLOR_PALETTE[hash % USER_COLOR_PALETTE.length];
+  }
+
   const tg = window.Telegram?.WebApp;
   if (tg) { tg.ready(); tg.expand(); }
 
@@ -3853,14 +3881,12 @@ setInterval(updateMatchClocks, 1000);
     flag: "🌍"
   };
 
-  // Convert 2-letter country code (e.g. "NG", "GB", "US") to flag emoji
   function countryCodeToFlag(code) {
     if (!code || code.length !== 2) return "🌍";
     const upper = code.toUpperCase();
     return String.fromCodePoint(...[...upper].map((c) => 127397 + c.charCodeAt(0)));
   }
 
-  // Detect user country flag (IP lookup first, saved in localStorage)
   async function initUserFlag() {
     const cached = localStorage.getItem("tma_user_flag");
     if (cached) {
@@ -3875,7 +3901,6 @@ setInterval(updateMatchClocks, 1000);
         localStorage.setItem("tma_user_flag", currentUser.flag);
       }
     } catch (_) {
-      // Fallback from browser/Telegram language code
       const lang = (tgUser.language_code || navigator.language || "").toUpperCase();
       const parts = lang.split("-");
       if (parts.length === 2) {
@@ -4010,11 +4035,36 @@ setInterval(updateMatchClocks, 1000);
   const markedReadIds = new Set();
 
   const messagesEl = document.getElementById("tma-messages");
+  const chatBoxEl = document.getElementById("tma-chat-box");
   const formEl = document.getElementById("tma-chat-form");
   const inputEl = document.getElementById("tma-msg-input");
   const replyBarEl = document.getElementById("tma-reply-preview");
   const replyTextEl = document.getElementById("tma-reply-text");
   const cancelReplyBtn = document.getElementById("tma-cancel-reply");
+
+  // Lock outer chat box scroll so only #tma-messages scrolls
+  let touchStartY = 0;
+  chatBoxEl?.addEventListener("touchstart", (e) => {
+    touchStartY = e.touches[0]?.clientY || 0;
+  }, { passive: true });
+
+  chatBoxEl?.addEventListener("touchmove", (e) => {
+    if (!messagesEl) return;
+    const targetInMessages = e.target.closest("#tma-messages");
+    if (!targetInMessages) {
+      e.preventDefault();
+      return;
+    }
+    const currentY = e.touches[0]?.clientY || 0;
+    const goingDown = currentY > touchStartY;
+    const goingUp = currentY < touchStartY;
+    const atTop = messagesEl.scrollTop <= 0;
+    const atBottom = messagesEl.scrollTop + messagesEl.clientHeight >= messagesEl.scrollHeight - 1;
+
+    if ((atTop && goingDown) || (atBottom && goingUp)) {
+      e.preventDefault();
+    }
+  }, { passive: false });
 
   function isChatVisible() {
     const page = document.getElementById("contestPage");
@@ -4043,6 +4093,11 @@ setInterval(updateMatchClocks, 1000);
     const isMine = senderId === currentUser.id;
     const bubble = document.createElement("div");
     bubble.className = `tma-msg ${isMine ? "mine" : ""}`;
+
+    const theme = getUserTheme(senderId);
+    bubble.style.setProperty("--msg-bg", theme.bg);
+    bubble.style.setProperty("--msg-border", theme.border);
+    bubble.style.setProperty("--msg-accent", theme.accent);
 
     const timeStr = data.clientTime
       ? new Date(Number(data.clientTime)).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
@@ -4121,7 +4176,6 @@ setInterval(updateMatchClocks, 1000);
       const isNew = !seenIds.has(d.id);
       seenIds.add(d.id);
 
-      // Reply notification for new incoming replies to you
       if (hasLoadedInitial && isNew) {
         const senderId = String(data.userId || "");
         const repliedToUserId = String(data.replyTo?.userId || "");
@@ -4130,7 +4184,6 @@ setInterval(updateMatchClocks, 1000);
         }
       }
 
-      // Mark other users' messages as Read when chat is open
       markMessageAsRead(d.id, data);
     });
     hasLoadedInitial = true;
