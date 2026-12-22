@@ -1664,9 +1664,9 @@ body.home-locked {
   white-space: nowrap;
 }
 
-/* ROTATING AD BOARD */
+/* ROTATING AD BOARD (COMPACT + PRO TRANSITION) */
 .prediction-cta-wrap{
-  margin-top:14px;
+  margin-top:10px;
   display:flex;
   justify-content:center;
 }
@@ -1677,29 +1677,49 @@ body.home-locked {
   align-items:center;
   justify-content:center;
   width:100%;
-  aspect-ratio:4.8 / 1;
-  min-height:68px;
-  max-height:130px;
-  border-radius:14px;
+  height:58px;
+  border-radius:12px;
   overflow:hidden;
-  border:1px solid rgba(239,68,68,0.55);
-  background:linear-gradient(180deg,#7f1d1d 0%,#5c1414 100%);
-  box-shadow:0 0 14px rgba(220,38,38,0.35);
+  border:1px solid rgba(255,255,255,0.12);
+  background:linear-gradient(120deg,#1a1014 0%,#2a1118 55%,#121822 100%);
+  box-shadow:0 6px 18px rgba(0,0,0,0.38);
+}
+
+/* Subtle glass sheen on transition */
+.ad-board::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,0.16) 50%,transparent 70%);
+  transform:translateX(-140%);
+  pointer-events:none;
+  z-index:2;
+}
+
+.ad-board.is-transitioning::after{
+  animation:adSheen 0.55s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+
+@keyframes adSheen{
+  0%{transform:translateX(-140%);}
+  100%{transform:translateX(140%);}
 }
 
 .ad-badge{
   position:absolute;
-  top:6px;
-  left:8px;
-  z-index:3;
-  padding:2px 6px;
-  border-radius:6px;
-  background:rgba(0,0,0,0.65);
-  color:#fecaca;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:0.06em;
+  top:5px;
+  left:7px;
+  z-index:4;
+  padding:1.5px 5px;
+  border-radius:5px;
+  background:rgba(9,11,15,0.72);
+  border:1px solid rgba(255,255,255,0.14);
+  color:#f8fafc;
+  font-size:8.5px;
+  font-weight:800;
+  letter-spacing:0.08em;
   pointer-events:none;
+  backdrop-filter:blur(4px);
 }
 
 .ad-board-link{
@@ -1708,11 +1728,18 @@ body.home-locked {
   justify-content:center;
   width:100%;
   height:100%;
-  padding:10px 14px;
+  padding:0 12px 0 64px;
   color:#ffffff;
   text-decoration:none;
-  text-align:center;
-  transition:opacity 0.3s ease;
+  text-align:left;
+  opacity:1;
+  transform:translateY(0) scale(1);
+  transition:opacity 0.28s ease, transform 0.34s cubic-bezier(0.22,1,0.36,1);
+}
+
+.ad-board-link.is-leaving{
+  opacity:0;
+  transform:translateY(-7px) scale(0.985);
 }
 
 .ad-board-img{
@@ -1724,16 +1751,27 @@ body.home-locked {
 }
 
 .ad-board-text{
-  font-size:16px;
-  font-weight:800;
-  line-height:1.2;
-  letter-spacing:0.01em;
+  width:100%;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.25;
+  color:#f8fafc;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 
-.ad-board.is-image .ad-board-link{padding:0;}
-.ad-board.is-image .ad-board-img{display:block;}
-.ad-board.is-image .ad-board-text{display:none;}
-.ad-board-link.fade-out{opacity:0;}
+.ad-board.is-image .ad-board-link{
+  padding:0;
+}
+
+.ad-board.is-image .ad-board-img{
+  display:block;
+}
+
+.ad-board.is-image .ad-board-text{
+  display:none;
+}
 
 </style>
 <meta name="viewport"
@@ -5139,32 +5177,29 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
 (() => {
   const WHATSAPP_AD_LINK = 'https://wa.me/2349156505821?s=p';
   const MONETAG_FALLBACK_LINK = 'https://uplcm.com/4/7461956';
-  const ROTATE_MS = 5000;
+  const IMAGE_DURATION_MS = 6000;
+  const TEXT_DURATION_MS = 3500;
 
-  const AD_ITEMS = [
-    {
-      type: 'image',
-      src: 'https://i.imgur.com/J1RXehW.jpeg',
-      alt: 'Iconiq Fest Live Banner',
-      href: 'https://www.iconiqfest.com/',
-      label: 'SPONSOR'
-    },
-    { type: 'text', text: 'For sponsored ads message +234 915 650 5821', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Promote your brand to daily football fans — DM now', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Place your banner or link right here • Limited slots', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Daily AI match tips & live hubs — Advertise with us', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Want more reach on matchdays? Book this ad spot', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Sponsored slot open — Reach active football fans today', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Grow your Telegram channel here • Message to book', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Matchday traffic is LIVE — Put your business in front of fans', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Advertise your app, channel, or store right on this board', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'High-visibility banner space available — DM for rates', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Be seen every time fans check today’s live matches', href: WHATSAPP_AD_LINK },
-    { type: 'text', text: 'Tap into peak Premier League & UCL traffic — Book now', href: WHATSAPP_AD_LINK }
+  const SPONSOR_IMAGE_AD = {
+    type: 'image',
+    src: 'https://i.imgur.com/J1RXehW.jpeg',
+    alt: 'Iconiq Fest Live Banner',
+    href: 'https://www.iconiqfest.com/',
+    label: 'SPONSOR',
+    duration: IMAGE_DURATION_MS
+  };
+
+  const TEXT_ADS = [
+    { type: 'text', text: 'Ads? DM +234 915 650 5821', href: WHATSAPP_AD_LINK, label: 'AD', duration: TEXT_DURATION_MS },
+    { type: 'text', text: 'Book this matchday slot now', href: WHATSAPP_AD_LINK, label: 'AD', duration: TEXT_DURATION_MS },
+    { type: 'text', text: 'Promote your channel to fans', href: WHATSAPP_AD_LINK, label: 'AD', duration: TEXT_DURATION_MS },
+    { type: 'text', text: 'Limited banner spots open', href: WHATSAPP_AD_LINK, label: 'AD', duration: TEXT_DURATION_MS }
   ];
 
-  let lastAdIndex = -1;
-  let timerId = null;
+  let step = 0;          // even = sponsor image, odd = 1 short text ad
+  let textIndex = 0;
+  let timeoutId = null;
+  let transitionTimeoutId = null;
 
   function renderAdItem(item) {
     const board = document.getElementById('adBoard');
@@ -5182,7 +5217,7 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
       img.onerror = () => {
         board.classList.remove('is-image');
         img.removeAttribute('src');
-        textEl.textContent = 'For sponsored ads message +234 915 650 5821';
+        textEl.textContent = 'Ads? DM +234 915 650 5821';
       };
       img.alt = item.alt || 'Sponsored Banner';
       img.src = item.src;
@@ -5195,28 +5230,45 @@ switchStream('yt', document.querySelector('.stream-tab.active'));
     }
   }
 
-  function rotateAdBoard() {
-    const link = document.getElementById('adBoardLink');
-    if (!link || AD_ITEMS.length === 0) return;
-
-    let nextIndex = Math.floor(Math.random() * AD_ITEMS.length);
-    if (AD_ITEMS.length > 1 && nextIndex === lastAdIndex) {
-      nextIndex = (nextIndex + 1) % AD_ITEMS.length;
+  function getNextAd() {
+    step += 1;
+    if (step % 2 === 0) {
+      return SPONSOR_IMAGE_AD;
     }
-    lastAdIndex = nextIndex;
+    const nextText = TEXT_ADS[textIndex % TEXT_ADS.length];
+    textIndex += 1;
+    return nextText;
+  }
 
-    link.classList.add('fade-out');
-    setTimeout(() => {
-      renderAdItem(AD_ITEMS[nextIndex]);
-      link.classList.remove('fade-out');
-    }, 250);
+  function scheduleNextRotation(delayMs) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(rotateAdBoard, delayMs);
+  }
+
+  function rotateAdBoard() {
+    const board = document.getElementById('adBoard');
+    const link = document.getElementById('adBoardLink');
+    if (!board || !link) return;
+
+    const nextItem = getNextAd();
+    link.classList.add('is-leaving');
+    board.classList.remove('is-transitioning');
+    void board.offsetWidth; // restart sheen animation
+    board.classList.add('is-transitioning');
+
+    clearTimeout(transitionTimeoutId);
+    transitionTimeoutId = setTimeout(() => {
+      renderAdItem(nextItem);
+      link.classList.remove('is-leaving');
+      scheduleNextRotation(nextItem.duration || TEXT_DURATION_MS);
+    }, 240);
   }
 
   function startAdRotator() {
-    if (!document.getElementById('adBoard') || timerId) return;
-    lastAdIndex = 0;
-    renderAdItem(AD_ITEMS[0]);
-    timerId = setInterval(rotateAdBoard, ROTATE_MS);
+    if (!document.getElementById('adBoard') || timeoutId) return;
+    step = 0;
+    renderAdItem(SPONSOR_IMAGE_AD);
+    scheduleNextRotation(SPONSOR_IMAGE_AD.duration || IMAGE_DURATION_MS);
   }
 
   if (document.readyState === 'loading') {
