@@ -2834,7 +2834,7 @@ function updateMatchClocks() {
       badge.classList.remove('upcoming-badge', 'live-badge', 'live-now-badge', 'ended-badge');
       if (state === 'live') {
         badge.classList.add('live-now-badge');
-        badge.textContent = 'Live Now';
+        badge.textContent = 'Live';
       } else if (state === 'ended') {
         badge.classList.add('ended-badge');
         badge.textContent = 'ENDED';
