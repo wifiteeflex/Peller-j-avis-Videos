@@ -165,9 +165,34 @@ font-size:9px;
 font-weight:600;
 }
 
-.live-badge{background:#ff2f3b;}
+.live-badge,
+.live-now-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  background:#451926;
+  color:#86efac;
+  border:1.5px solid #8a5a68;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.02em;
+  padding:4px 10px;
+  border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,0.35), 0 0 10px rgba(134,239,172,0.16);
+}
+
+.live-badge::before,
+.live-now-badge::before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#86efac;
+  box-shadow:0 0 6px #86efac;
+  animation:liveDotBlink 1.1s infinite;
+}
+
 .upcoming-badge{background:#111d25;color:#fff;border:1px solid rgba(255,255,255,.05);}
-.live-now-badge{background:#dc2626;color:#fff;border:1px solid rgba(255,255,255,.15);font-weight:700;}
 .ended-badge{background:#374151;color:#d1d5db;border:1px solid rgba(255,255,255,.12);font-weight:700;}
 .hot{background:#111d25;}
 .vip{background:#7c3aed;}
@@ -323,6 +348,14 @@ transition:all .1s ease;
   min-height: 42px;
 }
 
+.watch.is-unavailable{
+  background:#27272a !important;
+  color:#9ca3af !important;
+  border:1px solid rgba(255,255,255,0.12) !important;
+  cursor:not-allowed !important;
+  animation:none !important;
+}
+
 /* BUTTONS */
 .buttons{
 display:flex;
@@ -470,17 +503,11 @@ box-shadow:0 0 25px rgba(34,226,122,.35), inset 0 0 20px rgba(34,226,122,.15);
 .grok-button .nav-icon{font-size:34px;}
 .grok-button span{font-weight:700;color:white;}
 
-/* HOME PAGE (STATIC / NO VERTICAL SCROLL) */
+/* HOME PAGE (ORIGINAL SCROLLABLE) */
 #homePage{
 background:#050505;
 color:white;
-padding:12px 15px 96px;
-height:100dvh;
-overflow:hidden;
-display:flex;
-flex-direction:column;
-justify-content:space-between;
-gap:10px;
+padding:15px;
 }
 
 .simple-profile{
@@ -488,41 +515,41 @@ display:flex;
 align-items:center;
 gap:12px;
 background:#111;
-padding:12px 14px;
+padding:15px;
 border-radius:18px;
 }
 
 .simple-profile img{
-width:50px;
-height:50px;
+width:55px;
+height:55px;
 border-radius:50%;
 object-fit:cover;
 }
 
-.simple-profile h3{margin:0;font-size:15px;}
-.simple-profile p{color:#aaa;font-size:12px;}
+.simple-profile h3{margin:0;}
+.simple-profile p{color:#aaa;font-size:13px;}
 
 .coins{
 margin-left:auto;
 background:#1b1b1b;
-padding:8px 13px;
+padding:10px 15px;
 border-radius:15px;
 color:#ffd700;
-font-size:13px;
 }
 
 .simple-banner{
+margin-top:20px;
 background:linear-gradient(135deg,#0b7d2b,#002b10);
-padding:18px 20px;
+padding:25px;
 border-radius:20px;
 }
 
-.simple-banner h1{font-size:24px;}
-.simple-banner p{margin:6px 0 12px;font-size:13px;}
+.simple-banner h1{font-size:28px;}
+.simple-banner p{margin:8px 0 15px;}
 .simple-banner button{
 background:#00e64d;
 border:none;
-padding:10px 18px;
+padding:12px 20px;
 border-radius:12px;
 color:#000;
 font-weight:bold;
@@ -530,39 +557,38 @@ cursor:pointer;
 }
 
 .simple-card{
+margin-top:20px;
 background:#111;
-padding:16px 18px;
+padding:20px;
 border-radius:20px;
 }
 
-.simple-card h2{color:#ffd700;font-size:18px;}
-.simple-card p{font-size:13px;color:#cbd5e1;margin-top:4px;}
+.simple-card h2{color:#ffd700;}
 
 .reward{
 background:#222;
-padding:12px;
+padding:15px;
 border-radius:12px;
 color:#00ff55;
 font-weight:bold;
-margin-top:8px;
+margin-top:10px;
 text-align:center;
-font-size:14px;
 }
 
-.title{margin-top:4px;font-size:16px;}
+.title{margin-top:25px;}
 
 .countries{
 display:flex;
-gap:10px;
+gap:12px;
 }
 
 .countries div{
 background:#111;
-padding:14px 10px;
+padding:20px;
 border-radius:15px;
 text-align:center;
 flex:1;
-font-size:14px;
+font-size:16px;
 }
 
 /* VOTE / EARN PAGE */
@@ -601,111 +627,6 @@ background:rgba(255,255,255,0.08);
 padding:12px;
 border-radius:50%;
 }
-
-.vote-widget{
-width:100%;
-max-width:420px;
-margin:5px auto;
-padding:16px;
-border-radius:18px;
-background:rgba(0,0,0,0.65);
-backdrop-filter:blur(10px);
-color:#fff;
-box-sizing:border-box;
-}
-
-.vote-header{
-display:flex;
-justify-content:space-between;
-align-items:flex-start;
-}
-
-.vote-header h3{margin:0;font-size:16px;font-weight:700;}
-.vote-header p{margin:3px 0 0;font-size:12px;color:#aaa;}
-
-.vote-badge{
-background:linear-gradient(45deg,#ff4b2b,#ff8c00);
-padding:6px 12px;
-border-radius:20px;
-font-size:12px;
-font-weight:700;
-}
-
-.vote-info{
-width:100%;
-display:flex;
-justify-content:center;
-align-items:center;
-margin:10px 0;
-}
-
-.vote-date{
-font-size:14px;
-font-weight:600;
-color:#ffffff;
-background:rgba(0,0,0,0.45);
-padding:6px 14px;
-border-radius:20px;
-backdrop-filter:blur(8px);
-border:1px solid rgba(255,255,255,0.08);
-}
-
-.vote-match{
-display:flex;
-justify-content:space-around;
-align-items:center;
-text-align:center;
-margin:20px 0;
-}
-
-.vote-team img{
-width:60px;
-height:60px;
-object-fit:contain;
-margin-bottom:8px;
-}
-
-.vote-team p{margin-top:6px;font-size:14px;}
-
-.vote-odds{
-text-align:center;
-margin:10px 0;
-font-size:13px;
-color:#aaa;
-}
-
-.vote-odds b{color:#00ff7f;font-size:18px;}
-
-.vote-question{
-text-align:center;
-margin:15px 0;
-font-size:18px;
-font-weight:800;
-color:#fff;
-}
-
-.vote-options{
-display:flex;
-gap:10px;
-justify-content:space-between;
-margin-top:10px;
-}
-
-.vote-options button{
-flex:1;
-padding:12px 8px;
-border:none;
-border-radius:10px;
-font-size:12px;
-font-weight:600;
-color:#fff;
-cursor:pointer;
-}
-
-.vote-options button:nth-child(1){background:linear-gradient(45deg,#ff2d2d,#b30000);}
-.vote-options button:nth-child(2){background:#2c2c2c;}
-.vote-options button:nth-child(3){background:linear-gradient(45deg,#0066ff,#0033aa);}
-.vote-options button:disabled{opacity:.5;cursor:not-allowed;}
 
 /* CHAT ROOM */
 #tma-chat-sticky-wrap{
@@ -1111,7 +1032,6 @@ animation:liveButtonBlink 1s infinite;
 
 .page{display:none;}
 .page.active{display:block;}
-#homePage.active{display:flex;}
 
 @keyframes blinkRed {
   0%, 100% { background-color: #b91c1c; }
@@ -1366,14 +1286,6 @@ animation:liveButtonBlink 1s infinite;
   to { opacity: 1; transform: translateY(0); }
 }
 
-body.home-locked {
-  overflow: hidden !important;
-  height: 100vh;
-  height: 100dvh;
-  padding-bottom: 0 !important;
-  overscroll-behavior: none;
-}
-
 .watch.bet-btn{
   transform:none !important;
   white-space:nowrap !important;
@@ -1566,12 +1478,16 @@ body.home-locked {
 }
 
 .live-pill {
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: rgba(239, 68, 68, 0.18);
-  color: #f87171;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #451926;
+  border: 1.5px solid #8a5a68;
+  color: #86efac;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .stream-tabs {
@@ -1593,9 +1509,9 @@ body.home-locked {
 }
 
 .stream-tab.active {
-  background: #7f1d1d;
-  border-color: #ef4444;
-  color: #ffffff;
+  background: #451926;
+  border-color: #8a5a68;
+  color: #86efac;
 }
 
 .embed-frame-wrap {
@@ -1731,7 +1647,7 @@ body.home-locked {
 </style>
 </head>
 
-<body class="home-locked">
+<body>
 
 <div id="tma-splash" role="dialog" aria-label="App Loading">
   <div class="splash-top-pill">
@@ -1876,7 +1792,7 @@ body.home-locked {
           <div class="team-name">Inter</div>
         </div>
         <div class="center">
-          <div class="minute" data-kickoff="2026-12-23T10:07:00+01:00">Today 10:07</div>
+          <div class="minute" data-kickoff="2026-12-23T10:32:00+01:00">Today 10:32</div>
           <div class="vs">VS</div>
           <div class="odds-box"><span>Odds</span><strong>1.54</strong></div>
         </div>
@@ -2021,7 +1937,7 @@ body.home-locked {
         <h3>📺 LIVE MATCH HUB</h3>
         <p id="liveMatchTitle">Live Football — Feed 1</p>
       </div>
-      <span class="live-pill">● LIVE</span>
+      <span class="live-pill">Live</span>
     </div>
 
     <div class="stream-tabs">
@@ -2059,7 +1975,7 @@ body.home-locked {
   </div>
 </div>
 
-<!-- HOME PAGE (STATIC) -->
+<!-- HOME PAGE (ORIGINAL) -->
 <div id="homePage" class="page active">
   <div class="simple-profile">
     <img id="userPhoto" src="" alt="Profile Photo" onclick="triggerAvatarUpload()" style="cursor:pointer;">
@@ -2067,9 +1983,9 @@ body.home-locked {
     <div>
       <h3>Welcome <span id="userName">User</span></h3>
       <p>AI Football Predictions</p>
-      <div style="margin-top:5px;display:flex;gap:6px;">
-        <button type="button" onclick="triggerAvatarUpload()" style="padding:3px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);background:#1f2937;color:#fff;font-size:11px;cursor:pointer;">Upload Photo</button>
-        <button type="button" onclick="resetAvatarPhoto()" style="padding:3px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);background:#1f2937;color:#fff;font-size:11px;cursor:pointer;">Reset</button>
+      <div style="margin-top:6px;display:flex;gap:6px;">
+        <button type="button" onclick="triggerAvatarUpload()" style="padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);background:#1f2937;color:#fff;font-size:11px;cursor:pointer;">Upload Photo</button>
+        <button type="button" onclick="resetAvatarPhoto()" style="padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);background:#1f2937;color:#fff;font-size:11px;cursor:pointer;">Reset</button>
       </div>
     </div>
     <div class="coins">🪙 <span id="coinBalance"></span></div>
@@ -2089,13 +2005,11 @@ body.home-locked {
     </div>
   </div>
 
-  <div>
-    <h2 class="title">Popular Countries🌍</h2>
-    <div class="countries">
-      <div>🇬🇧<br>England</div>
-      <div>🇺🇸<br>USA</div>
-      <div>🇪🇸<br>Spain</div>
-    </div>
+  <h2 class="title">Popular Countries🌍</h2>
+  <div class="countries">
+    <div>🇬🇧<br>England</div>
+    <div>🇺🇸<br>USA</div>
+    <div>🇪🇸<br>Spain</div>
   </div>
 </div>
 
@@ -2435,7 +2349,7 @@ body.home-locked {
 
 <!-- SCRIPTS -->
 <script>
-/* PAGE SWITCHING + STATIC HOME LOCK */
+/* PAGE SWITCHING (ORIGINAL) */
 function showPage(pageId, btnEl) {
   document.querySelectorAll('.page').forEach(function(p) {
     p.classList.remove('active');
@@ -2445,15 +2359,8 @@ function showPage(pageId, btnEl) {
   var target = document.getElementById(pageId);
   if (target) {
     target.classList.add('active');
-    target.style.display = (pageId === 'homePage') ? 'flex' : 'block';
+    target.style.display = 'block';
   }
-
-  var header = document.getElementById('mainHeader');
-  if (header) {
-    header.style.display = (pageId === 'homePage') ? 'none' : 'block';
-  }
-
-  document.body.classList.toggle('home-locked', pageId === 'homePage');
 
   document.querySelectorAll('.bottom-nav button').forEach(function(b) {
     b.classList.remove('active');
@@ -2528,9 +2435,7 @@ document.addEventListener('DOMContentLoaded', function() {
   function setUnlockExpiry(card) {
     const key = getCardKey(card);
     const expiresAt = Date.now() + UNLOCK_WINDOW_MS;
-    try {
-      localStorage.setItem(key, String(expiresAt));
-    } catch (_) {}
+    try { localStorage.setItem(key, String(expiresAt)); } catch (_) {}
     return expiresAt;
   }
 
@@ -2542,7 +2447,7 @@ document.addEventListener('DOMContentLoaded', function() {
     return (
       card.querySelector(".buttons .unlock-btn") ||
       Array.from(card.querySelectorAll(".buttons button")).find((btn) =>
-        /SEE PREDICTION|Securing AI|Syncing Match|Checking Team|Getting Match|Running Grok|Analyzing Injuries|Preparing Final/i.test(
+        /SEE PREDICTION|NOT AVAILABLE|Securing AI|Syncing Match|Checking Team|Getting Match|Running Grok|Analyzing Injuries|Preparing Final/i.test(
           btn.textContent
         )
       )
@@ -2566,11 +2471,8 @@ document.addEventListener('DOMContentLoaded', function() {
     betBtn.style.background = betBtn.dataset.origBg;
     betBtn.style.color = betBtn.dataset.origColor;
     betBtn.style.border = betBtn.dataset.origBorder;
-    if (betBtn.dataset.origOnclick) {
-      betBtn.setAttribute("onclick", betBtn.dataset.origOnclick);
-    } else {
-      betBtn.removeAttribute("onclick");
-    }
+    if (betBtn.dataset.origOnclick) betBtn.setAttribute("onclick", betBtn.dataset.origOnclick);
+    else betBtn.removeAttribute("onclick");
   }
 
   function saveOriginalSeeButton(seeBtn) {
@@ -2607,6 +2509,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function openPredictionView(card, startFiveMinTimer) {
+    if (card.dataset.matchEnded === "1") return;
     const pred = card.querySelector(".prediction");
     const seeBtn = getSeePredictionButton(card);
     if (!pred) return;
@@ -2650,6 +2553,7 @@ document.addEventListener('DOMContentLoaded', function() {
     restoreBetButton(betBtn);
     if (seeBtn) {
       saveOriginalSeeButton(seeBtn);
+      seeBtn.classList.remove("is-unavailable");
       seeBtn.style.display = "";
       seeBtn.disabled = false;
       seeBtn.innerHTML = seeBtn.dataset.seeOrigHtml || "🔒 SEE PREDICTION";
@@ -2660,9 +2564,41 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
+  window.setCardPredictionUnavailable = function (card) {
+    if (!card) return;
+    clearCardTimers(card);
+    try { localStorage.removeItem(getCardKey(card)); } catch (_) {}
+
+    const pred = card.querySelector(".prediction");
+    if (pred) {
+      pred.style.display = "none";
+      pred.style.opacity = "0";
+    }
+
+    const betBtn = getBetButton(card);
+    if (betBtn && betBtn.dataset.mode) {
+      restoreBetButton(betBtn);
+    }
+
+    const seeBtn = getSeePredictionButton(card);
+    if (seeBtn) {
+      saveOriginalSeeButton(seeBtn);
+      seeBtn.style.display = "";
+      seeBtn.disabled = true;
+      seeBtn.removeAttribute("onclick");
+      seeBtn.classList.remove("blink-red", "live-blink");
+      seeBtn.classList.add("is-unavailable");
+      seeBtn.innerHTML = "NOT AVAILABLE";
+      seeBtn.style.background = "#27272a";
+      seeBtn.style.color = "#9ca3af";
+      seeBtn.style.border = "1px solid rgba(255,255,255,0.12)";
+      seeBtn.style.cursor = "not-allowed";
+    }
+  };
+
   window.unlockPrediction = function (btn) {
     const card = btn ? btn.closest(".card") : null;
-    if (!card) return;
+    if (!card || card.dataset.matchEnded === "1") return;
     const pred = card.querySelector(".prediction");
     if (!pred) return;
     saveOriginalSeeButton(btn);
@@ -2726,13 +2662,19 @@ document.addEventListener('DOMContentLoaded', function() {
     } else if (btn.dataset.mode === "open") {
       e.preventDefault();
       e.stopImmediatePropagation();
-      if (getUnlockExpiry(card) > 0) openPredictionView(card, false);
-      else resetCardToNormalSeePrediction(card);
+      if (card.dataset.matchEnded === "1") {
+        window.setCardPredictionUnavailable(card);
+      } else if (getUnlockExpiry(card) > 0) {
+        openPredictionView(card, false);
+      } else {
+        resetCardToNormalSeePrediction(card);
+      }
     }
   }, true);
 
   setInterval(function () {
     document.querySelectorAll(".card").forEach(function (card) {
+      if (card.dataset.matchEnded === "1") return;
       const key = getCardKey(card);
       let raw = null;
       try { raw = localStorage.getItem(key); } catch (_) {}
@@ -2860,7 +2802,7 @@ setInterval(updateDailyReward, 1000);
 </script>
 
 <script>
-/* MATCH CLOCKS + AUTO STATUS (UPCOMING -> LIVE NOW -> ENDED) */
+/* MATCH CLOCKS + AUTO STATUS (UPCOMING -> Live -> ENDED) + NOT AVAILABLE */
 function updateMatchClocks() {
   const matches = document.querySelectorAll('.minute[data-kickoff]');
 
@@ -2868,7 +2810,7 @@ function updateMatchClocks() {
     const kickoff = new Date(match.dataset.kickoff).getTime();
     const now = Date.now();
     const card = match.closest('.card');
-    const badge = card ? card.querySelector('.upcoming-badge, .live-now-badge, .ended-badge') : null;
+    const badge = card ? card.querySelector('.upcoming-badge, .live-badge, .live-now-badge, .ended-badge') : null;
     const liveButton = card ? card.querySelector('.watch') : null;
 
     if (isNaN(kickoff)) {
@@ -2880,10 +2822,10 @@ function updateMatchClocks() {
 
     function setCardStatus(state) {
       if (!badge) return;
-      badge.classList.remove('upcoming-badge', 'live-now-badge', 'ended-badge');
+      badge.classList.remove('upcoming-badge', 'live-badge', 'live-now-badge', 'ended-badge');
       if (state === 'live') {
         badge.classList.add('live-now-badge');
-        badge.textContent = 'LIVE NOW';
+        badge.textContent = 'Live';
       } else if (state === 'ended') {
         badge.classList.add('ended-badge');
         badge.textContent = 'ENDED';
@@ -2907,6 +2849,7 @@ function updateMatchClocks() {
         String(seconds).padStart(2, '0') +
         '</span>';
 
+      if (card) card.dataset.matchEnded = '0';
       setCardStatus('upcoming');
       if (liveButton) liveButton.classList.remove('live-blink');
       return;
@@ -2918,20 +2861,29 @@ function updateMatchClocks() {
 
     if (matchMinutes < 45) {
       match.innerHTML = '<span class="live-indicator">●</span> ' + clock + ' H1';
+      if (card) card.dataset.matchEnded = '0';
       setCardStatus('live');
       if (liveButton) liveButton.classList.add('live-blink');
     } else if (matchMinutes < 60) {
       match.textContent = '45:00 HT';
+      if (card) card.dataset.matchEnded = '0';
       setCardStatus('live');
       if (liveButton) liveButton.classList.remove('live-blink');
     } else if (matchMinutes < 105) {
       match.innerHTML = '<span class="live-indicator">●</span> ' + clock + ' H2';
+      if (card) card.dataset.matchEnded = '0';
       setCardStatus('live');
       if (liveButton) liveButton.classList.add('live-blink');
     } else {
       match.textContent = 'FT';
       setCardStatus('ended');
       if (liveButton) liveButton.classList.remove('live-blink');
+      if (card && card.dataset.matchEnded !== '1') {
+        card.dataset.matchEnded = '1';
+        if (typeof window.setCardPredictionUnavailable === 'function') {
+          window.setCardPredictionUnavailable(card);
+        }
+      }
     }
   });
 }
