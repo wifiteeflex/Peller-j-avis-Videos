@@ -689,9 +689,9 @@ border-radius:50%;
 }
 
 .tma-msg{
-  max-width:85%;
-  padding:9px 12px;
-  border-radius:14px;
+  max-width:90%;
+  padding:11px 14px;
+  border-radius:16px;
   background:#1f242d;
   border:none;
   align-self:flex-start;
@@ -776,10 +776,11 @@ border-radius:50%;
   color:#e2e8f0;
 }
 
-.tma-msg-text{
-  font-size:14px;
-  line-height:1.38;
-  color:var(--msg-text, #f8fafc);
+.tma-msg-time{
+  font-size:11px;
+  color:#cbd5e1;
+  opacity:0.85;
+  font-variant-numeric:tabular-nums;
 }
 
 .tma-msg-footer{
@@ -1830,24 +1831,24 @@ animation:liveButtonBlink 1s infinite;
     </div>
 
     <!-- TODAY 2 -->
-    <div class="card ai-tip-card" data-correct-score="3 - 1">
+    <div class="card ai-tip-card" data-correct-score="2 - 1">
       <div class="card-top">
         <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Liga Portugal</div>
+        <div class="hot">Greece Cup</div>
       </div>
       <div class="match-area">
         <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/77d7590c59f1da5b4e9a9842b2b5818c.png"></div>
-          <div class="team-name">Braga</div>
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/9a2d93f68f6cf000d50421ec381da41.png"></div>
+          <div class="team-name">Thessaloniki</div>
         </div>
         <div class="center">
-          <div class="minute" data-kickoff="2026-12-22T19:50:00+01:00">Today 19:50</div>
+          <div class="minute" data-kickoff="2026-12-23T14:00:00+01:00">Today 14:00</div>
           <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>1.45</strong></div>
+          <div class="odds-box"><span>Odds</span><strong>1.15</strong></div>
         </div>
         <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/ae1bce0e99f49f07283f9cb30c0e2a9d.png"></div>
-          <div class="team-name">Academico FC</div>
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/gh/main/res/ee622cd34c36fd9bee8c00b97187cdf8.png"></div>
+          <div class="team-name">Niki Volou</div>
         </div>
       </div>
       <div class="confidence-wrap">
@@ -2655,14 +2656,14 @@ document.addEventListener('DOMContentLoaded', function() {
     btn.disabled = true;
 
     const steps = [
-      "🔐 Securing AI Connection.",
-      "📡 Syncing Match Data...",
-      "📊 Checking Team H2H.",
-      "⚽ Getting Match Factors.",
-      "🧠 Running Grok AI Analysis.",
-      "⚽ Analyzing Injuries & Odds.",
-      "🏆 Preparing Final Prediction."
-    ];
+  "🔐 Securing AI",
+  "📡 Syncing Match",
+  "📊 Checking H2H",
+  "⚽ Match Factors",
+  "🧠 Grok AI",
+  "⚽ Injuries & Odds",
+  "🏆 Final Pick"
+];
 
     let i = 0;
     renderLoaderStep(btn, steps[0]);
