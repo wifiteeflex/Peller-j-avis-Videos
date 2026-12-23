@@ -2031,7 +2031,7 @@ animation:liveButtonBlink 1s infinite;
     <!-- CARD 1 -->
     <div class="card special-card">
       <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
+        <div class="left-info"><div class="upcoming-badge rotating-upcoming">UPCOMING</div></div>
         <div class="hot rotating-epl">Premier League</div>
       </div>
       <div class="match-area">
@@ -3360,6 +3360,18 @@ let hotIndex = 0;
 setInterval(() => {
   hotIndex = (hotIndex + 1) % hotTexts.length;
   document.querySelectorAll(".rotating-epl").forEach(item => { item.textContent = hotTexts[hotIndex]; });
+}, 2500);
+</script>
+
+<script>
+/* ROTATING UPCOMING LABELS */
+const upcomingTexts = ["UPCOMING", "SATURDAY"];
+let upcomingIndex = 0;
+setInterval(() => {
+  upcomingIndex = (upcomingIndex + 1) % upcomingTexts.length;
+  document.querySelectorAll(".rotating-upcoming").forEach(item => {
+    item.textContent = upcomingTexts[upcomingIndex];
+  });
 }, 2500);
 </script>
 
