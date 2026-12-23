@@ -1874,21 +1874,21 @@ animation:liveButtonBlink 1s infinite;
     <div class="card ai-tip-card" data-correct-score="3 - 1">
       <div class="card-top">
         <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Liga Portugal</div>
+        <div class="hot">Greece Cup</div>
       </div>
       <div class="match-area">
         <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/2935046f3ce25907775c3adf702ab435.png"></div>
-          <div class="team-name">Sporting</div>
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/c2e7b43c331bcf9a42a0642dc3b3bfde.png"></div>
+          <div class="team-name">PAOK</div>
         </div>
         <div class="center">
-          <div class="minute" data-kickoff="2026-12-22T21:50:00+01:00">Today 21:50</div>
+          <div class="minute" data-kickoff="2026-12-23T18:00:00+01:00">Today 18:00</div>
           <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>1.21</strong></div>
+          <div class="odds-box"><span>Odds</span><strong>1.14</strong></div>
         </div>
         <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/b34b942c98d5fa0bba46fbbe24cc1e87.png"></div>
-          <div class="team-name">Estoril Praia</div>
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/gh/main/res/e29fe1bddfdf975c8c7366b7f1298fee.png"></div>
+          <div class="team-name">AE Larissa FC</div>
         </div>
       </div>
       <div class="confidence-wrap">
@@ -1902,7 +1902,7 @@ animation:liveButtonBlink 1s infinite;
           <a href="https://omg10.com/4/7461956">Odds</a>
         </div>
       </div>
-      <div class="prediction">Home (2up)</div>
+      <div class="prediction">Home Win</div>
       <div class="buttons">
         <button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
         <button class="watch blink-red" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
@@ -2071,7 +2071,7 @@ animation:liveButtonBlink 1s infinite;
     <!-- CARD 2 -->
     <div class="card special-card">
       <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
+        <div class="left-info"><div class="upcoming-badge rotating-upcoming">UPCOMING</div></div>
         <div class="hot rotating-epl">Premier League</div>
       </div>
       <div class="match-area">
@@ -2111,7 +2111,7 @@ animation:liveButtonBlink 1s infinite;
     <!-- CARD 3 -->
     <div class="card special-card">
       <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
+        <div class="left-info"><div class="upcoming-badge rotating-upcoming">UPCOMING</div></div>
         <div class="hot rotating-epl">Premier League</div>
       </div>
       <div class="match-area">
@@ -2151,7 +2151,7 @@ animation:liveButtonBlink 1s infinite;
     <!-- CARD 4 -->
     <div class="card special-card">
       <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
+        <div class="left-info"><div class="upcoming-badge rotating-upcoming">UPCOMING</div></div>
         <div class="hot rotating-epl">Premier League</div>
       </div>
       <div class="match-area">
@@ -2191,7 +2191,7 @@ animation:liveButtonBlink 1s infinite;
     <!-- CARD 5 -->
     <div class="card special-card">
       <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
+        <div class="left-info"><div class="upcoming-badge rotating-upcoming">UPCOMING</div></div>
         <div class="hot rotating-epl">Premier League</div>
       </div>
       <div class="match-area">
@@ -2231,7 +2231,7 @@ animation:liveButtonBlink 1s infinite;
     <!-- CARD 6 -->
     <div class="card special-card">
       <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
+        <div class="left-info"><div class="upcoming-badge rotating-upcoming">UPCOMING</div></div>
         <div class="hot rotating-epl">Premier League</div>
       </div>
       <div class="match-area">
@@ -2271,7 +2271,7 @@ animation:liveButtonBlink 1s infinite;
     <!-- CARD 7 -->
     <div class="card special-card">
       <div class="card-top">
-        <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
+        <div class="left-info"><div class="upcoming-badge rotating-upcoming">UPCOMING</div></div>
         <div class="hot rotating-epl">Premier League</div>
       </div>
       <div class="match-area">
@@ -2503,22 +2503,24 @@ document.addEventListener('DOMContentLoaded', function() {
     btn.style.alignItems = "center";
     btn.style.justifyContent = "center";
     btn.style.flexWrap = "nowrap";
-    btn.style.whiteSpace = "nowrap";
+    btn.style.whiteSpace = "normal";
     btn.style.overflow = "hidden";
-    btn.style.textOverflow = "ellipsis";
-    btn.style.padding = "0 8px";
-    btn.style.fontSize = "11px";
-    btn.style.lineHeight = "1.1";
+    btn.style.textOverflow = "clip";
+    btn.style.padding = "5px 6px";
+    btn.style.minHeight = "44px";
+    btn.style.height = "auto";
+    btn.style.fontSize = "10px";
+    btn.style.lineHeight = "1.2";
     btn.style.background = "#111827";
     btn.style.color = "#ffffff";
     btn.style.border = "1px solid rgba(34, 226, 122, 0.45)";
     btn.innerHTML =
-      '<span class="ai-loader" style="flex-shrink:0;margin-right:6px;border-color:' +
+      '<span class="ai-loader" style="flex-shrink:0;margin-right:5px;border-color:' +
       GREEN_SPINNER_TRACK +
       ";border-top-color:" +
       GREEN_SPINNER_COLOR +
       ';"></span>' +
-      '<span class="ai-step-text" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;">' +
+      '<span class="ai-step-text" style="white-space:normal;word-break:break-word;overflow-wrap:anywhere;text-align:left;min-width:0;">' +
       stepText +
       "</span>";
   }
@@ -2557,6 +2559,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (seeBtn) {
       saveOriginalSeeButton(seeBtn);
       seeBtn.classList.remove("is-loading");
+      seeBtn.innerHTML = seeBtn.dataset.seeOrigHtml || "🔒 SEE PREDICTION";
       seeBtn.style.display = "none";
       seeBtn.disabled = false;
     }
@@ -2599,6 +2602,8 @@ document.addEventListener('DOMContentLoaded', function() {
       seeBtn.style.overflow = "";
       seeBtn.style.textOverflow = "";
       seeBtn.style.padding = "";
+      seeBtn.style.minHeight = "";
+      seeBtn.style.height = "";
       seeBtn.style.fontSize = "";
       seeBtn.style.lineHeight = "";
       seeBtn.disabled = false;
@@ -2656,14 +2661,14 @@ document.addEventListener('DOMContentLoaded', function() {
     btn.disabled = true;
 
     const steps = [
-  "🔐 Securing AI",
-  "📡 Syncing Match",
-  "📊 Checking H2H",
-  "⚽ Match Factors",
-  "🧠 Grok AI",
-  "⚽ Injuries & Odds",
-  "🏆 Final Pick"
-];
+      "🔐 Securing AI Connection.",
+      "📡 Syncing Match Data...",
+      "📊 Checking Team H2H.",
+      "⚽ Getting Match Factors.",
+      "🧠 Running Grok AI Analysis.",
+      "⚽ Analyzing Injuries & Odds.",
+      "🏆 Preparing Final Prediction."
+    ];
 
     let i = 0;
     renderLoaderStep(btn, steps[0]);
@@ -2682,10 +2687,10 @@ document.addEventListener('DOMContentLoaded', function() {
             renderLoaderStep(btn, steps[i]);
           } else {
             clearInterval(stepInterval);
-            const revealTimeout = setTimeout(function () {
-              openPredictionView(card, true);
-            }, 800);
-            activeTimers.set(card, { stepInterval: null, revealTimeout: revealTimeout });
+            btn.classList.remove("is-loading");
+            btn.innerHTML = "";
+            btn.style.display = "none";
+            openPredictionView(card, true);
           }
         }, 1800);
         activeTimers.set(card, { stepInterval: stepInterval, revealTimeout: null });
@@ -3365,7 +3370,7 @@ setInterval(() => {
 
 <script>
 /* ROTATING UPCOMING LABELS */
-const upcomingTexts = ["UPCOMING", "SATURDAY"];
+const upcomingTexts = ["UPCOMING","SATURDAY" "HOT🔥"];
 let upcomingIndex = 0;
 setInterval(() => {
   upcomingIndex = (upcomingIndex + 1) % upcomingTexts.length;
