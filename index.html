@@ -3695,8 +3695,9 @@ setInterval(() => {
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-/* STREAK + LIVE STREAMS + REALTIME VIEWER COUNT */
+/* STREAK + LIVE STREAMS + REALTIME VIEWER COUNT (30s LEAVE GRACE) */
 const FIREBASE_DB_URL = "https://pitchpulse-live-default-rtdb.firebaseio.com";
+const LEAVE_GRACE_MS = 30000; // 30 seconds
 
 function updateDailyStreak() {
   const today = new Date().toDateString();
@@ -3724,6 +3725,14 @@ let db = null;
 let myPresenceRef = null;
 let activeCountRef = null;
 let activeCountListener = null;
+let leaveTimer = null;
+
+function clearLeaveTimer() {
+  if (leaveTimer) {
+    clearTimeout(leaveTimer);
+    leaveTimer = null;
+  }
+}
 
 // Unique viewer ID per device session
 const VIEWER_ID = (() => {
@@ -3797,6 +3806,7 @@ function resolveEmbedSrc(source) {
 function switchStream(key, btn) {
   const item = STREAMS[key];
   if (!item) return;
+  clearLeaveTimer();
   currentStreamKey = key;
   document.querySelectorAll('.stream-tab').forEach(el => el.classList.remove('active'));
   if (btn) btn.classList.add('active');
@@ -3811,13 +3821,24 @@ function switchStream(key, btn) {
 
 // Clean up when user leaves or closes the page
 window.addEventListener('beforeunload', () => {
+  clearLeaveTimer();
   if (myPresenceRef) myPresenceRef.remove().catch(() => {});
 });
+
+// 30-second grace delay before removing presence on tab switch / background
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && myPresenceRef) {
-    myPresenceRef.remove().catch(() => {});
-  } else if (!document.hidden && currentStreamKey) {
-    joinStreamPresence(currentStreamKey);
+  if (document.hidden) {
+    clearLeaveTimer();
+    leaveTimer = setTimeout(() => {
+      if (document.hidden && myPresenceRef) {
+        myPresenceRef.remove().catch(() => {});
+      }
+    }, LEAVE_GRACE_MS);
+  } else {
+    clearLeaveTimer();
+    if (currentStreamKey) {
+      joinStreamPresence(currentStreamKey);
+    }
   }
 });
 
