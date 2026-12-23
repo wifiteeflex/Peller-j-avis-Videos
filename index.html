@@ -1654,6 +1654,27 @@ animation:liveButtonBlink 1s infinite;
 .ad-board.is-image .ad-board-img{display:block;}
 .ad-board.is-image .ad-board-text{display:none;}
 
+.live-status-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.live-viewers {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 </style>
 </head>
 
@@ -1943,12 +1964,15 @@ animation:liveButtonBlink 1s infinite;
 
   <div class="live-embed-card">
     <div class="live-embed-header">
-      <div>
-        <h3>📺 LIVE MATCH HUB</h3>
-        <p id="liveMatchTitle">Live Football — Feed 1</p>
-      </div>
-      <span class="live-pill">Live</span>
-    </div>
+  <div>
+    <h3>📺 LIVE MATCH HUB</h3>
+    <p id="liveMatchTitle">Live Football — Feed 1</p>
+  </div>
+  <div class="live-status-group">
+    <span class="live-viewers" id="liveViewersBadge">👀 <span id="liveViewerCount">1</span></span>
+    <span class="live-pill">Live</span>
+  </div>
+</div>
 
     <div class="stream-tabs">
       <button type="button" class="stream-tab active" onclick="switchStream('yt', this)">Feed 1 (YT)</button>
@@ -3666,8 +3690,14 @@ setInterval(() => {
 })();
 </script>
 
+<!-- Firebase Compat SDK (only needed for real multi-user count) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
 <script>
-/* STREAK + LIVE STREAMS */
+/* STREAK + LIVE STREAMS + REALTIME VIEWER COUNT */
+const FIREBASE_DB_URL = "https://pitchpulse-live-default-rtdb.firebaseio.com";
+
 function updateDailyStreak() {
   const today = new Date().toDateString();
   const lastVisit = localStorage.getItem('ai_last_visit');
@@ -3689,6 +3719,75 @@ const STREAMS = {
   tracker: { title: 'Repiertswiller VS RC Lens', source: 'fddoDoujqO4', note: 'Repiertswiller VS RC Lens.' }
 };
 
+let currentStreamKey = 'yt';
+let db = null;
+let myPresenceRef = null;
+let activeCountRef = null;
+let activeCountListener = null;
+
+// Unique viewer ID per device session
+const VIEWER_ID = (() => {
+  try {
+    let id = sessionStorage.getItem('tma_viewer_id');
+    if (!id) {
+      id = 'u_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      sessionStorage.setItem('tma_viewer_id', id);
+    }
+    return id;
+  } catch (_) {
+    return 'u_' + Math.random().toString(36).slice(2, 10);
+  }
+})();
+
+function initLiveCounter() {
+  if (!FIREBASE_DB_URL || typeof firebase === 'undefined') return;
+  try {
+    if (!firebase.apps.length) {
+      firebase.initializeApp({ databaseURL: FIREBASE_DB_URL });
+    }
+    db = firebase.database();
+  } catch (err) {
+    console.warn('Live counter init skipped:', err);
+  }
+}
+
+function setViewerCountUI(num) {
+  const el = document.getElementById('liveViewerCount');
+  if (el) el.textContent = String(Math.max(1, Number(num) || 1));
+}
+
+function joinStreamPresence(streamKey) {
+  if (!db) {
+    setViewerCountUI(1);
+    return;
+  }
+
+  // Remove old stream listener & presence when switching feeds
+  if (myPresenceRef) {
+    myPresenceRef.remove().catch(() => {});
+    myPresenceRef = null;
+  }
+  if (activeCountRef && activeCountListener) {
+    activeCountRef.off('value', activeCountListener);
+    activeCountRef = null;
+    activeCountListener = null;
+  }
+
+  const streamPath = `live_viewers/${streamKey}`;
+  myPresenceRef = db.ref(`${streamPath}/${VIEWER_ID}`);
+
+  // Auto-remove user immediately when they close the app or lose connection
+  myPresenceRef.onDisconnect().remove();
+  myPresenceRef.set({ joinedAt: firebase.database.ServerValue.TIMESTAMP });
+
+  // Listen to live viewer count for this stream
+  activeCountRef = db.ref(streamPath);
+  activeCountListener = activeCountRef.on('value', (snap) => {
+    const count = snap.exists() ? snap.numChildren() : 1;
+    setViewerCountUI(count);
+  });
+}
+
 function resolveEmbedSrc(source) {
   if (!source) return 'about:blank';
   if (/^https?:\/\//i.test(source)) return source;
@@ -3698,14 +3797,31 @@ function resolveEmbedSrc(source) {
 function switchStream(key, btn) {
   const item = STREAMS[key];
   if (!item) return;
+  currentStreamKey = key;
   document.querySelectorAll('.stream-tab').forEach(el => el.classList.remove('active'));
   if (btn) btn.classList.add('active');
   document.getElementById('liveMatchTitle').textContent = item.title;
   document.getElementById('liveEmbedFrame').src = resolveEmbedSrc(item.source);
   document.getElementById('externalStreamLink').href = STREAM_MONETAG_LINK;
   document.getElementById('embedStatusNote').textContent = item.note;
+
+  // Move this user's live viewer count to the selected stream
+  joinStreamPresence(key);
 }
 
+// Clean up when user leaves or closes the page
+window.addEventListener('beforeunload', () => {
+  if (myPresenceRef) myPresenceRef.remove().catch(() => {});
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && myPresenceRef) {
+    myPresenceRef.remove().catch(() => {});
+  } else if (!document.hidden && currentStreamKey) {
+    joinStreamPresence(currentStreamKey);
+  }
+});
+
+initLiveCounter();
 updateDailyStreak();
 switchStream('yt', document.querySelector('.stream-tab.active'));
 </script>
