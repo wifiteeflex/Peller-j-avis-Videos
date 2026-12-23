@@ -1654,15 +1654,10 @@ animation:liveButtonBlink 1s infinite;
 .ad-board.is-image .ad-board-img{display:block;}
 .ad-board.is-image .ad-board-text{display:none;}
 
-.live-status-group {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
 .live-viewers {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
   background: rgba(255, 255, 255, 0.08);
   color: #f8fafc;
@@ -1671,8 +1666,23 @@ animation:liveButtonBlink 1s infinite;
   padding: 4px 9px;
   font-size: 11px;
   font-weight: 700;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  vertical-align: middle;
+}
+
+.live-viewers .eye-icon {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  font-size: 12px;
+  transform: translateY(0.5px);
+}
+
+#liveViewerCount {
+  display: inline-block;
+  line-height: 1;
 }
 
 </style>
@@ -1969,9 +1979,11 @@ animation:liveButtonBlink 1s infinite;
     <p id="liveMatchTitle">Live Football — Feed 1</p>
   </div>
   <div class="live-status-group">
-    <span class="live-viewers" id="liveViewersBadge">👀 <span id="liveViewerCount">1</span></span>
-    <span class="live-pill">Live</span>
-  </div>
+  <span class="live-viewers" id="liveViewersBadge">
+    <span class="eye-icon" aria-hidden="true">👀</span>
+    <span id="liveViewerCount">1</span>
+  </span>
+  <span class="live-pill">Live</span>
 </div>
 
     <div class="stream-tabs">
