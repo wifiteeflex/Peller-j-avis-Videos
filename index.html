@@ -1790,24 +1790,24 @@ animation:liveButtonBlink 1s infinite;
     </div>
 
     <!-- TODAY 1 -->
-    <div class="card ai-tip-card" data-correct-score="2 - 1">
+    <div class="card ai-tip-card" data-correct-score="3 - 1">
       <div class="card-top">
         <div class="left-info"><div class="upcoming-badge">UPCOMING</div></div>
-        <div class="hot">Supercoppa</div>
+        <div class="hot">Super League</div>
       </div>
       <div class="match-area">
         <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/dbbb1df2aba5ef051129c58516ecc332.png"></div>
-          <div class="team-name">Inter</div>
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/1fe41b069e59a07cb0a81319d639cde5.png"></div>
+          <div class="team-name">Johor Daru</div>
         </div>
         <div class="center">
-          <div class="minute" data-kickoff="2026-12-23T11:00:00+01:00">Today 11:00</div>
+          <div class="minute" data-kickoff="2026-12-23T13:15:00+01:00">Today 13:15</div>
           <div class="vs">VS</div>
-          <div class="odds-box"><span>Odds</span><strong>1.54</strong></div>
+          <div class="odds-box"><span>Odds</span><strong>1.50</strong></div>
         </div>
         <div class="team">
-          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/common/main/res/d494406f1da6616a560e42091e2dc896.png"></div>
-          <div class="team-name">Lazio</div>
+          <div class="team-logo"><img loading="lazy" src="https://s.sporty.net/ng/main/res/bd83587722475b71458bff7252a7f765.png"></div>
+          <div class="team-name">Selangor FC</div>
         </div>
       </div>
       <div class="confidence-wrap">
@@ -1821,7 +1821,7 @@ animation:liveButtonBlink 1s infinite;
           <a href="https://omg10.com/4/7461956">Odds</a>
         </div>
       </div>
-      <div class="prediction">BTTS (Yes)</div>
+      <div class="prediction">Home win (HT)</div>
       <div class="buttons">
         <button class="watch no-blink" type="button" onclick="showPage('contestPage', this)" style="background:#3b3b3b;color:#d1d5db;cursor:pointer;animation:none;">💬 LIVE CHAT</button>
         <button class="watch blink-red" onclick="unlockPrediction(this)" style="color:#ffffff;cursor:pointer;">🔒 SEE PREDICTION</button>
@@ -2397,6 +2397,8 @@ document.addEventListener('DOMContentLoaded', function() {
 (function initCardPredictionCycle() {
   const UNLOCK_WINDOW_MS = 5 * 60 * 1000;
   const STORAGE_PREFIX = "pitchpulse_pred_unlock_";
+  const GREEN_SPINNER_COLOR = "#22e27a";
+  const GREEN_SPINNER_TRACK = "rgba(34, 226, 122, 0.25)";
   const activeTimers = new WeakMap();
 
   function clearCardTimers(card) {
@@ -2493,6 +2495,33 @@ document.addEventListener('DOMContentLoaded', function() {
     seeBtn.dataset.seeOrigSaved = "1";
   }
 
+  function renderLoaderStep(btn, stepText) {
+    btn.classList.remove("blink-red", "live-blink");
+    btn.classList.add("is-loading");
+    btn.style.display = "flex";
+    btn.style.alignItems = "center";
+    btn.style.justifyContent = "center";
+    btn.style.flexWrap = "nowrap";
+    btn.style.whiteSpace = "nowrap";
+    btn.style.overflow = "hidden";
+    btn.style.textOverflow = "ellipsis";
+    btn.style.padding = "0 8px";
+    btn.style.fontSize = "11px";
+    btn.style.lineHeight = "1.1";
+    btn.style.background = "#111827";
+    btn.style.color = "#ffffff";
+    btn.style.border = "1px solid rgba(34, 226, 122, 0.45)";
+    btn.innerHTML =
+      '<span class="ai-loader" style="flex-shrink:0;margin-right:6px;border-color:' +
+      GREEN_SPINNER_TRACK +
+      ";border-top-color:" +
+      GREEN_SPINNER_COLOR +
+      ';"></span>' +
+      '<span class="ai-step-text" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;">' +
+      stepText +
+      "</span>";
+  }
+
   function setButtonToCloseMatch(card) {
     const betBtn = getBetButton(card);
     if (!betBtn) return;
@@ -2526,6 +2555,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (startFiveMinTimer) setUnlockExpiry(card);
     if (seeBtn) {
       saveOriginalSeeButton(seeBtn);
+      seeBtn.classList.remove("is-loading");
       seeBtn.style.display = "none";
       seeBtn.disabled = false;
     }
@@ -2562,8 +2592,14 @@ document.addEventListener('DOMContentLoaded', function() {
     restoreBetButton(betBtn);
     if (seeBtn) {
       saveOriginalSeeButton(seeBtn);
-      seeBtn.classList.remove("is-unavailable");
+      seeBtn.classList.remove("is-unavailable", "is-loading");
       seeBtn.style.display = "";
+      seeBtn.style.whiteSpace = "";
+      seeBtn.style.overflow = "";
+      seeBtn.style.textOverflow = "";
+      seeBtn.style.padding = "";
+      seeBtn.style.fontSize = "";
+      seeBtn.style.lineHeight = "";
       seeBtn.disabled = false;
       seeBtn.innerHTML = seeBtn.dataset.seeOrigHtml || "🔒 SEE PREDICTION";
       seeBtn.style.background = seeBtn.dataset.seeOrigBg || "";
@@ -2595,7 +2631,7 @@ document.addEventListener('DOMContentLoaded', function() {
       seeBtn.style.display = "";
       seeBtn.disabled = true;
       seeBtn.removeAttribute("onclick");
-      seeBtn.classList.remove("blink-red", "live-blink");
+      seeBtn.classList.remove("blink-red", "live-blink", "is-loading");
       seeBtn.classList.add("is-unavailable");
       seeBtn.innerHTML = "NOT AVAILABLE";
       seeBtn.style.background = "#27272a";
@@ -2629,7 +2665,7 @@ document.addEventListener('DOMContentLoaded', function() {
     ];
 
     let i = 0;
-    btn.innerHTML = '<span class="ai-loader"></span> ' + steps[0];
+    renderLoaderStep(btn, steps[0]);
 
     if (typeof show_10317085 !== "function") {
       alert("Ad is loading. Please try again in a few seconds.");
@@ -2642,7 +2678,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const stepInterval = setInterval(function () {
           i++;
           if (i < steps.length) {
-            btn.innerHTML = '<span class="ai-loader"></span> ' + steps[i];
+            renderLoaderStep(btn, steps[i]);
           } else {
             clearInterval(stepInterval);
             const revealTimeout = setTimeout(function () {
@@ -2834,7 +2870,7 @@ function updateMatchClocks() {
       badge.classList.remove('upcoming-badge', 'live-badge', 'live-now-badge', 'ended-badge');
       if (state === 'live') {
         badge.classList.add('live-now-badge');
-        badge.textContent = 'Live';
+        badge.textContent = 'Live Now';
       } else if (state === 'ended') {
         badge.classList.add('ended-badge');
         badge.textContent = 'ENDED';
