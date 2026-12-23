@@ -689,13 +689,14 @@ border-radius:50%;
 }
 
 .tma-msg{
-  max-width:90%;
-  padding:11px 14px;
-  border-radius:16px;
+  max-width:95%;
+  padding:13px 16px;
+  border-radius:18px;
   background:#1f242d;
   border:none;
   align-self:flex-start;
   word-wrap:break-word;
+  margin-top:2px;
 }
 
 .tma-msg.mine{
@@ -733,7 +734,7 @@ border-radius:50%;
 }
 
 .tma-country-flag{
-  font-size:13px;
+  font-size:10px;
   line-height:1;
   flex-shrink:0;
 }
@@ -1654,6 +1655,7 @@ animation:liveButtonBlink 1s infinite;
 .ad-board.is-image .ad-board-link{padding:0;}
 .ad-board.is-image .ad-board-img{display:block;}
 .ad-board.is-image .ad-board-text{display:none;}
+
 </style>
 </head>
 
@@ -2664,10 +2666,10 @@ document.addEventListener('DOMContentLoaded', function() {
       "🔐 Securing Connection.",
       "📡 Syncing Match Data...",
       "📊 Checking Team H2H.",
-      "⚽ Getting Match Factors.",
-      "🧠 Running Grok AI Analysis.",
-      "⚽ Analyzing Injuries & Odds.",
-      "🏆 Preparing Final Prediction."
+      "⚽ Getting Factors.",
+      "🧠 Running Analysis.",
+      "⚽ Analyzing Injuries.",
+      "🏆 Final Prediction."
     ];
 
     let i = 0;
@@ -3370,7 +3372,7 @@ setInterval(() => {
 
 <script>
 /* ROTATING UPCOMING LABELS */
-const upcomingTexts = ["UPCOMING", "SATURDAY", "HOT🔥"];
+const upcomingTexts = ["UPCOMING", "SATURDAY"];
 let upcomingIndex = 0;
 setInterval(() => {
   upcomingIndex = (upcomingIndex + 1) % upcomingTexts.length;
